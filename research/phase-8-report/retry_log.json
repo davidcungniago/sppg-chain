@@ -1,0 +1,72 @@
+{
+  "attempts": [],
+  "pending": null,
+  "priorIncidents": "../phase-7-report/retry_log.json",
+  "incidents": [
+    {
+      "id": "P8-RESOURCE-001",
+      "cause": "Owned report-helper memory contention;container OOM not confirmed",
+      "evidence": "evidence/report-helper-resource-incident.json",
+      "attempts": [
+        {
+          "attemptId": "P8-RESOURCE-001-retry1",
+          "timestamp": "2026-11-27T03:07:11.495Z",
+          "status": "success",
+          "baselineEvidence": "runs/pilot1-A-r1-a0-individual1-v2/pre-execution-baseline.json",
+          "recovery": "Stopped only owned report helper;fresh equivalent fixture;invalid first run retained",
+          "configurationDifferences": "No JVM/WSL/container-limit changes",
+          "resultEvidence": "runs/pilot1-A-r1-a0-individual1-v2/result.json"
+        }
+      ]
+    },
+    {
+      "id": "P8-RESOURCE-002",
+      "cause": "Confirmed BGN memory-cgroup OOM;exact native/offheap component unproven",
+      "evidence": "evidence/oom-bgn-20261127T0700Z",
+      "maximumControlledRetries": 3,
+      "attempts": [
+        {
+          "attemptId": "P8-RESOURCE-002-retry1",
+          "timestamp": "2026-11-27T07:10:21.817Z",
+          "availableRamBeforeExecutionEvidence": "runs/pilot1-B-r2-a10-batch10/pre-execution-baseline.json",
+          "failureHostAvailableBytes": 5185105920,
+          "failureCommittedBytes": 15851347968,
+          "failureCommitLimitBytes": 24040976384,
+          "containerLimitBytes": 536870912,
+          "jvmHeapMiB": 256,
+          "wslLimit": "3GB unchanged",
+          "kernelKilledAnonRssKiB": 516444,
+          "kernelKilledFileRssKiB": 11100,
+          "peakResourceConsumption": "Kernel kill RSS is an observation,not an absolute peak;full samples retained",
+          "status": "success",
+          "testParameters": "Same pilot1-B-r2-a10-batch10 fixture;120 measured+20 warmup;arrival10/s,target10,wait2s",
+          "failedPhase": "prerequisites;no measured transaction started",
+          "recovery": "Preserve Docker state/kernel/JVM logs;start BGN;rolling restart other3 project validators;verify4RPC consistency;reconcile mined procurement request;resume unfinished fixture",
+          "configurationDifferences": "Caps,JVM,genesis,consensus unchanged;cache/process age reset documented",
+          "resultEvidence": "runs/pilot1-B-r2-a10-batch10/result.json"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-27T07:14:57.295989+00:00",
+  "engineeringAttempts": [
+    {
+      "attemptId": "P8-DEPENDENCY503-MATCHED-GROUP-1",
+      "timestamp": "2026-11-27T15:38:40.564747+00:00",
+      "resourceFailureConfirmed": false,
+      "cause": "Prior API503 during receipt tracking;exact internal dependency error unavailable",
+      "recovery": "Actual4RPC receipt reconciliation;host Docker restoration;fresh namespace-v2 for all3 affected methods;retain partial and superseded successful run",
+      "configurationDifferences": "No consensus/JVM/WSL/image/dependency changes;host session/cache reset;sanitized error-code hook only",
+      "parameters": "B-r3-arrival5;individual,batch10,batch30;120measured+20warmup;wait2seconds",
+      "baseline": "runs/pilot1-B-r3-a5-batch30-v2/pre-execution-baseline.json",
+      "status": "success",
+      "evidence": "evidence/resume-20261127T1527Z",
+      "completedAt": "2026-11-27T15:59:26.244446+00:00",
+      "resultEvidence": [
+        "runs/pilot1-B-r3-a5-batch30-v2/result.json",
+        "runs/pilot1-B-r3-a5-individual1-v2/result.json",
+        "runs/pilot1-B-r3-a5-batch10-v2/result.json"
+      ]
+    }
+  ]
+}

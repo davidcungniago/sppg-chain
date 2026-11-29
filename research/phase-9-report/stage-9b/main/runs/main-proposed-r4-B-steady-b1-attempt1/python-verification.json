@@ -1,0 +1,327 @@
+{
+  "results": [
+    {
+      "index": 0,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 287365000,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 1,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 193332900,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 2,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 183826400,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 3,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 169729100,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 4,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 183146500,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 5,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 169698400,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 6,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 174444000,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 7,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 156484500,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 8,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 160879300,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 9,
+      "phase": "warmup",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 153826500,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 10,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 155180000,
+      "verifiedBlock": "0xc0a0"
+    },
+    {
+      "index": 11,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 176922500,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 12,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 182366200,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 13,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 155349100,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 14,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 183790100,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 15,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 168583300,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 16,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 193210200,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 17,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 200567400,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 18,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 217039300,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 19,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 186236900,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 20,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 146749900,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 21,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 187719300,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 22,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 209787600,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 23,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 167173000,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 24,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 160884500,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 25,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 188288100,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 26,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 183010200,
+      "verifiedBlock": "0xc0a1"
+    },
+    {
+      "index": 27,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 170164100,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 28,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 183964900,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 29,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 199376300,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 30,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 168410900,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 31,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 168496300,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 32,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 166840100,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 33,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 183432600,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 34,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 180553000,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 35,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 170027800,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 36,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 192807100,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 37,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 206636200,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 38,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 170904100,
+      "verifiedBlock": "0xc0a2"
+    },
+    {
+      "index": 39,
+      "phase": "measured",
+      "valid": true,
+      "authenticOnChainCommitment": true,
+      "verification_ns": 170654500,
+      "verifiedBlock": "0xc0a2"
+    }
+  ],
+  "count": 40,
+  "allValid": true,
+  "boundary": "Python cryptographic verification plus authenticated RPC;process startup excluded"
+}

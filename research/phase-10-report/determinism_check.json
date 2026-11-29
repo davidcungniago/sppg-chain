@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "checksumsBefore": {
+    "descriptive_statistics.csv": "1b9d35aa9f1adf6b284a13832542770095c15d8a3c8ddb3eceb30191b7daeb69",
+    "paired_effects.csv": "523ea6a7a2c52456ec4b7e3dc6958332bc95320c7dec60ad9bb5524d14167e44",
+    "statistical_tests.csv": "9fb29f86c9f8c7bf0512d90bc8664ce835cd304ee4f9bc8ba47373d11897f62b",
+    "run_level_results.csv": "c94790cbf07faff02b05c1b6b2ca5d03293ba9e3b33268c860444bfbc5e3b972"
+  },
+  "checksumsAfter": {
+    "descriptive_statistics.csv": "1b9d35aa9f1adf6b284a13832542770095c15d8a3c8ddb3eceb30191b7daeb69",
+    "paired_effects.csv": "523ea6a7a2c52456ec4b7e3dc6958332bc95320c7dec60ad9bb5524d14167e44",
+    "statistical_tests.csv": "9fb29f86c9f8c7bf0512d90bc8664ce835cd304ee4f9bc8ba47373d11897f62b",
+    "run_level_results.csv": "c94790cbf07faff02b05c1b6b2ca5d03293ba9e3b33268c860444bfbc5e3b972"
+  },
+  "methodTests": 4,
+  "rawDataPreserved": true
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "package": "@ethersproject/logger@5.8.0",
+    "status": "UPSTREAM_NOTICE_RETRIEVED",
+    "metadataURL": "https://registry.npmjs.org/%40ethersproject%2Flogger/5.8.0",
+    "sourceURL": "https://raw.githubusercontent.com/ethers-io/ethers.js/fa5f647bb2cde63dd0b9664c42cbfbdc1515e800/LICENSE.md",
+    "releaseGitHead": "fa5f647bb2cde63dd0b9664c42cbfbdc1515e800",
+    "notice": {
+      "path": "third-party/licenses/_ethersproject_logger_5.8.0/UPSTREAM_LICENSE",
+      "sha256": "38f156ca482f33e6ec062da7c682da058c65c2932782fd4ea47aaecd01138704"
+    },
+    "declaredLicense": "MIT"
+  },
+  {
+    "package": "@nomicfoundation/edr-win32-x64-msvc@0.26.0",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fedr-win32-x64-msvc/0.26.0"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-darwin-arm64@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-darwin-arm64/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-darwin-x64@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-darwin-x64/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-arm64-gnu@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-arm64-gnu/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-arm64-musl@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-arm64-musl/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-x64-gnu@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-x64-gnu/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-x64-musl@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-x64-musl/0.1.2"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-win32-x64-msvc@0.1.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-win32-x64-msvc/0.1.2"
+  },
+  {
+    "package": "@openzeppelin/contracts@5.0.2",
+    "status": "UPSTREAM_NOTICE_RETRIEVED",
+    "metadataURL": "https://registry.npmjs.org/%40openzeppelin%2Fcontracts/5.0.2",
+    "sourceURL": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v5.0.2/LICENSE",
+    "releaseGitHead": null,
+    "notice": {
+      "path": "third-party/licenses/_openzeppelin_contracts_5.0.2/UPSTREAM_LICENSE",
+      "sha256": "0e05b4f45c8769ece14ba2d202bf6f5ed7132600b642c981266f7255e0187ea3"
+    },
+    "declaredLicense": "MIT"
+  },
+  {
+    "package": "abstract-logging@2.0.1",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/abstract-logging/2.0.1"
+  },
+  {
+    "package": "agent-base@6.0.2",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/agent-base/6.0.2"
+  },
+  {
+    "package": "brorand@1.1.0",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/brorand/1.1.0"
+  },
+  {
+    "package": "assertion-error@1.1.0",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/assertion-error/1.1.0"
+  },
+  {
+    "package": "difflib@0.2.4",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/difflib/0.2.4"
+  },
+  {
+    "package": "eastasianwidth@0.2.0",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/eastasianwidth/0.2.0"
+  },
+  {
+    "package": "elliptic@6.6.1",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/elliptic/6.6.1"
+  },
+  {
+    "package": "bn.js@4.11.6",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/bn.js/4.11.6"
+  },
+  {
+    "package": "hash.js@1.1.7",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/hash.js/1.1.7"
+  },
+  {
+    "package": "hmac-drbg@1.0.1",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/hmac-drbg/1.0.1"
+  },
+  {
+    "package": "https-proxy-agent@5.0.1",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/https-proxy-agent/5.0.1"
+  },
+  {
+    "package": "lru_map@0.3.3",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/lru_map/0.3.3"
+  },
+  {
+    "package": "minimalistic-crypto-utils@1.0.1",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/minimalistic-crypto-utils/1.0.1"
+  },
+  {
+    "package": "pg-types@2.2.0",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/pg-types/2.2.0"
+  },
+  {
+    "package": "pgpass@1.0.5",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/pgpass/1.0.5"
+  },
+  {
+    "package": "tsort@0.0.1",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/tsort/0.0.1"
+  },
+  {
+    "package": "@esbuild/win32-x64@0.25.12",
+    "status": "UPSTREAM_NOTICE_RETRIEVED",
+    "metadataURL": "https://registry.npmjs.org/%40esbuild%2Fwin32-x64/0.25.12",
+    "sourceURL": "https://raw.githubusercontent.com/evanw/esbuild/208f539945b145e7c9d6d844290f81c3fe5af320/LICENSE.md",
+    "releaseGitHead": "208f539945b145e7c9d6d844290f81c3fe5af320",
+    "notice": {
+      "path": "third-party/licenses/_esbuild_win32-x64_0.25.12/UPSTREAM_LICENSE",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    "declaredLicense": "MIT"
+  },
+  {
+    "package": "@rollup/rollup-win32-x64-gnu@4.68.8",
+    "status": "PENDING",
+    "reason": "No notice at exact release commit/tag",
+    "metadataURL": "https://registry.npmjs.org/%40rollup%2Frollup-win32-x64-gnu/4.68.8"
+  },
+  {
+    "package": "@rollup/rollup-win32-x64-msvc@4.68.8",
+    "status": "UPSTREAM_NOTICE_RETRIEVED",
+    "metadataURL": "https://registry.npmjs.org/%40rollup%2Frollup-win32-x64-msvc/4.68.8",
+    "sourceURL": "https://raw.githubusercontent.com/rollup/rollup/a845aca377e70a43bab0575931f2d403de1c35fa/LICENSE.md",
+    "releaseGitHead": "a845aca377e70a43bab0575931f2d403de1c35fa",
+    "notice": {
+      "path": "third-party/licenses/_rollup_rollup-win32-x64-msvc_4.68.8/UPSTREAM_LICENSE",
+      "sha256": "fa1bd040c5bdeefe65b3821cebf474f2733ce65df13089bd151dda1778e62fe8"
+    },
+    "declaredLicense": "MIT"
+  }
+]

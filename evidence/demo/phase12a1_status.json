@@ -1,0 +1,46 @@
+{
+  "phase": "12A.1",
+  "status": "COMPLETE",
+  "scope": "targeted mandatory enhancements; secondary aggregate implemented, photo deferred",
+  "updatedUtc": "2026-11-29T16:40:59.602559+00:00",
+  "mandatory": {
+    "projectProposal": "VALIDATED",
+    "auditorNonValidator": "VALIDATED",
+    "readOnlyObserverAndInvestigatorSeparation": "VALIDATED"
+  },
+  "secondary": {
+    "publicAggregate": "VALIDATED",
+    "syntheticPhoto": "DEFERRED_NOT_CLAIMED"
+  },
+  "tests": {
+    "contracts": 143,
+    "backendFoundation": 11,
+    "securityStorage": 7,
+    "archiveIntegrity": 3,
+    "integrationCheckGroups": 8,
+    "targetedSecurity": 9,
+    "browserAssertions": 14,
+    "reconciledReceiptsAcrossFiveEndpoints": 62,
+    "pythonOnlineProofs": 2
+  },
+  "af3Counts": {
+    "NOT_VERIFIED": 2,
+    "FULLY_IMPLEMENTED": 7,
+    "PARTIALLY_IMPLEMENTED": 15,
+    "NOT_IMPLEMENTED": 6,
+    "ADAPTED": 7,
+    "PRODUCTION_SCOPE": 3
+  },
+  "fullAF3Compliance": false,
+  "academicApprovals": [
+    "PBFT-to-QBFT",
+    "EIP712 institution approvals adaptation"
+  ],
+  "baselinePreserved": true,
+  "mainBenchmarkRepeated": false,
+  "phase12BStarted": false,
+  "blockers": [],
+  "historicalValidatorsPaused": true,
+  "frontend": "http://127.0.0.1:5183",
+  "report": "phase-12a1-report"
+}

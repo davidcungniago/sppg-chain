@@ -1,0 +1,6 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "matplotlib": "3.10.8",
+  "platform": "win32",
+  "script_sha256": "1060431585d6cf32bc9306721da05fd193d7e311fcb9ed3111fb8922f0e34ca4"
+}

@@ -1,0 +1,4 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+function frames(dir){if(!fs.existsSync(dir))return[];let sequence=0,previous='0'.repeat(64);const out=[],files=fs.readdirSync(dir).filter(f=>/^events-\d{5}\.jsonl$/.test(f)).sort();for(let k=0;k<files.length;k++){if(Number(files[k].slice(7,12))!==k+1)throw Error('Recorder segmentgap');const text=fs.readFileSync(path.join(dir,files[k]),'utf8'),lines=text.split('\n');if(text.endsWith('\n'))lines.pop();else lines.pop(); // Incomplete tail is retained,not trusted as a committed frame.
+ for(const line of lines){if(!line)throw Error('Recorder emptyframe');const f=JSON.parse(line),hash=crypto.createHash('sha256').update(f.sequence+'|'+f.previous+'|'+JSON.stringify(f.payload)).digest('hex');if(f.sequence!==sequence+1||f.previous!==previous||f.hash!==hash)throw Error('Recorder checksum/sequencecorruption');sequence=f.sequence;previous=f.hash;out.push(f.payload);}}return out;}
+module.exports={frames};

@@ -1,0 +1,40 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "UnavailableAnchoring",
+  "sourceName": "contracts/PaymentAuthorization.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "isAnchored",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60808060405234601357608a908160198239f35b600080fdfe6080806040526004361015601257600080fd5b60003560e01c632509675d14602657600080fd5b34604f576060366003190112604f576004356001600160a01b03811603604f5780600060209252f35b600080fdfea2646970667358221220aa495ce0cb5c02e6af3554454a77d8654e51ea1ddc83281a343ef29ea164083d64736f6c634300081c0033",
+  "deployedBytecode": "0x6080806040526004361015601257600080fd5b60003560e01c632509675d14602657600080fd5b34604f576060366003190112604f576004356001600160a01b03811603604f5780600060209252f35b600080fdfea2646970667358221220aa495ce0cb5c02e6af3554454a77d8654e51ea1ddc83281a343ef29ea164083d64736f6c634300081c0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

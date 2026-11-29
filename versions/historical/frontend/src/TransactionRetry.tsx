@@ -1,0 +1,3 @@
+import {User} from './api';
+import {pendingTransaction,retryPending} from './wallet';
+export function TransactionRetry({user,busy,act,progress}:{user:User;busy:boolean;act:(f:()=>Promise<unknown>)=>Promise<void>;progress:(s:string)=>void}){const p=pendingTransaction(user);if(!p)return null;return <div className="transaction"><div><strong>Transaksi terakhir memerlukan pemeriksaan</strong><p>{p.hash}</p><small>Retry memakai signed bytes dan idempotency-key yang sama. Tidak membuat nonce atau tanda tangan baru.</small><div><button className="secondary" disabled={busy} onClick={()=>act(()=>retryPending(user,progress))}>Periksa / kirim ulang transaksi yang sama</button></div></div></div>;}

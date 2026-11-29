@@ -1,0 +1,16 @@
+{
+  "phase": 10,
+  "status": "COMPLETE",
+  "updatedUtc": "2026-11-29T11:15:40.406357+00:00",
+  "validRuns": 45,
+  "pairedBlocksPerWorkload": 5,
+  "measuredRecords": 15750,
+  "warmupExcluded": 750,
+  "measuredTransactions": 6310,
+  "recordedVerifiedPackages": 16500,
+  "validationChecks": 54665,
+  "figures": 9,
+  "newBlockchainExperiments": 0,
+  "phase11Started": false,
+  "nextAction": "Independent review of Phase10 artifacts;do not begin Phase11"
+}

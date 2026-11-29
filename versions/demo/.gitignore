@@ -1,0 +1,11 @@
+node_modules/
+.secrets/
+.env
+artifacts/
+cache/
+coverage/
+dist/
+backend/build/
+backend/data/*
+!backend/data/research/
+!backend/data/research/**

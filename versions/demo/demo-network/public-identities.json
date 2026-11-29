@@ -1,0 +1,51 @@
+{
+  "chainId": 20261201,
+  "nodes": [
+    {
+      "name": "bgn",
+      "address": "0xFCFD3303e1c2FE842b7bc2b72368BDa26AE84F2d",
+      "enode": "enode://2c3fc4444e0694e4e04eda7c12ef2cfc5a491ca86347985a88e0bec90cf6017527666da50fc32d9214b8ee71b1699fdb52133a397ad55b28f9760a663a6ec609@172.30.88.11:30303",
+      "ip": "172.30.88.11"
+    },
+    {
+      "name": "pemda",
+      "address": "0x7FDD0bB95a938375D4Bc1169b1fD1B2e8f427591",
+      "enode": "enode://f9c8b8356d92a82d64612daa9a962c471cfe17b83a2c91262754f470134069373ae8666d27bde69881ebad5494eb7e4ecc6a664e4b402d93fc91770e5be2aa76@172.30.88.12:30303",
+      "ip": "172.30.88.12"
+    },
+    {
+      "name": "inspektorat",
+      "address": "0xCfa899e25F46Da08F5962D2f6E79eA58a968A696",
+      "enode": "enode://c60a75dca355b49b7bc162fcaaf5968fda79c253f9d73e5483ee207726cb82285c44e2cd419cdbebd751a88707b1a90ac485dd381f3fcb6e05185f797cb245c0@172.30.88.13:30303",
+      "ip": "172.30.88.13"
+    },
+    {
+      "name": "kemendikdasmen",
+      "address": "0x829835Ed39f5E59BCf5C47d37CDC56eB354d2ec1",
+      "enode": "enode://353e22548b2997a12d56690aed2e0c5a7ecc328a2cf9c74c54c7393da918b9ee869f2b1b9fedb55372fa269fe3d9250e6c9f022a3d0809c829cd6e78bc2aa5bc@172.30.88.14:30303",
+      "ip": "172.30.88.14"
+    },
+    {
+      "name": "observer",
+      "address": "0x8fe633b3760c96fD8e3B17Fa7c3a56d5d23486AD",
+      "enode": "enode://7dece5c0350a1451407cf383a68ebff4abbcbc591e7d95a4b7632ca62cba23bf31d05bf3f328fbdda1b1c12a4f295baf32d9164751880d128122aaba9421d5b4@172.30.88.15:30303",
+      "ip": "172.30.88.15"
+    }
+  ],
+  "accounts": [
+    "0x50D1385C5fE36b93C589A7B5c239B93000E57503",
+    "0xF957806F9C38abD302b96D68449016e7B638beC7",
+    "0x341E9AABb492ed91D8377593c0ba897E68Db7799",
+    "0xBC5559b1e6804b04615D1aa2245d85BAd3afDA16",
+    "0x0f08CBE54Fb90e5a6c11e2845871b199BF68Bc54",
+    "0xC2D648C1369ed8Ad49CcA2324ECb012D915600c8",
+    "0x0Ce60e4F8C221972efCF620D67F9A25e5E2DaD18",
+    "0x57cB04E30653D04491c9Af171C4a43E69f3AfBbc",
+    "0x847F656e791979C1f47dD628719dBF178C46C9dA",
+    "0xAb755d84b2B8cAA00e097363A4Ea74a0B329aa48",
+    "0x272Ba975d9d70081A867096b322545E7dabca968",
+    "0x1692E206516E4843278F7EbD9a02e0aa6a78e628",
+    "0x7c253bbB2130DCED69543d92B3536C8A5AA0ddCE",
+    "0x3FD43c67bb620f98b88ecDe5235f9dfc119F411d"
+  ]
+}

@@ -1,0 +1,47 @@
+"""Reuse original AF3-compliant fixture operations;replace experiment orchestration/recording.
+Never runs experiments or modifies previous phase sources/reports.
+"""
+from pathlib import Path
+root=Path(__file__).resolve().parents[2]
+s=(root/'tools/phase8-pilot.cjs').read_text(encoding='utf-8-sig')
+s=s[:s.index('async function makeApi()')]
+s=s.replace("require('../dist/src/evidence')","require('../../dist/src/evidence')").replace("require('../backend/build/","require('../../backend/build/")
+s=s.replace("ROOT=path.resolve(__dirname,'..'),REPORT=path.resolve(ROOT,'../phase-8-report'),SEED='SPPG-P8-20261127-v1',SESSION='pilot1'", "ROOT=path.resolve(__dirname,'../..'),REPORT=L.report,SEED='SPPG-S9A-20261128-v1',SESSION='stage9a'")
+a=s.index('const connection=new E.FetchRequest');b=s.index('const dbEnv=',a)
+s=s[:a]+"const {DurableLog}=require('./durable-log.cjs');const ENGINE_SHA=crypto.createHash('sha256').update(fs.readFileSync(__filename)).digest('hex');const provider=L.providers[0];provider.pollingInterval=250;\n"+s[b:]
+a=s.index('function guard()');b=s.index('async function waitReceipt',a)
+s=s[:a]+'''function guard(){if(abort)throw Error('INTERRUPTED');const p=path.join(REPORT,'latest-resource.json');assert(fs.existsSync(p),'RESOURCE_BASELINE_MISSING');const r=read(p);assert(Math.abs(Date.now()-Date.parse(r.timestamp))<60000&&r.host&&r.host.pagefile.length,'RESOURCE_BASELINE_STALE');assert(r.host.memory.CommitLimit-r.host.memory.CommittedBytes>536870912,'RESOURCE_COMMIT_HEADROOM');}
+function checkpoint(extra={}){const p=path.join(REPORT,'execution_checkpoint.json'),prior=fs.existsSync(p)?read(p):{};save(p,{...prior,stage:'9A',status:'IN_PROGRESS',updatedAt:new Date().toISOString(),activeRun:current?.id||null,mainExperimentsStarted:false,...extra});}
+function persist(entry){current.journal[entry.label]=entry;current.journalLog.append(entry.receipt?'transaction_receipt':'transaction_prepared',{key:entry.label,entry});}
+'''+s[b:]
+a=s.index('async function send(');b=s.index('async function call(',a)
+s=s[:a]+'''async function send(key,to,data,gas=7000000){guard();let entry=current.journal[key];if(entry){const receipt=await provider.getTransactionReceipt(entry.hash);if(receipt){assert.equal(receipt.status,1);return{...entry};}let known=false;for(let i=0;i<4;i++)if(await L.rpc(i,'eth_getTransactionByHash',[entry.hash]))known=true;if(!known){assert.equal(await provider.getTransactionCount(operator.address,'pending'),entry.nonce,'Unknown hash with consumed/reserved nonce');const raw=await operator.signTransaction(entry.transaction);assert.equal(E.keccak256(raw),entry.hash);current.journalLog.append('identical_hash_rebroadcast',{key,hash:entry.hash,reason:'Absent on4RPC and original nonce unused;original signed bytes reconstructed'});await provider.broadcastTransaction(raw);nonce=Math.max(nonce,entry.nonce+1);}return entry;}
+ const transaction={...(to?{to}:{}),data,nonce:nonce++,chainId:L.manifest.chainId,type:0,gasPrice:0,gasLimit:gas,value:0},raw=await operator.signTransaction(transaction);entry={label:key,hash:E.keccak256(raw),nonce:transaction.nonce,to:to||null,transaction,calldataBytes:E.getBytes(data).length,submittedUtc:new Date().toISOString(),submittedNs:String(now()),processId:process.pid};persist(entry);try{await provider.broadcastTransaction(raw)}catch(e){if(!await provider.getTransaction(entry.hash))throw e;}return entry;
+}
+async function finish(entry){const receipt=await waitReceipt(entry.hash);assert.equal(receipt.status,1);if(!entry.receipt){entry.receipt=receipt.toJSON();entry.observedUtc=new Date().toISOString();entry.observedNs=String(now());persist(entry);}return receipt;}
+'''+s[b:]
+s=s.replace("i<20?'warmup':'measured'","i<config.warmup?'warmup':i<config.warmup+config.records?'validation':'unused-prepared'")
+s=s.replace('SPPG-Chain synthetic pilot','SPPG-Chain synthetic Stage9A validation')
+s=s.replace("journal:fs.existsSync(path.join(dir,'journal.json'))?read(path.join(dir,'journal.json')):{}", "journal:{},journalLog:new DurableLog(path.join(dir,'journal')),measureLog:new DurableLog(path.join(dir,'measurements'))")
+s=s.replace('};checkpoint();\n nonce=',"};for(const e of current.journalLog.events)if(['transaction_prepared','transaction_receipt'].includes(e.kind))current.journal[e.data.key]=e.data.entry;const cfgFile=path.join(dir,'run-config.json'),cfg={config,engineSha256:ENGINE_SHA};if(fs.existsSync(cfgFile))assert.deepEqual(read(cfgFile),cfg,'Fixture/source changed;use a fresh namespace');else save(cfgFile,cfg);checkpoint();\n nonce=")
+s=s.replace('Object.assign(current,{S,vendor,D,P});','Object.assign(current,{S,vendor,D,P});current.quantity=BigInt(logicalDataset(config,config.preparedCount).reduce((n,r)=>n+r.quantity,0));')
+s=s.replace('[S,1000000]','[S,current.quantity]').replace('[S,1000000,budget]','[S,current.quantity,budget]').replace('[P,S,vendor,100000,1,','[P,S,vendor,current.quantity,1,').replace('config.correctness?9:140','config.preparedCount')
+s=s.replace("const begin=now(),chainId=", "const starts={records:current.recordMeasurements.length,proofs:current.proofs.length,timings:current.proofMeasurements.length};const begin=now(),chainId=")
+s=s.replace("save(path.join(current.dir,'pending-measurement.json'),{txHash", "current.measureLog.append('anchor_prepared',{hash:txHash,nonce:prepared.nonce,phase,indices:rows.map(r=>r.index),submittedUtc});save(path.join(current.dir,'pending-measurement.json'),{txHash")
+s=s.replace('crypto.randomUUID());while(result.status',"H(current.id+'|anchor|'+rows[0].index).slice(2));while(result.status")
+old=" save(path.join(current.dir,'transactions.json'),current.transactions);save(path.join(current.dir,'records.json'),current.recordMeasurements);save(path.join(current.dir,'proof-packages.json'),current.proofs);save(path.join(current.dir,'proof-measurements.json'),current.proofMeasurements);return observed;"
+assert old in s
+s=s.replace(old,""" for(const r of current.recordMeasurements.slice(starts.records)){const a=context.admissionStarts?.get(r.index),e=context.admissionEnds?.get(r.index);r.measurement_boundary='evidence-application-pipeline-over-real-loopback-HTTP';r.purpose=current.purpose;r.staging_delay_ms=a?ms(a-context.arrivals.get(r.index)):0;r.admission_delay_ms=a&&e?ms(e-a):0;r.admission_started_offset_ms=a?ms(a-context.started):0;r.admission_completed_offset_ms=e?ms(e-context.started):0;r.post_admission_wait_ms=e?ms(begin-e):0;r.queue_depth_at_arrival=context.queueDepths?.get(r.index)??0;r.backlog_before_selection=context.selected?.before??0;r.backlog_after_selection=context.selected?.after??0;r.selection_timeout_overshoot_ms=current.strategy==='batch'?Math.max(0,ms(context.selected.at-context.selected.deadline)):null;r.dispatch_timeout_overshoot_ms=current.strategy==='batch'?Math.max(0,ms(begin-context.selected.deadline)):null;}
+ current.measureLog.append('anchor_completed',{transaction:txRow,records:current.recordMeasurements.slice(starts.records),proofs:current.proofs.slice(starts.proofs),proofTimings:current.proofMeasurements.slice(starts.timings)});return observed;""")
+# V2 separates prepare/signing/client-submit and actual backend broadcast clocks.
+# Calibration v1 raw outputs remain untouched and are explicitly labelled separately.
+s=s.replace("const submitted=now(),submittedUtc=new Date().toISOString();let receipt,txHash;", "const prepareStarted=now(),prepareStartedUtc=new Date().toISOString();let submitted,submittedUtc,receipt,txHash;")
+s=s.replace("phase,indices:rows.map(r=>r.index),submittedUtc}", "phase,indices:rows.map(r=>r.index),preparedUtc:new Date().toISOString()}")
+s=s.replace("processId:process.pid,submittedUtc});let result=await context.api", "processId:process.pid,preparedUtc:new Date().toISOString()});submitted=now();submittedUtc=new Date().toISOString();let result=await context.api")
+s=s.replace("txHash=entry.hash;receipt=await finish(entry);}", "txHash=entry.hash;assert.equal(entry.processId,process.pid,'A resumed transaction cannot reuse a prior-process monotonic duration');submitted=BigInt(entry.submittedNs);submittedUtc=entry.submittedUtc;receipt=await finish(entry);}")
+s=s.replace("const txRow={run_id:", "let broadcastToReceiptMs=null;if(apiMode){const m=(await context.db.query('SELECT metrics FROM observations WHERE transaction_hash=$1',[txHash])).rows[0]?.metrics;assert(m?.submissionToObservedNs,'Actual backend monotonic measurement missing');broadcastToReceiptMs=Number(BigInt(m.submissionToObservedNs))/1e6;assert(broadcastToReceiptMs>=0&&broadcastToReceiptMs<=ms(observed-submitted));}const txRow={prepare_started_utc:prepareStartedUtc,prepare_and_sign_ms:ms(submitted-prepareStarted),client_submit_to_observed_ms:ms(observed-submitted),backend_broadcast_to_receipt_ms:broadcastToReceiptMs,latency_boundary:'client begin submit API to observed receipt;backend broadcast clock separately recorded',run_id:")
+s=s.replace("confirmation_latency_ms:ms(observed-submitted),end_to_end_ms:", "confirmation_latency_ms:ms(observed-submitted),backend_broadcast_to_receipt_ms:broadcastToReceiptMs,prepare_and_sign_ms:ms(submitted-prepareStarted),latency_boundary:'client begin submit API to observed receipt',end_to_end_ms:")
+s=s.replace('prepare_and_sign_ms:ms(submitted-prepareStarted),','anchor_preparation_total_ms:ms(submitted-begin),prepare_and_sign_ms:ms(submitted-prepareStarted),')
+s+='\n'+(root/'tools/phase9a/engine-routines.inc').read_text()
+(root/'tools/phase9a/engine.cjs').write_text(s,encoding='utf-8')
+print('Stage9A engine generated;no experiment executed')

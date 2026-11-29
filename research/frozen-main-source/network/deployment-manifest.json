@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-11-26T08:39:41.659Z",
+  "image": "hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554",
+  "besu_version": "26.11.2",
+  "chainId": 20261126,
+  "blockperiodseconds": 3,
+  "requesttimeoutseconds": 6,
+  "validators": [
+    {
+      "institution": "bgn",
+      "address": "0x1bEbA8C2aAd2566684fcb3Da49c5282a66e60B1b",
+      "publicKey": "75031198b3db0001495e0c1a8c2bb51528579aa8c13310b595a16ca5335fe100d3b2a2390421740592cb246d4f565e3b300327853613baf99ed00e1edbf91e10",
+      "ip": "172.29.88.11",
+      "rpcPort": 18545
+    },
+    {
+      "institution": "pemda",
+      "address": "0x36Ed46196517022E75114A0c59F57b6910577bd3",
+      "publicKey": "13a4b2b564a6d73a8553e63edac880e26e50340088d1d78611f844c87c4d72000b0310ce1e9b7d3832a5244efd663936cd277c05c9040a27d6a0857125c848ee",
+      "ip": "172.29.88.12",
+      "rpcPort": 18546
+    },
+    {
+      "institution": "inspektorat",
+      "address": "0x189A300B5dB45ba14F0dd52d83930aB0cAa07A80",
+      "publicKey": "1ed3052374813ecd12dd46fcb81a1b94c83d60f949b69a5dad1adace1c641bde85215dcb8e74e262b840691ed5e3bff5b79a264ef6caed60e17d1159887f331e",
+      "ip": "172.29.88.13",
+      "rpcPort": 18547
+    },
+    {
+      "institution": "kemendikdasmen",
+      "address": "0xbE3A65181B66Ab098A709cf92fe3A8C540809BD3",
+      "publicKey": "d3dc81fc69e776ae7626464fa476d831bc9065c8a7dfc61a8622c4bd9cb392005e8dbf478241c0affedb024c95e11c0e7e384d46480efa694f130383aa2969ad",
+      "ip": "172.29.88.14",
+      "rpcPort": 18548
+    }
+  ],
+  "application_accounts": {
+    "operator": {
+      "address": "0xF58b4CDaC7b109Ac844bBF371fC419a10d8283b2",
+      "allowlisted": true
+    },
+    "school": {
+      "address": "0x2b078B427EcEF1CFdaf8c6F412525E1db2f740bF",
+      "allowlisted": true
+    },
+    "auditor": {
+      "address": "0xbCB465aE20A2686de0FB51BB3BCc5C4161702C34",
+      "allowlisted": true
+    },
+    "unauthorized": {
+      "address": "0xC9f2c0370e37F2f3BaC1666FC4D1aa7600dE6B0C",
+      "allowlisted": false
+    }
+  },
+  "java_opts": "-Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1 -Xlog:gc*:file=/var/lib/besu/gc.log:time,uptime,level,tags:filecount=3,filesize=2M",
+  "container_memory_bytes": 536870912,
+  "container_swap_disabled": true,
+  "cpus_per_container": 0.75,
+  "wsl_memory_policy": "Keep existing 3GB; 4GB/6GB/8GB require user approval",
+  "genesis_sha256": "5c2f7440d2d03eadacd7aefee0c15b1f56cd0a7177e868023493a41a3684e854",
+  "compose_sha256": "8862a2ec4da46362d08e005140871a13d91a098365e66908b154cfc409e78007",
+  "node_permissions_sha256": "8f588988d2b8e33599d1a74e5a6b6517e2255dd3fbbf33c6783a6d16678adfaa",
+  "simulation_only": true,
+  "academic_protocol_approval": "not asserted"
+}

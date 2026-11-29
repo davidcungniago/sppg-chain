@@ -1,0 +1,3007 @@
+[
+  {
+    "origin": "phase12a1_review_bundle.zip:source/.gitignore",
+    "publishedPath": "versions/demo/.gitignore",
+    "sha256": "a3d33a2cc997ebeacce7bb9ab52093fba64f1ca5b5140b92df80dbd8b323cc53"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/.solcover.js",
+    "publishedPath": "versions/demo/.solcover.js",
+    "sha256": "de54cf2368af788ee6b2f86ef9d8b89995a36cea158f568c354c37aacfc154f9"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/data/research/manifest.json",
+    "publishedPath": "versions/demo/backend/data/research/manifest.json",
+    "sha256": "ae2b1f8314912fbbb8a70e12551c5a791c0d2569c7adb8d3f2d5ccdc1ab81986"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/data/research/phase10.json",
+    "publishedPath": "versions/demo/backend/data/research/phase10.json",
+    "sha256": "93292c8820d7ec0fc69fc4a25614455f285fdfa7e22f7f68bcf817b6baa2963a"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/001_initial.sql",
+    "publishedPath": "versions/demo/backend/migrations/001_initial.sql",
+    "sha256": "86005839ac6ca7811e71ac20b662b949dcd30d4711d13010e06ee9dcf6453d6b"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/002_integration.sql",
+    "publishedPath": "versions/demo/backend/migrations/002_integration.sql",
+    "sha256": "275c55ff7f49dd06160634cb129973fd60808df9a505d6fd0f77b40fbc2cf654"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/003_projection_views.sql",
+    "publishedPath": "versions/demo/backend/migrations/003_projection_views.sql",
+    "sha256": "21a29fc2115d786fb529b6a2f6e192a842916cc9eb7ef125c91a5cc656c1ae11"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/004_corrections.sql",
+    "publishedPath": "versions/demo/backend/migrations/004_corrections.sql",
+    "sha256": "fbe5f3703b84ab42e3a0ebb23f2b20645be312ba4028feb17ff487afb48924eb"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/005_observation_idempotency.sql",
+    "publishedPath": "versions/demo/backend/migrations/005_observation_idempotency.sql",
+    "sha256": "162aceefbd91882ed5aea989e36d42b95360a8923b2b10f60e8fcc8ebd7af782"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/006_document_bindings.sql",
+    "publishedPath": "versions/demo/backend/migrations/006_document_bindings.sql",
+    "sha256": "2e6736f0535b5bae8e17b95c1872bbd5ba16f67e0fe5bf071e0654fe56c040f6"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/007_record_latency.sql",
+    "publishedPath": "versions/demo/backend/migrations/007_record_latency.sql",
+    "sha256": "fe991c934650ec993c802051cd7e1a7e57f9f214c7eb328c826c2413557afb59"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/008_session_renewal.sql",
+    "publishedPath": "versions/demo/backend/migrations/008_session_renewal.sql",
+    "sha256": "44f9625bcfc84bcabdbddec8f224878256196c557032e333ab82b5a9bcadbf39"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/009_demo_proposals.sql",
+    "publishedPath": "versions/demo/backend/migrations/009_demo_proposals.sql",
+    "sha256": "542aec46ac0eb417fde9db994ec88e57461789d2cd41587030ef872b3a97ab49"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/migrations/010_rejected_transactions.sql",
+    "publishedPath": "versions/demo/backend/migrations/010_rejected_transactions.sql",
+    "sha256": "73f6e2bbb6c11265a8505abcf7e052aaf5959b11156c65d64518b0c5a8baf6fe"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/app.ts",
+    "publishedPath": "versions/demo/backend/src/app.ts",
+    "sha256": "11b209420de478661dee6daa3dfe85e57fccf25a7ede470cb8e8ec6db515eb0b"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/application-api.ts",
+    "publishedPath": "versions/demo/backend/src/application-api.ts",
+    "sha256": "7b43035ae610c47d4c3566d6a1dada24ebdaaaa85720802fdbd6c8a8f05f2317"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/batch-worker.ts",
+    "publishedPath": "versions/demo/backend/src/batch-worker.ts",
+    "sha256": "20a841354dc592b9660c396e80074eb3ce1426c23f8f790eb6d7c3120ce9bd8c"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/chain.ts",
+    "publishedPath": "versions/demo/backend/src/chain.ts",
+    "sha256": "be2e77cf98def2cf55d706684315fb168d57334d5ecabca7bd5bf4625cc0e207"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/demo-proposals.ts",
+    "publishedPath": "versions/demo/backend/src/demo-proposals.ts",
+    "sha256": "fbc744b3ce7d2458011d34179ca3c773ee8135dcd5547b4c696e79833e2a6ab6"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/demo-public.ts",
+    "publishedPath": "versions/demo/backend/src/demo-public.ts",
+    "sha256": "8e5e86707ad19e66395716456298f07419188dcfaedf12df53fb0c75df62c7df"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/frontend-contract.ts",
+    "publishedPath": "versions/demo/backend/src/frontend-contract.ts",
+    "sha256": "7fa68638e13ad1ee61645e8e2acfd81a81ecb4faf6c9fda816729928ee0dc1e4"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/frontend-read.ts",
+    "publishedPath": "versions/demo/backend/src/frontend-read.ts",
+    "sha256": "7873799900fb37f0238b81bb74b24fa6b09cd370989ab36311f6498fcbfca4b5"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/openapi.ts",
+    "publishedPath": "versions/demo/backend/src/openapi.ts",
+    "sha256": "7907aa715700bc8ee67e8b5981ba732f239fe26db830f7e077fe621ffc62d830"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/repositories.ts",
+    "publishedPath": "versions/demo/backend/src/repositories.ts",
+    "sha256": "5dc8a79d2ae832b13ca6ecd0b6c80d059dc61182537c8ca60fc448c877aac4fc"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/research-archive.ts",
+    "publishedPath": "versions/demo/backend/src/research-archive.ts",
+    "sha256": "350b4d3596dc7e4b12fabb25ae8423230dca25c47c66cca76e979a2fa7fb78b7"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/routes.ts",
+    "publishedPath": "versions/demo/backend/src/routes.ts",
+    "sha256": "82820523ce5960024b2e69ec9b13449aae622141c1b5f6dfd22cf4b54e584ec0"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/rpc-auth.ts",
+    "publishedPath": "versions/demo/backend/src/rpc-auth.ts",
+    "sha256": "bccdd72a7c3f88ca5a6d7f7239f6b8a8eed72d20e359a1c13b5ecdee633f7886"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/security.ts",
+    "publishedPath": "versions/demo/backend/src/security.ts",
+    "sha256": "96fc5468ba7a54c861cb3c7b13a54eacbb43143ba5af070f5fca3a1e5bd71f75"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/server.ts",
+    "publishedPath": "versions/demo/backend/src/server.ts",
+    "sha256": "e958f2d3c59e948f4e9fa4b02f3b4307ab40981f799282c4bd18d22178d3256e"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/src/storage.ts",
+    "publishedPath": "versions/demo/backend/src/storage.ts",
+    "sha256": "10dff5e171a81c25cf7aaf313e2c3cc459ce125d498f84e22001fb752f7c2c26"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/backend/tsconfig.json",
+    "publishedPath": "versions/demo/backend/tsconfig.json",
+    "sha256": "0fdc0b2b7e52db607b8c06348b2583f7099c02c6d83f9709af1f6ecddd47a0a9"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/ApprovalWorkflow.sol",
+    "publishedPath": "versions/demo/contracts/ApprovalWorkflow.sol",
+    "sha256": "429c923fec1e03fc1c561a2c6dbb396e3fd98da86eef2a2759175ff0a55171ec"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/BusinessModules.sol",
+    "publishedPath": "versions/demo/contracts/BusinessModules.sol",
+    "sha256": "5fc50995b5506b33b771dc3c01236d38a9ea1c174765360c3e8d17b1edd066b7"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/EvidenceAnchoring.sol",
+    "publishedPath": "versions/demo/contracts/EvidenceAnchoring.sol",
+    "sha256": "c51024e3e4ea9a45f9768c04328239d595801a3a4413dada68b95a1f0dbcdbf6"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/InstitutionRegistry.sol",
+    "publishedPath": "versions/demo/contracts/InstitutionRegistry.sol",
+    "sha256": "38ee7e8bf004fea0236b9dfa1bb868def90c341ccbf4454347037500c593e4c8"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/PaymentAuthorization.sol",
+    "publishedPath": "versions/demo/contracts/PaymentAuthorization.sol",
+    "sha256": "1ec4d6187a5a6c690905576d4b265e7287b04a17de7f33c49d7243655d51e6c4"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/Policy.sol",
+    "publishedPath": "versions/demo/contracts/Policy.sol",
+    "sha256": "5a719f7b8e56b4a3ee28baf06473bb35480f0f6765e6712a257bd008dc88dd11"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/ProjectProposal.sol",
+    "publishedPath": "versions/demo/contracts/ProjectProposal.sol",
+    "sha256": "d54627f5e095faa342aa152a79cfdde03432087f6eca47fd13baadabf4cbdd8d"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/SPPGCore.sol",
+    "publishedPath": "versions/demo/contracts/SPPGCore.sol",
+    "sha256": "0fd20db91c75ff52f7a0e87ea7d8855fd5325144d01da199cef4dd665a64073c"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/contracts/test/AnchoringHarness.sol",
+    "publishedPath": "versions/demo/contracts/test/AnchoringHarness.sol",
+    "sha256": "d433a4dfc3553b0cc549e9be4395864651667547ccbd2898e28fda10e9827e99"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/demo-network/genesis.json",
+    "publishedPath": "versions/demo/demo-network/genesis.json",
+    "sha256": "1632b5add790da5b409dc146904863d98509e028166825b725263eff5da7e34c"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/demo-network/public-identities.json",
+    "publishedPath": "versions/demo/demo-network/public-identities.json",
+    "sha256": "63d251c2dc7d363c1c98616c70f4e8901184a773475259f295d23a0064a39a91"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/index.html",
+    "publishedPath": "versions/demo/frontend/index.html",
+    "sha256": "52f118820ad3691b16467af21bd3eb55920fa1385bd74c1483f1db83beaf18b7"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/package-lock.json",
+    "publishedPath": "versions/demo/frontend/package-lock.json",
+    "sha256": "37eee8a207343cf329d2589e78971bad359ae0e4b4f0635d0538ddc7b042a061"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/package.json",
+    "publishedPath": "versions/demo/frontend/package.json",
+    "sha256": "4a8f76a206e3720e1b41abb31ac0de1c577d62fdfa3a953ee4d54d077a4308a5"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/api.ts",
+    "publishedPath": "versions/demo/frontend/src/api.ts",
+    "sha256": "f15bf8bea332abd9038b5045eaf2bfdf760f7dac09f560f581f5a83a74ba2b78"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/App.tsx",
+    "publishedPath": "versions/demo/frontend/src/App.tsx",
+    "sha256": "e5e756aab1975bcdbcab62e6237987003ca871bbf299b83adaf530032de7206b"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/Audit.tsx",
+    "publishedPath": "versions/demo/frontend/src/Audit.tsx",
+    "sha256": "44593f157eeea5285e0c71664563509515d858f188ca816ea722a9e6429df7ab"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/Camera.tsx",
+    "publishedPath": "versions/demo/frontend/src/Camera.tsx",
+    "sha256": "c3d1e1681cf3c1406aec425f6df23e27660d0428e8c877b29fb1ce5cf10c92f2"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/Disputes.tsx",
+    "publishedPath": "versions/demo/frontend/src/Disputes.tsx",
+    "sha256": "53f99fbd813722cb4e51dedfa70f5381df97dde2a7491d50b6c528b0b39454bb"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/DocumentInput.tsx",
+    "publishedPath": "versions/demo/frontend/src/DocumentInput.tsx",
+    "sha256": "090c94b60c9e7a52a42d582d404b3108e2a3700d19abd6dcbdb37baad17c37a5"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/main.tsx",
+    "publishedPath": "versions/demo/frontend/src/main.tsx",
+    "sha256": "95958c1970945b01889d0e1640bc6939a1d32b0ef012eb1dd03dd1547de07ecb"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/Observer.tsx",
+    "publishedPath": "versions/demo/frontend/src/Observer.tsx",
+    "sha256": "c70e57a7a4b472e674f771616fea3a0fbe18d9a25a0b90efb4fc3bd95fe5b2fe"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/Proposals.tsx",
+    "publishedPath": "versions/demo/frontend/src/Proposals.tsx",
+    "sha256": "84d55689fd1008a0f0579e16b322afe4aff8f4dc59443efb0267fc67b0bcb6c0"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/ReceiptReview.tsx",
+    "publishedPath": "versions/demo/frontend/src/ReceiptReview.tsx",
+    "sha256": "9f64deb3aa6336202c056e31587826ec87df8d5a13c2ddb01dc28c20df7c2f5f"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/ResearchArchive.tsx",
+    "publishedPath": "versions/demo/frontend/src/ResearchArchive.tsx",
+    "sha256": "57d8fd19c976183cf4f90d5257bded91308944524af0e814e2f21217742523fb"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/ResearchFacts.tsx",
+    "publishedPath": "versions/demo/frontend/src/ResearchFacts.tsx",
+    "sha256": "5a8bd5a31803a4401841aee1da4b1b779c22a8e8e3ace6294a0e2f481aa51e3b"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/ResearchMeasurements.tsx",
+    "publishedPath": "versions/demo/frontend/src/ResearchMeasurements.tsx",
+    "sha256": "a49510b35eaa08fc94243ffe6a9a3c29fb81b4b699984ae57094383f0269105e"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/style.css",
+    "publishedPath": "versions/demo/frontend/src/style.css",
+    "sha256": "7e07859a73ec9a73b88e815fa5e6c82804a92547a07c3e2d69fcedcb2365237d"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/TransactionRetry.tsx",
+    "publishedPath": "versions/demo/frontend/src/TransactionRetry.tsx",
+    "sha256": "ba88c5abc461a580355b1b46ac28a0bb26c946e2330892e8adb56c150a08e377"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/Verification.tsx",
+    "publishedPath": "versions/demo/frontend/src/Verification.tsx",
+    "sha256": "d0c8986423dc0445f38d836d9cfed2a627a633cad5082e8b20039177ef0f9ca2"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/src/wallet.ts",
+    "publishedPath": "versions/demo/frontend/src/wallet.ts",
+    "sha256": "1cab9c039e58471b1205dd1cf752fc7369837a6404eda29e17d279e847b96970"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/tsconfig.json",
+    "publishedPath": "versions/demo/frontend/tsconfig.json",
+    "sha256": "c08a31f0a97af050c0e560d10269ff707a0aa4005c2045fcb00c7f93e143a526"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/frontend/vite.config.ts",
+    "publishedPath": "versions/demo/frontend/vite.config.ts",
+    "sha256": "3b559d3b300076cf65b807b61a0a6657f1f73b03ab9d764433c27024dcfd2674"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/hardhat.config.cjs",
+    "publishedPath": "versions/demo/hardhat.config.cjs",
+    "sha256": "de7429dbd57b90a2c424b4c23a9b3630c525b422e22c3a17309d147bdfbad456"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/spec/evidence-v2.json",
+    "publishedPath": "versions/demo/spec/evidence-v2.json",
+    "sha256": "3a487fce628a2ba18d2e9301d044e6ce0c5bdd2b860b3b8478ee6263d7bfe219"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/src/evidence.ts",
+    "publishedPath": "versions/demo/src/evidence.ts",
+    "sha256": "2d1bf5bda5d2aa4b3ebdb404bf306cdb91ba11973789c41ced41f2551ca7e243"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/src/instrumentation.ts",
+    "publishedPath": "versions/demo/src/instrumentation.ts",
+    "sha256": "86c666b6c340d0115a73840b7763e79ab9ecec00fd36c2fd7ca1a6b8a28ff92e"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/src/pilot-instrumentation.ts",
+    "publishedPath": "versions/demo/src/pilot-instrumentation.ts",
+    "sha256": "c1f4c5126682065aa8578b9ce9cf7f510fb5a71080ca31ab265efb225cc76d32"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/test/anchoring-helpers.cjs",
+    "publishedPath": "versions/demo/test/anchoring-helpers.cjs",
+    "sha256": "2a096019398151650b0de4f3804a29b1cc48c5d579a08bef0671d1eb2676d433"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/test/anchoring.test.cjs",
+    "publishedPath": "versions/demo/test/anchoring.test.cjs",
+    "sha256": "05d19a4572a4cabf435ef88b78b6bc0ee883a8a4e6df2c9d7d7c4ebd978e5f18"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/test/core.test.cjs",
+    "publishedPath": "versions/demo/test/core.test.cjs",
+    "sha256": "ced22808ea4412de1b94bece2bba606c4ff83c7225361194eef7b96db62c9c50"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/test/helpers.cjs",
+    "publishedPath": "versions/demo/test/helpers.cjs",
+    "sha256": "f996d6c01b82e2954a136bb00299e4c120bdf94ffb67455e5ef1f26f39db339c"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/test/phase7-security.test.cjs",
+    "publishedPath": "versions/demo/test/phase7-security.test.cjs",
+    "sha256": "5a333152ea75d3d2e9e56f46a31ad6e46c10d4a4a80f946731ec963fecef1e65"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/test/proposal.test.cjs",
+    "publishedPath": "versions/demo/test/proposal.test.cjs",
+    "sha256": "1ef61cbb43307023efd6f0f598e5e8e6a7632c9f37c3f5fc45df143707fa9b82"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/tools/frontend.cjs",
+    "publishedPath": "versions/demo/tools/frontend.cjs",
+    "sha256": "5c5f6a60cc19fe7db00ada28a45facd7839b10fd6eadcf323b77346384320370"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/tools/observer-gateway.cjs",
+    "publishedPath": "versions/demo/tools/observer-gateway.cjs",
+    "sha256": "7d40458a921be7bdc5ef2c9c3b42fa5ef307956ddf02907464817384fc30ba30"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/tsconfig.json",
+    "publishedPath": "versions/demo/tsconfig.json",
+    "sha256": "89d938353a0adfe6b7442632036627e44978dea7f8fe0a8b556bac638ed87765"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/verifier/test_reference.py",
+    "publishedPath": "versions/demo/verifier/test_reference.py",
+    "sha256": "f96f120fd62e816915bcc167631afef9916a259aca6a47296ae45a0c9abc53d1"
+  },
+  {
+    "origin": "phase12a1_review_bundle.zip:source/verifier/verify.py",
+    "publishedPath": "versions/demo/verifier/verify.py",
+    "sha256": "4c7ed65d9b927f4ffb6a9e121045627b70b77b263d39c5fc15f8b07c98262a60"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/ApprovalWorkflow.sol/ApprovalWorkflow.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/ApprovalWorkflow.sol/ApprovalWorkflow.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/ApprovalWorkflow.sol/ApprovalWorkflow.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/ApprovalWorkflow.sol/ApprovalWorkflow.json",
+    "sha256": "e3c9926a88cd0b557b0e50965533035c70a03e522817ed2600a39d21ed2ac9c9"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/DistributionRegistry.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/DistributionRegistry.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/DistributionRegistry.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/DistributionRegistry.json",
+    "sha256": "99a411dae2f3ffe6d71358667b13cfe92b3e88b36f0bf69ac284603d8f8689b3"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/EvidenceEligibility.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/EvidenceEligibility.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/EvidenceEligibility.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/EvidenceEligibility.json",
+    "sha256": "0c75a6a99cac1469b4bfe05182cca5bbd14e6d52d85ad9653dfaa748fc7273e7"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/ProcurementRegistry.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/ProcurementRegistry.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/ProcurementRegistry.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/ProcurementRegistry.json",
+    "sha256": "f3b25125d6c7a81b6b5328b162a7f1570080fad0e565981ec305d62e7006cf5c"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/SchoolReceipt.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/SchoolReceipt.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/BusinessModules.sol/SchoolReceipt.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/BusinessModules.sol/SchoolReceipt.json",
+    "sha256": "b2e5039d241996c4d6a051a2378c5d6c289c62752122b9e1e68c21e92220f0d3"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/EvidenceAnchoring.sol/EvidenceAnchoring.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/EvidenceAnchoring.sol/EvidenceAnchoring.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/EvidenceAnchoring.sol/EvidenceAnchoring.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/EvidenceAnchoring.sol/EvidenceAnchoring.json",
+    "sha256": "62e0e00b60b7d7572e2a9109c0a5e743762fde978cad0e16a0ae4d75c77c0ebe"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/InstitutionRegistry.sol/InstitutionRegistry.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/InstitutionRegistry.sol/InstitutionRegistry.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/InstitutionRegistry.sol/InstitutionRegistry.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/InstitutionRegistry.sol/InstitutionRegistry.json",
+    "sha256": "fc3d3c01317f3ae1c35ad16ad4e1d814387768398005cbdf1fe3226f16d5a53b"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/PaymentAuthorization.sol/PaymentAuthorization.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/PaymentAuthorization.sol/PaymentAuthorization.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/PaymentAuthorization.sol/PaymentAuthorization.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/PaymentAuthorization.sol/PaymentAuthorization.json",
+    "sha256": "faa2d74cfde1b0e54a9882131bcbd0f6eed2e513ada6349b0267630ff76b4c4e"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/PaymentAuthorization.sol/UnavailableAnchoring.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/PaymentAuthorization.sol/UnavailableAnchoring.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/PaymentAuthorization.sol/UnavailableAnchoring.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/PaymentAuthorization.sol/UnavailableAnchoring.json",
+    "sha256": "237f9b010f6a6a70bcdedcc01462a3a19c05c389527fa316065d069e46fbb7d0"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/IAnchoring.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/IAnchoring.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/IAnchoring.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/IAnchoring.json",
+    "sha256": "9db1db49663ab2c09b75204a5781bad5211669157121c807fea0a5f1fca44420"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/IRegistry.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/IRegistry.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/IRegistry.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/IRegistry.json",
+    "sha256": "e6ec81716c60cbf8b36baf73462d3fa02a5ecc9a09baef64784de332992b346b"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/IWorkflow.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/IWorkflow.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/IWorkflow.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/IWorkflow.json",
+    "sha256": "166c6b88fbadb51bf758687920efeab0dba8c06fbfb1662aef790bd34377020e"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/Policy.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/Policy.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/Policy.sol/Policy.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/Policy.sol/Policy.json",
+    "sha256": "19e870c3f7397b3322bce0445d7b6746d2f2fe2489ba9f6c3566a4fa51c5e97d"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/SPPGCore.sol/IPaymentCoreBinding.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/SPPGCore.sol/IPaymentCoreBinding.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/SPPGCore.sol/IPaymentCoreBinding.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/SPPGCore.sol/IPaymentCoreBinding.json",
+    "sha256": "da046a779d22369287a5d92aea19eac5c7fdcd27870bf62cb1a0bd4d24475e6c"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/SPPGCore.sol/SPPGCore.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/SPPGCore.sol/SPPGCore.dbg.json",
+    "sha256": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/SPPGCore.sol/SPPGCore.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/SPPGCore.sol/SPPGCore.json",
+    "sha256": "09fa11d668d7d408c197094da73db93107947f051a43f91f1708febf9ad94908"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/test/AnchoringHarness.sol/CoreHarness.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/test/AnchoringHarness.sol/CoreHarness.dbg.json",
+    "sha256": "8899f976091a80ea0a9cdabb1e2a5bdbe2d38ab84d8f0f36bbc264ca1ec16e6e"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/test/AnchoringHarness.sol/CoreHarness.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/test/AnchoringHarness.sol/CoreHarness.json",
+    "sha256": "69130583232a91dda5361ff883d775787caadc68b836577d146db20de6b5108c"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/test/AnchoringHarness.sol/TestAnchoring.dbg.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/test/AnchoringHarness.sol/TestAnchoring.dbg.json",
+    "sha256": "8899f976091a80ea0a9cdabb1e2a5bdbe2d38ab84d8f0f36bbc264ca1ec16e6e"
+  },
+  {
+    "origin": "Stage9B frozen source:artifacts/contracts/test/AnchoringHarness.sol/TestAnchoring.json",
+    "publishedPath": "research/frozen-main-source/artifacts/contracts/test/AnchoringHarness.sol/TestAnchoring.json",
+    "sha256": "1a3617324d30f9e89e1d14368a02c0a6b5a0e45c88970bf85d4da6d1fe30a5c1"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/app.js",
+    "publishedPath": "research/frozen-main-source/backend/build/app.js",
+    "sha256": "d1a0e144ddb09e75820cf7d1b5f5c8e16e5c55a3d8a07f2bf0d084f37a925183"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/application-api.js",
+    "publishedPath": "research/frozen-main-source/backend/build/application-api.js",
+    "sha256": "3f75c03c9061dcdc2507cfee5e075152f6f19ce25b0f475420a37e461aa3b3a2"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/batch-worker.js",
+    "publishedPath": "research/frozen-main-source/backend/build/batch-worker.js",
+    "sha256": "5579d2c90121dd4466cbcbf6e89df198b37536e52467f12b6dbcc5c913ab2868"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/chain.js",
+    "publishedPath": "research/frozen-main-source/backend/build/chain.js",
+    "sha256": "8f580ac0b353eed6e32ed0ebdc04e9133a38907af7a81f100445d9aaea4b8e90"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/frontend-contract.js",
+    "publishedPath": "research/frozen-main-source/backend/build/frontend-contract.js",
+    "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/frontend-read.js",
+    "publishedPath": "research/frozen-main-source/backend/build/frontend-read.js",
+    "sha256": "579f1921cc9f7e8a194fe5efe83ba2cde2c7b9db6fd32020e203ea2e5f77a7af"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/openapi.js",
+    "publishedPath": "research/frozen-main-source/backend/build/openapi.js",
+    "sha256": "e35389865acba4081a8c060c89acf69fd2b86fa6043d91c9a6d6a5c39cfec531"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/repositories.js",
+    "publishedPath": "research/frozen-main-source/backend/build/repositories.js",
+    "sha256": "0eaf3b1a5e0ab0d0434c7953e2f3e20cc082ccaba6c629d386e18bf0ae5f0436"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/routes.js",
+    "publishedPath": "research/frozen-main-source/backend/build/routes.js",
+    "sha256": "b9d5561b5b207c82ae96516bb98d125fa00f76d6298095a90790014960b10a7d"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/rpc-auth.js",
+    "publishedPath": "research/frozen-main-source/backend/build/rpc-auth.js",
+    "sha256": "c2b9f30b566b8e0d66cd40f480102e1b6efeb58abcc468222a360cd6a67193b8"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/security.js",
+    "publishedPath": "research/frozen-main-source/backend/build/security.js",
+    "sha256": "ca984566087881dc0bc6c64f36bae4d2a3143236767fdd7a54fae32681820b8d"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/server.js",
+    "publishedPath": "research/frozen-main-source/backend/build/server.js",
+    "sha256": "1ba2e8ec4135cdc8365594b5349a9d75b35c9febb2af30d2656b3444cb8fe261"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/build/storage.js",
+    "publishedPath": "research/frozen-main-source/backend/build/storage.js",
+    "sha256": "2323fb1e589e2fae71ec8e402d797c33b8e5fbbb3433839b4f6a9c625500413f"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/001_initial.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/001_initial.sql",
+    "sha256": "86005839ac6ca7811e71ac20b662b949dcd30d4711d13010e06ee9dcf6453d6b"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/002_integration.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/002_integration.sql",
+    "sha256": "275c55ff7f49dd06160634cb129973fd60808df9a505d6fd0f77b40fbc2cf654"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/003_projection_views.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/003_projection_views.sql",
+    "sha256": "21a29fc2115d786fb529b6a2f6e192a842916cc9eb7ef125c91a5cc656c1ae11"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/004_corrections.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/004_corrections.sql",
+    "sha256": "fbe5f3703b84ab42e3a0ebb23f2b20645be312ba4028feb17ff487afb48924eb"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/005_observation_idempotency.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/005_observation_idempotency.sql",
+    "sha256": "162aceefbd91882ed5aea989e36d42b95360a8923b2b10f60e8fcc8ebd7af782"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/006_document_bindings.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/006_document_bindings.sql",
+    "sha256": "2e6736f0535b5bae8e17b95c1872bbd5ba16f67e0fe5bf071e0654fe56c040f6"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/007_record_latency.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/007_record_latency.sql",
+    "sha256": "fe991c934650ec993c802051cd7e1a7e57f9f214c7eb328c826c2413557afb59"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/migrations/008_session_renewal.sql",
+    "publishedPath": "research/frozen-main-source/backend/migrations/008_session_renewal.sql",
+    "sha256": "44f9625bcfc84bcabdbddec8f224878256196c557032e333ab82b5a9bcadbf39"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/app.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/app.ts",
+    "sha256": "080371e15edf7589fd19f21f617459045be5439f63fe556e731977f82a1d7c5c"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/application-api.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/application-api.ts",
+    "sha256": "13a31d9e182dc85c46f3e10071960335ec48d31a7f3c322abc5c5e5676279b21"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/batch-worker.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/batch-worker.ts",
+    "sha256": "20a841354dc592b9660c396e80074eb3ce1426c23f8f790eb6d7c3120ce9bd8c"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/chain.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/chain.ts",
+    "sha256": "e1f6b8ec94acdf680c82c533f4d4c8cadbb824f6ea509e39ccd39fca3373baac"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/frontend-contract.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/frontend-contract.ts",
+    "sha256": "7fa68638e13ad1ee61645e8e2acfd81a81ecb4faf6c9fda816729928ee0dc1e4"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/frontend-read.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/frontend-read.ts",
+    "sha256": "5077e5cbe0d36d33256ce5094bf4333e9b666ee2c1a38e7bb5570014ce36f63b"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/openapi.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/openapi.ts",
+    "sha256": "f4f2561dcf743f3b5e90ddc87be529db475c10a2cd9aea20c2a2f460c59899ba"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/repositories.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/repositories.ts",
+    "sha256": "5dc8a79d2ae832b13ca6ecd0b6c80d059dc61182537c8ca60fc448c877aac4fc"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/routes.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/routes.ts",
+    "sha256": "82820523ce5960024b2e69ec9b13449aae622141c1b5f6dfd22cf4b54e584ec0"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/rpc-auth.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/rpc-auth.ts",
+    "sha256": "bccdd72a7c3f88ca5a6d7f7239f6b8a8eed72d20e359a1c13b5ecdee633f7886"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/security.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/security.ts",
+    "sha256": "96fc5468ba7a54c861cb3c7b13a54eacbb43143ba5af070f5fca3a1e5bd71f75"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/server.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/server.ts",
+    "sha256": "6ae1f55fc2f8afc294160cba3054b591e880f3d30e1b3ea1eac44711e8b7ac3b"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/src/storage.ts",
+    "publishedPath": "research/frozen-main-source/backend/src/storage.ts",
+    "sha256": "10dff5e171a81c25cf7aaf313e2c3cc459ce125d498f84e22001fb752f7c2c26"
+  },
+  {
+    "origin": "Stage9B frozen source:backend/tsconfig.json",
+    "publishedPath": "research/frozen-main-source/backend/tsconfig.json",
+    "sha256": "0fdc0b2b7e52db607b8c06348b2583f7099c02c6d83f9709af1f6ecddd47a0a9"
+  },
+  {
+    "origin": "Stage9B frozen source:compose.yaml",
+    "publishedPath": "research/frozen-main-source/compose.yaml",
+    "sha256": "8862a2ec4da46362d08e005140871a13d91a098365e66908b154cfc409e78007"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/ApprovalWorkflow.sol",
+    "publishedPath": "research/frozen-main-source/contracts/ApprovalWorkflow.sol",
+    "sha256": "ac87509ff61f3f347254d18046afb59af9762558dfa5f2c5b569ad8b75a4e58f"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/BusinessModules.sol",
+    "publishedPath": "research/frozen-main-source/contracts/BusinessModules.sol",
+    "sha256": "4fb39230b22e7413d83ac049539f5bdcaa9d56cd409ee6ac84f43eb1e94e58ac"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/EvidenceAnchoring.sol",
+    "publishedPath": "research/frozen-main-source/contracts/EvidenceAnchoring.sol",
+    "sha256": "c51024e3e4ea9a45f9768c04328239d595801a3a4413dada68b95a1f0dbcdbf6"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/InstitutionRegistry.sol",
+    "publishedPath": "research/frozen-main-source/contracts/InstitutionRegistry.sol",
+    "sha256": "f2f07b925446b3f4cd77fab51341f3c2d1b2d7cf5311c259690186b477f2f9ff"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/PaymentAuthorization.sol",
+    "publishedPath": "research/frozen-main-source/contracts/PaymentAuthorization.sol",
+    "sha256": "1ec4d6187a5a6c690905576d4b265e7287b04a17de7f33c49d7243655d51e6c4"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/Policy.sol",
+    "publishedPath": "research/frozen-main-source/contracts/Policy.sol",
+    "sha256": "cae1af07d97d866480a3f9a2038c1abe4bec6929d6433d32f2adca17f6e226e6"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/SPPGCore.sol",
+    "publishedPath": "research/frozen-main-source/contracts/SPPGCore.sol",
+    "sha256": "0fd20db91c75ff52f7a0e87ea7d8855fd5325144d01da199cef4dd665a64073c"
+  },
+  {
+    "origin": "Stage9B frozen source:contracts/test/AnchoringHarness.sol",
+    "publishedPath": "research/frozen-main-source/contracts/test/AnchoringHarness.sol",
+    "sha256": "d433a4dfc3553b0cc549e9be4395864651667547ccbd2898e28fda10e9827e99"
+  },
+  {
+    "origin": "Stage9B frozen source:dist/src/evidence.js",
+    "publishedPath": "research/frozen-main-source/dist/src/evidence.js",
+    "sha256": "ae6063c26444848f31ed5290b53f783e7e8fbb441f119dca1cc27116a0676d80"
+  },
+  {
+    "origin": "Stage9B frozen source:dist/src/instrumentation.js",
+    "publishedPath": "research/frozen-main-source/dist/src/instrumentation.js",
+    "sha256": "e1810d59e486e124d072111b0ffe0f57cd0dfc5e5bfbe5bb62ba550fe14c0809"
+  },
+  {
+    "origin": "Stage9B frozen source:dist/src/pilot-instrumentation.js",
+    "publishedPath": "research/frozen-main-source/dist/src/pilot-instrumentation.js",
+    "sha256": "5ed3cabe38b5cd20a0014894061f718d5d5b8969d7773e4e0ba25bbe4295fe4d"
+  },
+  {
+    "origin": "Stage9B frozen source:network/deployment-manifest.json",
+    "publishedPath": "research/frozen-main-source/network/deployment-manifest.json",
+    "sha256": "c3c231ae7fe753da10e4cbe50c436b31fb2b77748a03bbe95af671cb4dcb5b5a"
+  },
+  {
+    "origin": "Stage9B frozen source:network/genesis.json",
+    "publishedPath": "research/frozen-main-source/network/genesis.json",
+    "sha256": "5c2f7440d2d03eadacd7aefee0c15b1f56cd0a7177e868023493a41a3684e854"
+  },
+  {
+    "origin": "Stage9B frozen source:package-lock.json",
+    "publishedPath": "research/frozen-main-source/package-lock.json",
+    "sha256": "e3b0d19c6a4f28e3eed6ab68e1b8ec1ea631d03cf40817342c619a1d48f6573c"
+  },
+  {
+    "origin": "Stage9B frozen source:package.json",
+    "publishedPath": "research/frozen-main-source/package.original.json",
+    "sha256": "4e3b70999dc22adb65414eae93401e5c802bcadbf7c4fea80d9510012b1b792c"
+  },
+  {
+    "origin": "Stage9B frozen source:spec/evidence-v2.json",
+    "publishedPath": "research/frozen-main-source/spec/evidence-v2.json",
+    "sha256": "3a487fce628a2ba18d2e9301d044e6ce0c5bdd2b860b3b8478ee6263d7bfe219"
+  },
+  {
+    "origin": "Stage9B frozen source:src/evidence.ts",
+    "publishedPath": "research/frozen-main-source/src/evidence.ts",
+    "sha256": "2d1bf5bda5d2aa4b3ebdb404bf306cdb91ba11973789c41ced41f2551ca7e243"
+  },
+  {
+    "origin": "Stage9B frozen source:src/instrumentation.ts",
+    "publishedPath": "research/frozen-main-source/src/instrumentation.ts",
+    "sha256": "86c666b6c340d0115a73840b7763e79ab9ecec00fd36c2fd7ca1a6b8a28ff92e"
+  },
+  {
+    "origin": "Stage9B frozen source:src/pilot-instrumentation.ts",
+    "publishedPath": "research/frozen-main-source/src/pilot-instrumentation.ts",
+    "sha256": "c1f4c5126682065aa8578b9ce9cf7f510fb5a71080ca31ab265efb225cc76d32"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase8-pilot.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase8-pilot.cjs",
+    "sha256": "6fba48b649324ab28d9be2a38ebc65582c9d1b89da912e55088acd3c53e03ad3"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase8-verify.py",
+    "publishedPath": "research/frozen-main-source/tools/phase8-verify.py",
+    "sha256": "b7dde4238acd1ff7da1a22742f54631fb0719153948a81f4cd802dcdf1e6b01f"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/analyze.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/analyze.py",
+    "sha256": "bc974b7e85d5f922f5ccd64188c76d810a520a2a053b8b29afd93ac6efcceccd"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/atomic-snapshot.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/atomic-snapshot.cjs",
+    "sha256": "f17875a02f92e194cf7d35a387ce314cb363ca8c5c70e2f4850c8df6a00b0ae1"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/atomic-snapshot.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/atomic-snapshot.test.cjs",
+    "sha256": "4119539a833ae4e65d72c3e874bf8d4a0eea884c49bbd06368eabb012031de98"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/base-backend-regression.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/base-backend-regression.cjs",
+    "sha256": "36dca300b1ac5893855c7a9b4728ff3747eb2fbc58ae153cd231e738c9f17cbb"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/build-engine.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/build-engine.py",
+    "sha256": "e347eff9662d3c895b3f0f98beebad92a1f7b83d5e6ebff8fe98b331bfc6416a"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/campaign.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/campaign.cjs",
+    "sha256": "487b74e331b217777e969af8377fea776128b4770a1df4c7de2f10b6eaa9caa1"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/charts.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/charts.py",
+    "sha256": "616dd10dca4b9770925bf664cfe20ed0d6b5fba9a5a16cc47483822d1fdee824"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/checkpoint-diagnosis.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/checkpoint-diagnosis.cjs",
+    "sha256": "2103846fa587b9543d9d1eaea19699ea5ee5eede3d056ed6ae239e79e806dbd2"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/checkpoint-recovery.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/checkpoint-recovery.test.cjs",
+    "sha256": "c489a7724d8b8576192cd0be9c255eac30d4032b495b2c97d11aa7a218dfcb67"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/durable-log.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/durable-log.cjs",
+    "sha256": "4121991eaff869e21a7b8496d4eba8a4ba7dc911039fd316bbc9c44c72cbb77b"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/durable-log.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/durable-log.test.cjs",
+    "sha256": "9cdf9c8b37bf48199209ad2593a168592ce9ddd6878599f825a8c072eb050958"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/engine-routines.inc",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/engine-routines.inc",
+    "sha256": "ec169ac9e034c474b3b7024a3953fc451c06840c8713c4f25ad6bd5bd2a9cfd8"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/engine.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/engine.cjs",
+    "sha256": "eded7463d115f1a082f91acbeeff39145ce40644953657484272b09a1240cb93"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/freeze-review-revision.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/freeze-review-revision.py",
+    "sha256": "2fb239b744c9bdb8af4c445bb33350b7de84bcd21473b17d13fb2211a7f8cce0"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/history-probe.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/history-probe.cjs",
+    "sha256": "f08144b3f4f8ec6e491d736fc920a2798f671b0ee66e521e748ca245e77cb9c3"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/host-sample.ps1",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/host-sample.ps1",
+    "sha256": "d4b00a7799c3bfcd055a00eceab00926198da61aefd2cdc49e8d1c19225f0fd5"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/interruption-audit.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/interruption-audit.cjs",
+    "sha256": "b2bf9e0750df25dae1b286a2f669f987153fcf85c642498cb2a2b9762f6d4d4b"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/lab.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/lab.cjs",
+    "sha256": "d793b4b5f2951e07011132155940817ed7f6b348e5b4c19f22a651020220d5ae"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/lifetime-gate.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/lifetime-gate.cjs",
+    "sha256": "19f747434a6a761ea4cccd682bb449d4294a2b0f2e42e8a238f07e1babbfee9f"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/overload-check.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/overload-check.cjs",
+    "sha256": "6df61c140d1a60f6f224b7e57d738390568365adcc234e836b0ba9de76be8d88"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/package-review.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/package-review.py",
+    "sha256": "dc25e09fdf32e76d8adf382763b8c4c91f0805d435974eb34e2c5ce8cedbfc76"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/postprocess.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/postprocess.cjs",
+    "sha256": "548bccc88bbbd7330b14e5c8f7cf5c2f99ac8cf1aa374797d48b3b1cfa019612"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/progress.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/progress.cjs",
+    "sha256": "14474c88762456f200e72d20ebc9233acc446fecad8f62ec851cc3c61c48c34a"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/propose-protocol.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/propose-protocol.py",
+    "sha256": "7db353a33265ac3b38bc3fce7aa1c1fc2d6b999fe690dfd365da7c9726ef200c"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/reconcile.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/reconcile.cjs",
+    "sha256": "37785e2dfba709691ca073767be98440d881c72df6e813ccfa7716d9e4bf5f02"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/recover-index-checkpoint.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/recover-index-checkpoint.cjs",
+    "sha256": "42c6e3eb12bc768ba9a44326a1ec6c49c9c7a7ef110af38c760f2d1857b9f47e"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/reports.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/reports.py",
+    "sha256": "2b3daf3b51a8f55309f093f534d2461d960e5d0534e435664530a0692da22585"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/resource-monitor.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/resource-monitor.cjs",
+    "sha256": "fe9d70fdfa0bd5ab2a7d35d4b003cb7c9abb32015949cdb7bb8532bd24611416"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/rolling-reset.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/rolling-reset.cjs",
+    "sha256": "5584c256bdae41fcd5e24e232b7f4c745ded062a93bb0e49640ad3ab31c1b3ad"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/rpc-auth.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/rpc-auth.test.cjs",
+    "sha256": "a12c20509dc92095d400cb8b815afd691fea65bff588bb5c1b6f48444e15611c"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/rpc-live-renewal.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/rpc-live-renewal.cjs",
+    "sha256": "3449c77f0f12d891de80bd12d07417ae57c906221b746da400530a4121b66b42"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/security-unit.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/security-unit.cjs",
+    "sha256": "96b0661405b7a04afc7dbcd7afe7d96af00269080ba1297229e884c13cbe3733"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/session.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/session.test.cjs",
+    "sha256": "45defd2ba16b571e83f0a0e50d1a6a96810bae83fa4f87f8aa27b3b2dcb687cc"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/snapshot-windows-integration.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/snapshot-windows-integration.cjs",
+    "sha256": "40aa109aa1015f4ba255d0b660ce9f37517cea1abe5ff12e7edfd7275a3232d2"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/validate-archive.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/validate-archive.py",
+    "sha256": "325241633d2f11686bb016e67cf306128a25be4af92b1c97b55a5bf065133787"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9a/validate-journals.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9a/validate-journals.cjs",
+    "sha256": "97deb600fbc1ddec5216d4ed71e3b90daa0ef3207ca5877872104f0fa832f562"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/README.md",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/README.md",
+    "sha256": "f10ad365c1ee78b39b9d752444bb37a05fb03b33e47b5cf249a8af9d573b3d61"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/accounting.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/accounting.cjs",
+    "sha256": "04dfbe00e5cb84608d834839367810994a89aaea4f704b5188fb2de6fa3fabe0"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/accounting.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/accounting.test.cjs",
+    "sha256": "037f41f439b323f485aa39049c02090e71550c3b5a667b4e5778316efcb23dde"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/analyze.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/analyze.cjs",
+    "sha256": "f587e35bf622413ff4b3344b89d21a1cdc6de4c8eb381cfdae10d4551c32c32b"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/analyze.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/analyze.test.cjs",
+    "sha256": "44877edee495414a2f92fb1006362d80ca12febbe7767c3ec9b84043b49f102e"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/annotate-run.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/annotate-run.cjs",
+    "sha256": "76684d41f1feb84efa133963ecadc257d069483bc93f57a51bf7450b2ff439ac"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/atomic-snapshot.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/atomic-snapshot.cjs",
+    "sha256": "c72f03614a45ce78bedfe2daca842238a8112bdfe4c5c4778d7858e810fd824b"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/atomic-snapshot.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/atomic-snapshot.test.cjs",
+    "sha256": "20e2ac264baea17ca784332f67d3ce1ade691dd88b666f0e119e7e743ce8ac02"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/base-backend-regression.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/base-backend-regression.cjs",
+    "sha256": "a2d18d039b33b92aceccd96ae9fdb59355aef60e966f5ee6921664292386c4cf"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/build-engine.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/build-engine.py",
+    "sha256": "f1d4c2898b7e501e9415c777284501da5fbc3ec809b880cff2c51df8cbc78dfc"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/checkpoint-recovery.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/checkpoint-recovery.test.cjs",
+    "sha256": "16955878d4e85f350e192ca691ee5b07436ad9afca4b2b4eb7598c87f3d4d49c"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/checkpoint.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/checkpoint.cjs",
+    "sha256": "3e9d7b6b9c7ebe7a418d4770f2c9546b4f0119b6b12774bc46203de2bc2ce1dd"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/controller.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/controller.cjs",
+    "sha256": "d3497dedae1a7268d6e5536132e46c08bbb42df4482aabbfae8ec34a609f0be2"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/durable-log.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/durable-log.cjs",
+    "sha256": "60ec431a9395f056500d9252970b400f29d76539f38647b8fa7a1f7050a2a921"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/durable-log.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/durable-log.test.cjs",
+    "sha256": "6dba3b3d68bb0c66f54a533ce54ad781987afe3005186a406ca5ba2b4601057d"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/engine.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/engine.cjs",
+    "sha256": "4aa1ea955354ff9339d2cb33237894aad8658d75ade8cf39babec126285fa11e"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/finalize.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/finalize.py",
+    "sha256": "a6b530f673e9258cf876d994492412313ece82552a9da17e4f6c282e513ad789"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/freeze.py",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/freeze.py",
+    "sha256": "19a15fe5252bb918843f915653d0b3ffbac946de536ba901571fb6a98220ccf4"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/gate-and-main.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/gate-and-main.cjs",
+    "sha256": "768bda3b217730b5a36a16f948d5576febde73cc8ec789bf2221a5e23156cf6c"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/host-sample.ps1",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/host-sample.ps1",
+    "sha256": "7397bc85927b66f972a6f9745856d65873ecf97070e919dc06c0541c19abc3b6"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/journal-frames.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/journal-frames.cjs",
+    "sha256": "232ba60128ebe1124d429b226d3f732cacfa186ec984f64f4708803336bd5232"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/journal-frames.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/journal-frames.test.cjs",
+    "sha256": "8ff808b4f9d4e25993a9d78ee7952a7cfecfada9b1f9c9ae88e5da0a97a12403"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/lab.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/lab.cjs",
+    "sha256": "02850528053bd3d7dc2a21c8825c29549333a8b68cfd4659765ab775b02a8573"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/monitor.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/monitor.test.cjs",
+    "sha256": "ddb68b536e12fd4c0807aa7f15e140d4dcf606531217582ca762ce3bc9c551e5"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/policy.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/policy.cjs",
+    "sha256": "8c72cd3415f8a585fa9a010334af790da5a3cf9ed8179648896bbd1bccfd1511"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/policy.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/policy.test.cjs",
+    "sha256": "d093d136ba9dff5384c146d4696b83fd3642b04b2cdd2f732c8de5e014b950ea"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/readiness.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/readiness.cjs",
+    "sha256": "c13f38d9951b039c9cfe8f29f4079f12125d34329db9a526b621e547a0d4a052"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/reconcile-run.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/reconcile-run.cjs",
+    "sha256": "f5c1cb367325a5998db2bfefc6eed0c882d473b8ef4f49ce007a7b478a4ceaf6"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/recover-group.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/recover-group.cjs",
+    "sha256": "f09fa3b0b5d02953163fcd5e7de0bb4814152415137a75e1e08b0b4ac2cf5a8c"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/recover-index-checkpoint.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/recover-index-checkpoint.cjs",
+    "sha256": "20201cb5bbd8d31e3944df748b489faffe5a887dae0273b4413d63724aa531ac"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/resource-monitor.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/resource-monitor.cjs",
+    "sha256": "a7fec5051bb1d762faf105970ace52cbbd4a2b8558d7d057d6345d1d1baa3729"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/rolling-reset.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/rolling-reset.cjs",
+    "sha256": "192ca4b3c669b4d6c97e81974e77d09e947e7931e71cc2f1698eae1d35ef4d31"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/rpc-auth.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/rpc-auth.test.cjs",
+    "sha256": "a12c20509dc92095d400cb8b815afd691fea65bff588bb5c1b6f48444e15611c"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/run-engine.inc",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/run-engine.inc",
+    "sha256": "27115825c2bf505e7ae1ef87b7e35b77681d8b97927050bb8ed2f423e75514b0"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/security-unit.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/security-unit.cjs",
+    "sha256": "2368230855697ea20b8477ad9c09e2d34219f2a5d23d00733b7f8b08fc9084f8"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/session.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/session.test.cjs",
+    "sha256": "f85f1d01f477c624a62f46a16cd3db16c8a458dbe2171fbd23acc194d3fbc570"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/state.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/state.cjs",
+    "sha256": "d9416d0df0e6f062cbec142392cf9e6f10a4ed28bd20d96996aff0e36c929b81"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/supervise.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/supervise.cjs",
+    "sha256": "7809218b3c9b04a190e07bcabd5dac25afb5bdd246bdb43a51e77e6b7df118ee"
+  },
+  {
+    "origin": "Stage9B frozen source:tsconfig.json",
+    "publishedPath": "research/frozen-main-source/tsconfig.json",
+    "sha256": "89d938353a0adfe6b7442632036627e44978dea7f8fe0a8b556bac638ed87765"
+  },
+  {
+    "origin": "Stage9B frozen source:verifier/test_reference.py",
+    "publishedPath": "research/frozen-main-source/verifier/test_reference.py",
+    "sha256": "f96f120fd62e816915bcc167631afef9916a259aca6a47296ae45a0c9abc53d1"
+  },
+  {
+    "origin": "Stage9B frozen source:verifier/verify.py",
+    "publishedPath": "research/frozen-main-source/verifier/verify.py",
+    "sha256": "4c7ed65d9b927f4ffb6a9e121045627b70b77b263d39c5fc15f8b07c98262a60"
+  },
+  {
+    "origin": "Stage9B frozen source:tools/phase9b/budget-model.test.cjs",
+    "publishedPath": "research/frozen-main-source/tools/phase9b/budget-model.test.cjs",
+    "sha256": "ada2a354b45c82bd056d92f0e15d9fb372164060b69999dc5c02d9672c55c99e"
+  },
+  {
+    "origin": "Phase12A historical working source:test/anchoring-helpers.cjs",
+    "publishedPath": "versions/historical/test/anchoring-helpers.cjs",
+    "sha256": "3359a460e20b1291fb941d256ec29c2e23204e2fd4a7ca708e9e2539f98f2f1e"
+  },
+  {
+    "origin": "Phase12A historical working source:test/anchoring.test.cjs",
+    "publishedPath": "versions/historical/test/anchoring.test.cjs",
+    "sha256": "05d19a4572a4cabf435ef88b78b6bc0ee883a8a4e6df2c9d7d7c4ebd978e5f18"
+  },
+  {
+    "origin": "Phase12A historical working source:test/core.test.cjs",
+    "publishedPath": "versions/historical/test/core.test.cjs",
+    "sha256": "ced22808ea4412de1b94bece2bba606c4ff83c7225361194eef7b96db62c9c50"
+  },
+  {
+    "origin": "Phase12A historical working source:test/helpers.cjs",
+    "publishedPath": "versions/historical/test/helpers.cjs",
+    "sha256": "23e73f52ede339af785be6667b30a13cd240ac2bc6e35125d3732d04930702a6"
+  },
+  {
+    "origin": "Phase12A historical working source:test/phase7-security.test.cjs",
+    "publishedPath": "versions/historical/test/phase7-security.test.cjs",
+    "sha256": "5a333152ea75d3d2e9e56f46a31ad6e46c10d4a4a80f946731ec963fecef1e65"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/api.ts",
+    "publishedPath": "versions/historical/frontend/src/api.ts",
+    "sha256": "f15bf8bea332abd9038b5045eaf2bfdf760f7dac09f560f581f5a83a74ba2b78"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/App.tsx",
+    "publishedPath": "versions/historical/frontend/src/App.tsx",
+    "sha256": "c0fb5171289d1db57ff62be76bb37dfab075a79ee1b32bc4e5d4983bb605124c"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/Audit.tsx",
+    "publishedPath": "versions/historical/frontend/src/Audit.tsx",
+    "sha256": "44593f157eeea5285e0c71664563509515d858f188ca816ea722a9e6429df7ab"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/Camera.tsx",
+    "publishedPath": "versions/historical/frontend/src/Camera.tsx",
+    "sha256": "c3d1e1681cf3c1406aec425f6df23e27660d0428e8c877b29fb1ce5cf10c92f2"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/Disputes.tsx",
+    "publishedPath": "versions/historical/frontend/src/Disputes.tsx",
+    "sha256": "560d9ca97916b97480c991402932585f805e86a5fbe85cc64b75c5c832d4158f"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/DocumentInput.tsx",
+    "publishedPath": "versions/historical/frontend/src/DocumentInput.tsx",
+    "sha256": "090c94b60c9e7a52a42d582d404b3108e2a3700d19abd6dcbdb37baad17c37a5"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/main.tsx",
+    "publishedPath": "versions/historical/frontend/src/main.tsx",
+    "sha256": "95958c1970945b01889d0e1640bc6939a1d32b0ef012eb1dd03dd1547de07ecb"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/ReceiptReview.tsx",
+    "publishedPath": "versions/historical/frontend/src/ReceiptReview.tsx",
+    "sha256": "9f64deb3aa6336202c056e31587826ec87df8d5a13c2ddb01dc28c20df7c2f5f"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/ResearchArchive.tsx",
+    "publishedPath": "versions/historical/frontend/src/ResearchArchive.tsx",
+    "sha256": "57d8fd19c976183cf4f90d5257bded91308944524af0e814e2f21217742523fb"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/ResearchFacts.tsx",
+    "publishedPath": "versions/historical/frontend/src/ResearchFacts.tsx",
+    "sha256": "5a8bd5a31803a4401841aee1da4b1b779c22a8e8e3ace6294a0e2f481aa51e3b"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/ResearchMeasurements.tsx",
+    "publishedPath": "versions/historical/frontend/src/ResearchMeasurements.tsx",
+    "sha256": "a49510b35eaa08fc94243ffe6a9a3c29fb81b4b699984ae57094383f0269105e"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/style.css",
+    "publishedPath": "versions/historical/frontend/src/style.css",
+    "sha256": "d0a0644d8a729745306dbc4b40ce266e67fa51e914e1024c277068a783156812"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/TransactionRetry.tsx",
+    "publishedPath": "versions/historical/frontend/src/TransactionRetry.tsx",
+    "sha256": "ba88c5abc461a580355b1b46ac28a0bb26c946e2330892e8adb56c150a08e377"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/Verification.tsx",
+    "publishedPath": "versions/historical/frontend/src/Verification.tsx",
+    "sha256": "d0c8986423dc0445f38d836d9cfed2a627a633cad5082e8b20039177ef0f9ca2"
+  },
+  {
+    "origin": "Phase12A historical working source:frontend/src/wallet.ts",
+    "publishedPath": "versions/historical/frontend/src/wallet.ts",
+    "sha256": "483a5080a94c82a3eb722bb99b6d8360751d6bf62c2039eea8504aedd4dd3a03"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/execution-protocol.json",
+    "publishedPath": "research/phase-9-report/stage-9b/execution-protocol.json",
+    "sha256": "7b572a309cfc71e3c060e481a1158a33df201717ce4ac99fd55d9baca56468b9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/experiment_runs.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/experiment_runs.csv",
+    "sha256": "8d388bdac219eb92a90e40b2e2c8ef8ced78cd4576d03b1cfc3724ea6bfc57a9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/invalid_attempts.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/invalid_attempts.csv",
+    "sha256": "8db85dc6d5053f29998597a456a0ca4f26a0415938db4d00be5e1a73d9673795"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/main_matrix_status.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/main_matrix_status.csv",
+    "sha256": "bfcd27af74f0293101bc0b42e4c31145f757483f5fa043a2c476bdedaa52b076"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/paired_effects.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/paired_effects.csv",
+    "sha256": "88c5ba498af4ed9b9a3770142ce7a03fd86483ff157059ac918ae3fa96a0e2b8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/proof_measurements.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/proof_measurements.csv",
+    "sha256": "68ba70f196adfcbd78b66ec3fbd72705b19c024b0f97ec7c1f004ae73c07f705"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/raw_records.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/raw_records.csv",
+    "sha256": "1acf13241a83d445ae389fbdf17826d44f447d0a6b22d331ae3cd03bb1fe2adf"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/raw_transactions.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/raw_transactions.csv",
+    "sha256": "0852b628b8c52123a447ce6c382d86edf26831d91bcf931f640f0026215f518d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/analysis/resource_measurements.csv",
+    "publishedPath": "research/phase-9-report/stage-9b/main/analysis/resource_measurements.csv",
+    "sha256": "c6e78fe9c3206841a70419109391603ca521b1cb809bf71d46568680ee6a0646"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/campaign.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/campaign.json",
+    "sha256": "6d629418a00e996dd6381c4d7bf6b384fc1371f155dfce7ce573354d993474ed"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/matrix-status.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/matrix-status.json",
+    "sha256": "c9b58c858d8991e0b1ba954b8801f524fa3c784cac543ac48b397e005ee47c6f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt2/user-interruption.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt2/user-interruption.json",
+    "sha256": "d5bff26b4ff032c09f0a53a541b6e807c8431a1acec4637fd022552886be4087"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/dataset.json",
+    "sha256": "863b7b45fec168f40540c06bc320925faf9c4f316febc0c1a6a6be4f4e312b31"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/four-rpc-verification.json",
+    "sha256": "aa98a9e8bd149fd61257933f0a7b5422105de5ffe300cc12798b0030d49aaac7"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/measurement-started.json",
+    "sha256": "0bbf8fb090d8d40e9b125f67305187340d25c3b052c91a71bb0624cb49133fba"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/proof-packages.json",
+    "sha256": "3b01cac6362a23691a9829818dbf7aae504c654cecd6048fdf7b07d1cadd2328"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/python-verification.json",
+    "sha256": "2844094bd390a6a8ac4726a0a5a33e2a8b7b789383c13e4ffcba0a2df65166b9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/result.json",
+    "sha256": "11651693a32508828391e84eb5aeb2f948d85fa1b660abedca09585a2922ee95"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3/run-config.json",
+    "sha256": "da9da08cb4c4347c371807826c97467402a7808d5cd78e732bc4a8b87ec780f5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/dataset.json",
+    "sha256": "bd0d4ca065ee4fc4f37c82c12e466f9e854e25854d1c1474313ce96a5a448ba6"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/four-rpc-verification.json",
+    "sha256": "673e6f4096fb8adf4fc24451327ded9ecdd9fd988c6f20dc5b062eac1ed696f4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/measurement-started.json",
+    "sha256": "79af9a099f2e34b5218ead57496e2e9f4b47da31b37a3f836c35f27f371e15ef"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/proof-packages.json",
+    "sha256": "d165ff4c2f185edeef871f0456dfe4eb200223d737567f1e3b8a59e6a060ae2e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/python-verification.json",
+    "sha256": "2a477a339caaba4c416e70ea9704745f0754956fbf9e20bc399030da518c9c51"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/result.json",
+    "sha256": "3be60c71624bb7fabd4d0c22d504f01997828b82ca5ca37b61f8db253899a960"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3/run-config.json",
+    "sha256": "5b0d013d189972fa004102c8df4fb71b851427d9f5d7d6e91d33ff6eaaa6a2aa"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt1/failure.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt1/failure.json",
+    "sha256": "5b2241806fc81d0427a34536f84ec048cb707b396d53db8496c35f002cf698a9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/dataset.json",
+    "sha256": "b7f7b3850e87d0da78c3b46a252877e3e85ca367c750f5acaf0173059ec8d9da"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/four-rpc-verification.json",
+    "sha256": "dc7a43ee02625ae955d61b8e0b95041cd272f00b815060a52533e552f0cb35b1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/measurement-started.json",
+    "sha256": "b907a891b8d93dc6ed7c7666a668822fdc4a21133ce18d9ea8848fd6971072d5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/proof-packages.json",
+    "sha256": "428f2c1a0d9f6fd81695788f48e787cae6e7f598f61f386dc7ce01c00adc87bc"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/python-verification.json",
+    "sha256": "25be50f597a1c4872e006ae03375264b191c7bd38f87957dfd30ab9d24437385"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/result.json",
+    "sha256": "25d0576bb609c9592c2d7ac5b0487191c3f433ee85b03116777e43dac7ae0295"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3/run-config.json",
+    "sha256": "19c1bbfeb9755b575933a55d3846c376af0e143d15a28ad997d05d8d0fb5680a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/dataset.json",
+    "sha256": "55480d4a8cc82f80cac7f16df7be0491ba41cee47de8bc395fce4529d3e63368"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/four-rpc-verification.json",
+    "sha256": "839fde4bc9bf503383a748386e369d261f0d1f5b7590fd01c6774aa84da7af9f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/measurement-started.json",
+    "sha256": "b420db381cf3a74c61a924a9c510c904566799a7ce49f69e6a8f97bd5044aaad"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/proof-packages.json",
+    "sha256": "1cfd9c389fb751ad5e60735718fa4da4c64b159fe26048a5f360b8158def34a5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/python-verification.json",
+    "sha256": "5e2317c7b2a708e4da642350d9282e5dd9ca56ec285b574a021744b3a470a5f3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/result.json",
+    "sha256": "3e1d853c9c9e19cb50a14dc7f5529b5333e6dfd29945e786caea2c3a0480b342"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1/run-config.json",
+    "sha256": "dfa542312cc713866e3d7d31567a8e131df49cb797ef105aeb95347c17b80418"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/dataset.json",
+    "sha256": "acd1d62690d34ab6859eabe93b49c972f0551cf42b9fbaf751db02b1246c4a7a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/four-rpc-verification.json",
+    "sha256": "419150031bfa0277a25f4f1961f90d061f2613aea56999c35e8bc154d2c789d7"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/measurement-started.json",
+    "sha256": "08db01275e79ecb13e7b92189d451640f841634fdc89e6215ed03dd16659c720"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/proof-packages.json",
+    "sha256": "e49e6228dad08f9296bed3b9754ee30787f8e6d05c8cce1f66ab1f0f2382c049"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/python-verification.json",
+    "sha256": "f7f5e3a080ae128cc5d798a4f68965a74b43f1b93fe5802d54ec456d5386fdce"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/result.json",
+    "sha256": "98e672f6243885470128cb4c5e21e857a8668c592b1782f963e07161e60c618b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1/run-config.json",
+    "sha256": "44d968445b998a0f40b9aa0bcbfad5716ec588b8fd9d83a0a8129af1c444fa1a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/dataset.json",
+    "sha256": "a6fb12a1eb1327ac004af2f79fab201b30bf67380b16abe7824f2c0d52ff05df"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/four-rpc-verification.json",
+    "sha256": "ce085fba7f4335010a7fc099315c252a79ac046013d222f85a85ed6d2dd7f2e7"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/measurement-started.json",
+    "sha256": "1043803939982f8f897f591262e2a3c2ee8fb064bc57fbe71105c1ac04d4d93f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/proof-packages.json",
+    "sha256": "4ef043368caf7f5c455b82bd03b29afd3c3c4d52efcfa06f3acbb994dcd1379d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/python-verification.json",
+    "sha256": "6b2c2edf20abb21d59f7ae266c9364774bd7a61712c6c8e281f2ad68da3b5c2c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/result.json",
+    "sha256": "35fc7dbe425c071d52bfee4fca71bd97526022c95732b262637fdd2f5bb20f50"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1/run-config.json",
+    "sha256": "f0acf65fd4502042ad0be52fd3aff0257c2b55f6575631b6dc0b1cf3fec47ed9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/dataset.json",
+    "sha256": "e46b0cc833480283666f2564d8a97e347e8140be62dffbc5cc3de367eb43d2b1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/four-rpc-verification.json",
+    "sha256": "5afad02e9b1beb2fbc0c27e9fc47f18068b01782c115861a64e93d7c3c391059"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/measurement-started.json",
+    "sha256": "c373146153d9c02bf48c662ea88771c91e82dcdfbd95282176f0541f2e964326"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/proof-packages.json",
+    "sha256": "68e592e95e934695ede459df858001436e8ba52885114fa3dd406a3bc0828cf0"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/python-verification.json",
+    "sha256": "19d6cea008a79e1f70814feb47718f9151010fb5e60ea4ce35109f4f2c8d6e73"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/result.json",
+    "sha256": "0b3ba0e3df7c2f57053e4e3e21725fe0a98a0e7c09c798ba04c391544aed5b4e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1/run-config.json",
+    "sha256": "881ed7a6e9216f75fb6bc08e770476d1e68d7847a4cef468e835aaffb8d890cf"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/dataset.json",
+    "sha256": "58cad86568805fe9f9d4a96e42049562fb07f89798919bf58692e69d7518a053"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/four-rpc-verification.json",
+    "sha256": "76ffbd7d7a53967b6c98028c67139a5145785600c6998db9d5e17452866747bc"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/measurement-started.json",
+    "sha256": "ddd719fd0b13dc62cec3908df4bd5532c056ce9923f12946705d0a0601342126"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/proof-packages.json",
+    "sha256": "fae245da9ef129923109f3d75562952e2c4b222b9284d47ba8d92666ff16d3ba"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/python-verification.json",
+    "sha256": "f824ecd3d8385a6cfec704cbb0982c41594a2b75c05925f69cb24c899276fad2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/result.json",
+    "sha256": "2be240896a29b051f78eedc2b25f0485ac62766246d5e0a05b042c6272d90b6b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1/run-config.json",
+    "sha256": "89cdbd0340455c794861087770e349f80d12627be998517431e2220acc0f701d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/dataset.json",
+    "sha256": "7af8845d534d1e0f191ac8b2be3259cd743dc6d4f62493f182b3901ef81f4746"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/four-rpc-verification.json",
+    "sha256": "0a8b3fb41676e1d9f96e9d15cbc7348d669beab65c65e06cd53f4c6006941aa9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/measurement-started.json",
+    "sha256": "bfaa2addcd3b409da1837b797ca484fd49ef16657086c3d53ecb661adc8fbf92"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/proof-packages.json",
+    "sha256": "3c444343342d64cbb476ff85768ea73d982010163b7b74c2aee7e93087dc334d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/python-verification.json",
+    "sha256": "c3d9746c91f27f6db7745b6fc1d123336261cde5d92bea7dc6ba5292a6d276ba"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/result.json",
+    "sha256": "247c1b610c711deb8e9285defdc854e703cc23e02f2f0dd118480bb0de793d01"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1/run-config.json",
+    "sha256": "0f9e943cac15f1dd1f091728ad967996b3ccab59b8cf0271f45210a93250320d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/dataset.json",
+    "sha256": "2523e3241f363e94792c56b555970d7fa5157474fa468e2c19944bb8ecac4e92"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/four-rpc-verification.json",
+    "sha256": "94f15b7fcff2a50dee28e7612c2f033d0cce18d49673fc31e97d1ca44b332522"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/measurement-started.json",
+    "sha256": "9c38519c0aa3b8ccf891621c3cf6461081a48df8630d8836fd4f14085d680175"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/proof-packages.json",
+    "sha256": "e5cd4430a732605b994f3b93d4c952c2ed4133972090ebe6f1ede33af8adcdf0"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/python-verification.json",
+    "sha256": "f254568d3b684b53b9e0f9a4180df9b83d2f7ecd43a90fbd072b94d7feef540d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/result.json",
+    "sha256": "f0d2fb2d2393209c84c89ad94a3971c04985eef426af3de22419f67ddec4691f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1/run-config.json",
+    "sha256": "1da4c5bc7937065be3c67086dc146912691ee4dc8333c31003c57415674ff3a5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/dataset.json",
+    "sha256": "28382305fc87b4a099dfafb7f96922d3ae0be79b99b341b5cc0a0cb44153a9a3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/four-rpc-verification.json",
+    "sha256": "a2d3df35fdc560bbb9b1f712308d4cf71f0a3f13ed6c2f4f53c175cd6c33eea3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/measurement-started.json",
+    "sha256": "40cb62c7c0f0f16c9376ea27e3665c797c4e6b0c68f411bdd9cc80df7fa9b9fa"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/proof-packages.json",
+    "sha256": "1bd139ae84eb5e7813e7644ba3489a352be4277732792c8c1caff5417664c7b2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/python-verification.json",
+    "sha256": "66c9e68b4f06d9f9ef39ae84547a66c7260be4c170cbab0cddffc447cdd0f1a3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/result.json",
+    "sha256": "6b8f53490941be76b58906c8d3c78b906ed49fd32a3c3922f33ff5b2c3ccfcd4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1/run-config.json",
+    "sha256": "3b721d8a183172f7da349443700db5825894654cb1439ae19e1e45d4ec70dbb6"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/dataset.json",
+    "sha256": "8c2a63d5f744991b64ec3db14629c4697b0bc16607be926498dfca76f548351c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/four-rpc-verification.json",
+    "sha256": "0ae154ea80c56b9ca67619f657da15319df47fd6f65ce332b6a77b2fd0d00ab2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/measurement-started.json",
+    "sha256": "5a8ff7c5bd036ce8baeebc0d2d4c9162cad1da9d7a6dc945dfb091f7a1299ada"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/proof-packages.json",
+    "sha256": "95d24f245c71f01d7c9ae613ffd48f9f40022ef297d82a3fdb72fc4414faf68a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/python-verification.json",
+    "sha256": "8ce21b8b7e0f3ff7aa3d641e5a4921d58e2e6ddbad97e28251a3018f4ba10678"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/result.json",
+    "sha256": "3ea0734747c8b174a0e000ddcb84f7f371b15d8a17ad64ec30b0d97a9bc7e3bb"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1/run-config.json",
+    "sha256": "d26223a2c380b3d764370700881492fd1d4a28b450d4cd6044998ff6d3b87d95"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/dataset.json",
+    "sha256": "5aac57475b1ed7cbbcba4e98e61c466d96e8ab9526745fdeb4a126e94850b287"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/four-rpc-verification.json",
+    "sha256": "809ce4dc686097f326bf63056a1cef1073cf0c3af176179a242977fdb05f5f45"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/measurement-started.json",
+    "sha256": "378f5a983d9d4ae38e51f1ebbcc32d25392062a5b4c6a62ec76450ba0b6337fa"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/proof-packages.json",
+    "sha256": "4b830f488f0c935226dc95cf16d96eb057e231f47f776254d4c3a5918cefb726"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/python-verification.json",
+    "sha256": "7c3f7c6e70060c6b6ecefdc825c2f26f92ddbff7dcfe0f4982c17813a6b5cb8c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/result.json",
+    "sha256": "5b7b59621abdd1ee58f3eab35d5c40d5d6aa2e83da69a36d70dc6b385ddf4048"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1/run-config.json",
+    "sha256": "17a65e136d9299b50d4b2fee6b95ea0a537b0cb4564de1c333c2ac0330d5f15a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/dataset.json",
+    "sha256": "80fc7f9e7d3ece0432092f0eb67cde30df22f9edf9fbfee036f272beda6568f8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/four-rpc-verification.json",
+    "sha256": "075951a37571e0b202da77ff0027ddaff24a87beab99b1a776a97e736fade180"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/measurement-started.json",
+    "sha256": "0b432af1910073fdcb997c7fdc420862f5823947d7edd7b5a5fe6c57ddc7e32c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/proof-packages.json",
+    "sha256": "ffb39f1a2abd3c822fe34f4d1ca8c06151a99ab95ae4302309edf382284c0eb8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/python-verification.json",
+    "sha256": "b13b13b1cb877df03e0480161086682d686f49c80c32b9bf4a53dd8c8e7fb85b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/result.json",
+    "sha256": "2871e8a12fcd6d19ebd9d359cc642a11e3d887924fce6fbbe9c464ceb3e59a3c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1/run-config.json",
+    "sha256": "3b15eba6a936c8b5eeb1e66f3e8921e73ada0e686d61c2a3e14801d981d8c00e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/dataset.json",
+    "sha256": "b98aa5577ff1ec5b48d050b1cb4c7c0adb75296a3818a5996697b8469b5c5cb5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/four-rpc-verification.json",
+    "sha256": "32bff0a4ccd7b608b0de83f71031f1ca6704ff61f0263c11e6e45124af4e39eb"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/measurement-started.json",
+    "sha256": "fbeb16e2d30f6b90895d0ec8b5caeaf1464c3c8e8393a4e46c47d7b302a6d58a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/proof-packages.json",
+    "sha256": "28daaf652bd9b5458ebf093620d828a4c4bef8e22c4a82718ba05e25fd0f4830"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/python-verification.json",
+    "sha256": "5e660cb85063750de738e1367a52f9701e6d9e36e1ce266f6ea3d17b37919486"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/result.json",
+    "sha256": "f9bc599b88b65ae4818f093090a9676d2235afbb611e1fcc0645f298edbe8c55"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1/run-config.json",
+    "sha256": "3fd06c98233943b2ec49a70d9b8e7d32a960df0279f0daa827aa8e2024cb19b3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/dataset.json",
+    "sha256": "f3b65e959e66196b6fa1416f5d2656e085a642be590ab9eb9581c0c585771276"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/four-rpc-verification.json",
+    "sha256": "4675b548ab801b25c6c929a17e7d00ec747ac3af9a86516fabcf1f5cfd21dee5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/measurement-started.json",
+    "sha256": "363462c5990d48174a6bfa2a2ebbe59d65b9ed3a2791b34aee12ee4059b7bcdc"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/proof-packages.json",
+    "sha256": "bd49dcdbb6d7f04b22a8b29d3d1a61eac937ae5a3a0cb83b17f41723736d0512"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/python-verification.json",
+    "sha256": "5740d230c223b95355d1136469d68365576f9d296671c1e10115f7c548b20d44"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/result.json",
+    "sha256": "799878a7ea69863adb99f66e2450481b18a71496de01ac6930fdee9dc3bf18f3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1/run-config.json",
+    "sha256": "472230fad64c7d9c8ddc937acf791b0561906a094c84e8451125c7662069ea5b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/dataset.json",
+    "sha256": "22212006003442c720227da8a9f4ba1b5a875fe436d9b993e3ca06c8a121f06c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/four-rpc-verification.json",
+    "sha256": "5744f63b269b04645793de24518f10ccc963af96708c643110a69f26baf63789"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/measurement-started.json",
+    "sha256": "bcf60246b0309c24a7d240f44f97be6a6570185e7b3b8e563a855cb1eda781d9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/proof-packages.json",
+    "sha256": "a4cf5cfcba18c13b691e8a91d87c3ef992223e2c462b7e5e6417fca02eaa13de"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/python-verification.json",
+    "sha256": "e4a367c626b573a0f0aeb96d212bb46da04181348aa4bc15dca5bd25b83988f1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/result.json",
+    "sha256": "4b16352b2876663f36c7cab1a45b33868f6303768952f633054bcf55017a34cd"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1/run-config.json",
+    "sha256": "85f7b21e44f0f4fcc64cfcbfc990d84f08d657f004e5d631e85ca6898702ed91"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/dataset.json",
+    "sha256": "22916e7a6ace5efb6e8045584f37c6bc9eade7fdb5100b51526003156f93f6eb"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/four-rpc-verification.json",
+    "sha256": "a69a96473e1797dd000ee338147fb9f26c7a9df3612a15af7c21713b2a45fbea"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/measurement-started.json",
+    "sha256": "255ea7ca5bfd3bfa2d25ebc0d6b8e2b6b3892613b784a72de04ee62e5ce62cb0"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/proof-packages.json",
+    "sha256": "35d333e9e70e04b448245407c074ee61d93615076e869a360652d04f5415638a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/python-verification.json",
+    "sha256": "de486901565a971439ef6de86275b29a65fdcbe3891707f5f6e0d59eab0f276b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/result.json",
+    "sha256": "0731fd783354d05de1cddec63ac8cf79eb47b0f88a18c42d4e5c139ad4c940f6"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1/run-config.json",
+    "sha256": "fb2ce172f9a2a3bb98951b597479265e66546967176daa8b4aa244cbf0d1ea52"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/dataset.json",
+    "sha256": "0ef7c863ce537c31935331153a602a5734364915a83914bef60d132f65b71109"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/four-rpc-verification.json",
+    "sha256": "855889db0a08a82f30a0b5068132877e72c19dd42b5586be2a6c9c4a5c2c1ea3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/measurement-started.json",
+    "sha256": "51376b3a79777f166e83f07b1d28c56fcffc03b5671a3c9d0d0b4ceeaf79552c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/proof-packages.json",
+    "sha256": "a0534284107a616447fb1c4d1653c5d9cddd56ca820ba009af12ff9e4b5de466"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/python-verification.json",
+    "sha256": "81ccf94f1615e070aa644af7240b0ec7440662154134c3678f14110fc47055d8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/result.json",
+    "sha256": "b0ad8154f08c8951d464493bf88d9592e41f4d6a29be96b6f9707490e6420eae"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1/run-config.json",
+    "sha256": "45c59bf23eaa3cab0aaf33ee0647021e82f89fd66d5fb05fcef6c46a930f1188"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/dataset.json",
+    "sha256": "676bf1a2e2498516c2ebd712a49a330998a43c19bdf6c759d059ca4fc82ceb90"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/four-rpc-verification.json",
+    "sha256": "a9a8b5decde0dd2da2ed191d492f3d97775ef137aa750436a45d102ccf160be8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/measurement-started.json",
+    "sha256": "2384a55181e165f55ce99284b77c77861606a8b827bda63bdeb746a54bc9d35a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/proof-packages.json",
+    "sha256": "45fed84bc5584a4b6f4f2616714c67cd2ebbd80ea5250f400a3bdb7e8fe7a8f2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/python-verification.json",
+    "sha256": "5ac24a2e303e83865f3a9920f7db591ea6e6f83f14d1e8414992839d4f605844"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/result.json",
+    "sha256": "61cbc7752080f883548de56515c1edcc612bec18a1e6b45ee8887b2811ac6448"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1/run-config.json",
+    "sha256": "7f86cd1bd6524510509f0686b74aec1e9928186d87d666b97e05b8a08ef5083c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/dataset.json",
+    "sha256": "2b760b5f979d540b48a3644f7a3a605c19c96747df0a9b7e6b9a0c3ffc1140dc"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/four-rpc-verification.json",
+    "sha256": "6b387510075f2263fa08450f613ef7d9504a848abaee90c12fa661a17af91af0"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/measurement-started.json",
+    "sha256": "8b3b503fd0be2753fe952aa6528bca7f7b51fa0aee864b0f14c69bd5fe72b821"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/proof-packages.json",
+    "sha256": "0f0bf823b4ea6e0b12a27f8742fbf136873a6ebe6ff4273ff965922e38a3bee1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/python-verification.json",
+    "sha256": "f6e734eafbd7dad2a01974a7604ff9b1512f563550ee52a28f2b93bc87dcc2d4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/result.json",
+    "sha256": "3889a4f30a60183067be6d21c0dc33805d01691884a86350ae14eaa5b510b8e7"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1/run-config.json",
+    "sha256": "96817a9eb7054e3fb3706d9eb32133ca27fd8e3f3b2196ad584955df7572b734"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/dataset.json",
+    "sha256": "73ee1747730e9f90846f759a7de834b7a0cc97f74870314af5632571a7215e94"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/four-rpc-verification.json",
+    "sha256": "ccedaea4a4b186ae686ff6caf9add7b9709ce1cff1a228a4fe88edcf5806e1f3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/measurement-started.json",
+    "sha256": "28b34e6a0ad1df807f93f46f87e233fc88d11eeda99b27bd837ec3230d0875bf"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/proof-packages.json",
+    "sha256": "93f039833989bc1b95091b5afa461d19075eb094ffcf8f8008a97d8916d03030"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/python-verification.json",
+    "sha256": "3031966d139a8351b63181f7833f31d9163642b1b843f26a2f9249e64869b6e7"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/result.json",
+    "sha256": "d8faf4339fd9405f58e7206ca451a066411aeecd582a9d62ffaa5c625c06787f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2/run-config.json",
+    "sha256": "7ac3486ae68da671340462f91d280a255fcc496de9c39be6c669974b7626b19d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/dataset.json",
+    "sha256": "7515d2b55b643f6e378c3ccc31705fb88e970ff62ca6aaedc7f1f10675298ecc"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/four-rpc-verification.json",
+    "sha256": "7736682ac4295c15951a88a3780276bbdeff868f9a128bdc02095de41538d94d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/measurement-started.json",
+    "sha256": "b6774157aed0631979ec0f9cb0ee3436565fbbb90988db1ae2bd65ab36fbce74"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/proof-packages.json",
+    "sha256": "b0f80bc09595e9c23843775c001900da9a2c9d3f1a8733498f52f1a24a0d1bbc"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/python-verification.json",
+    "sha256": "41c51594f8c6a39d2f1d4b11e7fb0148746dbeec6ea9b446640b9104c2b38628"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/result.json",
+    "sha256": "016ee3ea4832058fdc6a269d61bf092aafebf67bf5291bb30f231f5a652d755b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2/run-config.json",
+    "sha256": "d34c85aaa5b25c5bcef23eb056bd263d705a163851ed26c4bf4475b1c736e524"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt1/failure.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt1/failure.json",
+    "sha256": "7394aed78726d0f1f6e97dde3aa8fc7a6bf851575737280fcbec4e51ea8e7472"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/dataset.json",
+    "sha256": "eb0c64b9725ac8ec4a63b3be35924b90b07056c4274ea7b9e75e4d02a8f7bf88"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/four-rpc-verification.json",
+    "sha256": "c79dc5bd265abc3c4d0442f5a7370d31312bef8ab7c247da4aff943184ded3b1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/measurement-started.json",
+    "sha256": "1ac5d0a080b742049e17ce26421ab0ce40fb4115ebdb755e27fbce07d7dcd7b8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/proof-packages.json",
+    "sha256": "649d2a8be35f7193662f0d433baf25b7c22a76317993043f8af4c21cf0da1e54"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/python-verification.json",
+    "sha256": "f4cff78080e5e02ede845e5f482f81c582669a8204296167499945b762014a8c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/result.json",
+    "sha256": "487bfea7f87602b5d50b4cb49bb1484d34add78cae7013ccf7e72067af37fbc0"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2/run-config.json",
+    "sha256": "386aec45c79c10fb1c743cb8ce434b912c159774c37e845da83906eb048a0992"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/dataset.json",
+    "sha256": "cf8447538731acde777fbf59e45bd5047641a1e01cd8b9bb4289156747ee317b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/four-rpc-verification.json",
+    "sha256": "4f4d4f664d99b38f8f5088352283f628b8924eb537d7b27e50e16bce5a404d26"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/measurement-started.json",
+    "sha256": "4337823fa107bc82d782f2f4ba4f361ee8440d8fff975b1eb9e720428a9e3987"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/proof-packages.json",
+    "sha256": "0171e6c6d49ef5abff454d8001aa8f7d2255e28233c8e6ab072fdb7b08fad363"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/python-verification.json",
+    "sha256": "3172109f6b1326c9e2c0f8370873138374c65ebab2c55567f7664c4b2ba48668"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/result.json",
+    "sha256": "33b9a54a31bb953d9bcdafa16563b49e67a195ade718fe22c7ac6bf4cf4c7a35"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3/run-config.json",
+    "sha256": "069fe9dece0ad4a09e2e0c68ef78a348c61e0c32021a8ec5d6f2c48e1cec0d7f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt2/failure.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt2/failure.json",
+    "sha256": "f20e496cd629895da2210d1547143a6aa0f48145ad489fd14da0b395eb1d8cf5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/dataset.json",
+    "sha256": "6d2f77c5c61fa53460410d4f26a4381583c565e2a244a706a12914c329316d1e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/four-rpc-verification.json",
+    "sha256": "dfa24951fb16d9b8beaaf7d2ad54b1222b265d1a9757b1d556a1b1f9b9571231"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/measurement-started.json",
+    "sha256": "1122608ce0d602b5f4327c02b0d516931b9f9031e7ea8e85fe268d73ce2fbda8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/proof-packages.json",
+    "sha256": "fdfea24beef025346f1c6b867b3f497f3b8c8a148e55f12c2380614597c9647c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/python-verification.json",
+    "sha256": "df44550c1269b726b39ef5ec7900712be9eeef7c5ee1e3f04db2a4b6de48d6b4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/result.json",
+    "sha256": "b2b1fbf6c10d10bb1bbdc0a65850a042685ebc6226a15916e8cc11af366d7abb"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3/run-config.json",
+    "sha256": "b5f957b2f0ba60cf3ab68c02e877923299ed75d0dea233792321910c4a1d30de"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt1/failure.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt1/failure.json",
+    "sha256": "ff9800ae285331c9a4bdfe8de6f599cb73a0d18cb67212dd968f6331777f24d5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/dataset.json",
+    "sha256": "9f2cbfe5d646a0475a7b4d51d46e9b4613bc005ea34e72ff742d3f0fdfe1a192"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/four-rpc-verification.json",
+    "sha256": "808bf816b7a9c406ad432b04321585f31a96aca221565937c1c98f9f18303bdb"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/measurement-started.json",
+    "sha256": "397146752f917847c5ab7296a119495378cbcf6ce9f012059c297460e93ae264"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/proof-packages.json",
+    "sha256": "5e6c72593b856c04cf64118b263f0da556ef78b1a4662b577b72527cafc671e9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/python-verification.json",
+    "sha256": "2ba955dcd816e96c81145892a69ad858ea4ce72b031c02b7c4e430ec36f2d9b2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/result.json",
+    "sha256": "054730cb960a8e10b3567679f2cf2b6c110752bc764e504aa4d353e613a2c48e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3/run-config.json",
+    "sha256": "5aee758d1abbab76f38042701429a2fec0dfaefb7a2b58723852a1abfd46f274"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/dataset.json",
+    "sha256": "b504472527bb2da88b42fdf33772b9aa4254b76edb6503f12f32141abd824306"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/four-rpc-verification.json",
+    "sha256": "18fdd1250914baa591b414fcde7f1df3dc4d6fac3d1a5053767c3e0c6d0bf119"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/measurement-started.json",
+    "sha256": "d9d09aead52039921630e734815d35e887f9f1707078be6b4d9b0ce844959199"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/proof-packages.json",
+    "sha256": "1553e48c7f8d50b98f2a34a76ea31bc73c35d3b442bda2b60988aaa7252083e9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/python-verification.json",
+    "sha256": "8500d1dd6ef520ad8e297d94aa3e0ebc1e441c8ae7b9416fa3c4dee7abd6dbf9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/result.json",
+    "sha256": "07f32ee5e835615a37a1ec4890a7f75a89865e26f95af5ea6ace60ea73c265e3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2/run-config.json",
+    "sha256": "46dda1e4fcab611af67cc42dda29279f1337962b191a9b7cfac3844db180b4bf"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt1/failure.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt1/failure.json",
+    "sha256": "bd0e7e930d41301590216a4eac0938cf902fb00ecc232a166dd8bce881165948"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/dataset.json",
+    "sha256": "8384eb11ce216c5918d332094bc509926b654f6789d4fe75d1fa11080fcd3df4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/four-rpc-verification.json",
+    "sha256": "d87e29da8caeec20c555a297de490a759eb9bf3cd01ce8b6a821659559350112"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/measurement-started.json",
+    "sha256": "24e1e37864d7c05481806416f115c2ba45c8a64c105dea61ab20c62f5ac44d19"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/proof-packages.json",
+    "sha256": "b701e68980a4c114a1bd990cb1def13e2cae2ef196ae78c7d6448b40f18037e3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/python-verification.json",
+    "sha256": "62c31616580acf59dc1e2387a70f60cc9f305b45da2883b3155950a2d750829d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/result.json",
+    "sha256": "9bbb118e79cc35721f38b3c724b308e9df779f25e4db74ea16a5447578a6911e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2/run-config.json",
+    "sha256": "8152d3d23ac986c91c1c74fd78f8d32be9c6dc34c1b7837d3f18ec1b804d9325"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/dataset.json",
+    "sha256": "32b4777d0adfaa23ff9d9bba354a9ccb54aecadd8fab0771cf6af7075f7f81f7"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/four-rpc-verification.json",
+    "sha256": "e28728adffa79e07dec1e7ccc017f232f7332d45e680f884ee686d15825bba08"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/measurement-started.json",
+    "sha256": "39c228798f0201addb02e01500205770a164f203055822be733283ec4f5d9734"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/proof-packages.json",
+    "sha256": "63aef3e7dbfa7f976a3fe6180206d5427d206ea27d71c00eeb129f226b0d9869"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/python-verification.json",
+    "sha256": "b682c951b5749f29f59852c84ed715ef4c6ae90c5c3f8533a0f697c89c21a556"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/result.json",
+    "sha256": "b51e9a4a93ee003d81cb196122fe53ff828922db4464fcc0cd5bbbdcbe52e358"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2/run-config.json",
+    "sha256": "6020867fad0e43583ce1e32f87f74ece569771224f8272490f69fa570d3d5e7a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/dataset.json",
+    "sha256": "9ae707fc09ceda080f2485c49f4a0d381135fa34d69905fd940cdc094a51e5b5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/four-rpc-verification.json",
+    "sha256": "a383b78cea0163dee0702ed129ec715c43ed6407b449501b1619328207d6eda9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/measurement-started.json",
+    "sha256": "2404cb88136c6aa9f9c090fd46a67f7436a2e8ee6b4ea92d7ce299cccf9c0631"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/proof-packages.json",
+    "sha256": "0c193393b6a18e3e4b74660aa0e5a946ed96e42a873d5d93e912fe168ab12962"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/python-verification.json",
+    "sha256": "12afcdbfcf2a7794b9795d815be3799c2beec3279906bd2fc86b39d8b18b349e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/result.json",
+    "sha256": "b6ea2550f8f11cd8da3b670362903528ece53d822b945bff53eac159ec904432"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1/run-config.json",
+    "sha256": "e93f7c3ecea8fd7a3363b9e9fec738880ca5d64d1c40d95e79abb11648f36d98"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/dataset.json",
+    "sha256": "3d4429ce7261e0841c2f634a619e1ca60edd386651952d5d5d4c7846344c16e8"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/four-rpc-verification.json",
+    "sha256": "e5ffb5005e0734251baa12a3abe756435fb8b82ee6eafa248494160f0b42f51a"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/measurement-started.json",
+    "sha256": "6330cf8a787156b06de5a363ea35260595e54be4801461cca2f4fe2e8663af9f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/proof-packages.json",
+    "sha256": "d95d1caa86dc7d58047eeed4b028a78b2dc7363015d4aa3a516f09f12d0981f4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/python-verification.json",
+    "sha256": "ab8c9179029684511810766ec6529b7e39ba6621763efb98a6bbe7237941c513"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/result.json",
+    "sha256": "cae9c06f298be0cc3b3debe4a7f4ffd6d685dd8439cc27cb27e7677da7fd55ef"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1/run-config.json",
+    "sha256": "9fe635dbc6b5f2e9996d47e2226b386b3037c343f7b0a1f9a0bbef8e1af42c48"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/dataset.json",
+    "sha256": "96d5a078262c038286eb4fc48be40ba35ab466794f0642077ed2399850ffe719"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/four-rpc-verification.json",
+    "sha256": "ae0814701ff4f53837fb24853ac917b93b5ba2c0d2aee23d44e568293525166c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/measurement-started.json",
+    "sha256": "13bec1458aa8edbfb29407d1bb7b15789048606e8b76284c207c6cf5e7c9c4c4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/proof-packages.json",
+    "sha256": "40d3e58de579a289621510316c3c061968e50eca0042b517227b18fc1bc90518"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/python-verification.json",
+    "sha256": "fd0b222293338c1c92d435149e432957b7eb428b6760fe2a0a0044c1d6120a50"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/result.json",
+    "sha256": "d47978d15a476060f400827535316e6462ab67fb63d8dfbe142898b83ded55fb"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1/run-config.json",
+    "sha256": "7a7e3645b18310a9cb65e712a6050acd2705f20be2604d4c88c8e5125f5f40c2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/dataset.json",
+    "sha256": "7ed53324d24f36892a7b4f102ddfa1ecbcd20681cf1984b3ac4d1f63544bb233"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/four-rpc-verification.json",
+    "sha256": "93595997c1628987ebed452750d3218dde8048f09ab654a815b4c74b6be48d9f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/measurement-started.json",
+    "sha256": "b5523f90cf0c45e8f8c56823bfe54c8b204acd339882ccf27c1388a976c05e51"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/proof-packages.json",
+    "sha256": "098b5e7507da2d57973caecac8e1111bb366a7c8e0a7fbecce0a8f98278a363c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/python-verification.json",
+    "sha256": "6da17656a833d9fa3bcbe7f19e9e68a328777e6366a634a1e5e59434db6efbf3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/result.json",
+    "sha256": "ca2c968baa2d1768d861a7aa29ac52394f51a97a6e60d1fce8388bb2d3811548"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1/run-config.json",
+    "sha256": "7e66b51192ee639d9663c44812d8e7067778979f9f887736cfe80a0210d0dc09"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/dataset.json",
+    "sha256": "0efa1ae2130671b05ad08394b1bcb6d51a19972155ef3fc905b1bbc8007f72d5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/four-rpc-verification.json",
+    "sha256": "e7cc5fdd615b44f0d235f9e4a429f3dc2eec81bdb164bd21bbf7806a8c5a9533"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/measurement-started.json",
+    "sha256": "ec19eb451a365ceba76e1b4abd046fa46eca9ca761d70e9e3d296b3125a259b4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/proof-packages.json",
+    "sha256": "c8b1846691afc279958406e0bf54c50b4ba6a48c3538838444a0b853b31ccb71"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/python-verification.json",
+    "sha256": "f3b1001ab8e116e0af3ed0f56de5c90f4fb2c523957c03707b4f58257994628e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/result.json",
+    "sha256": "bcc28281105889fef08c8030562e733c9c112254bdab636f863c91202aca3b0d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1/run-config.json",
+    "sha256": "6faabf6fb5b71a0d956d81724a96cf00da2482f44e3901a99ca681d5d41f1224"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/dataset.json",
+    "sha256": "f753236b123fde5232043d753fbb32fa8164ca22595653858850cabca30b6b2e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/four-rpc-verification.json",
+    "sha256": "b742ea0d72e6e38c2f2ba51ec06163ef523fe9dc089a60f201db164d9a9c3e6e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/measurement-started.json",
+    "sha256": "939a510a1d4cc119f1af89e4f4de8e5ad4c4dd9a3289b89f33fca716e3ba01e1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/proof-packages.json",
+    "sha256": "4565c8f3a9222851262f7f146a58a49916d1a3de6ac7d18f99a6830481f67cbd"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/python-verification.json",
+    "sha256": "68596700f3a4629913b8b9476055a972dd5870acea0f7a0ab64b2ef867e9a8a9"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/result.json",
+    "sha256": "c6543ba4b86dbd98aa450357f73bf3de812043cb2cb1a649a0406f184559ce6f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1/run-config.json",
+    "sha256": "60c2a536f39fcdd35d004516458a6edf7fda6ac29175a87fd63bc179e55b2694"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/dataset.json",
+    "sha256": "e7e373899a3ff30f1e4a889b2f3768ba57a63ac6b0b8d674ac5bd10b94ef1703"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/four-rpc-verification.json",
+    "sha256": "295a54544e7728eee262bef65849795f8a550029226ee3d5d858e428aa3a68ce"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/measurement-started.json",
+    "sha256": "5043e00b99fa4617109688bc64e21091dce5fd4cf8b9a92314c96874703abded"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/proof-packages.json",
+    "sha256": "954cb754cd55f89d87f8dddee423d4d5a21f0e398694cc6c8a65f1c4f0de0ff2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/python-verification.json",
+    "sha256": "d56c70b91985f52f3d5ece7508f9c339ed7c4a06a6d14fedcb20fd2d49b04a06"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/result.json",
+    "sha256": "5cef0177e32125215c022e840982c088d8a833cbe9bf47fee995446873e0ff4f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1/run-config.json",
+    "sha256": "1d7ebd78a8cafb05132a684542cefecd61f37fae4ad58607aebd46962dcf6b79"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/dataset.json",
+    "sha256": "29207b1e47c6b24abc698721c8b7f36a8c267d2edb27081a9df16c31290c56a0"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/four-rpc-verification.json",
+    "sha256": "5908da8e3161db72a8ea29a330531312cfbff354c6a5afe583db1a6a9d569d17"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/measurement-started.json",
+    "sha256": "d7973f52a0bc4ff591514706ecdf1fbbd8769f6ffbc3729a1c3a3db136179404"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/proof-packages.json",
+    "sha256": "49ebc2b1bd7dba79fa2cab82fbd3e060953126c96849ec53059b25a2bf4ebd76"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/python-verification.json",
+    "sha256": "d0c121ccff03f742a24b37e7edcf3953ad425d3d80217211962bdd3766c48c9b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/result.json",
+    "sha256": "45aea632c24af74271410f9feb74b18aa2bbbb80a9e69846366c1150fdefd0da"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1/run-config.json",
+    "sha256": "5d736f38670e079aad634c5562196c413efcfb4ecd129e85f514afa15f1612be"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/dataset.json",
+    "sha256": "753cfc82a85166c9a28c40b075ceca9d18130791ed58a1f956beeef6a70b8ca3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/four-rpc-verification.json",
+    "sha256": "308cb116b479d5ce623328d2b81e7dc0226dbc83abc7c9cc405312a5d030c035"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/measurement-started.json",
+    "sha256": "9dad334aade28f1a73b78a50ed7ec28d7b189db775c51f62340c13a59e0e288c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/proof-packages.json",
+    "sha256": "12ffe9e5a81bd4ae39592c552ef6e52ccef566e96aa29330cb459e87eff22dff"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/python-verification.json",
+    "sha256": "910eedab9c3f37d6efc768440db5effa41571a05906bbb2c1bfba122abf93e68"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/result.json",
+    "sha256": "2255d73c87a08a1b306149294d704e7727fd05d52345f25518debb2f1808c02b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1/run-config.json",
+    "sha256": "1fd920cd9ae26f9747052ee0242efe0b66408badbae7bae55635246f386aadae"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/dataset.json",
+    "sha256": "b7fab7f47ce6383510043f5505c13dbf9a8b6c59c125e00d51aa7d47a4b790ce"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/four-rpc-verification.json",
+    "sha256": "269e7a348a7b4f5ae82ba36310b19640c3ed1250ef8bb7ab14b7701c7515ea0b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/measurement-started.json",
+    "sha256": "4730c31cad2d16a1d9be68d44e19cffe94eb1ab36339b67b51123f058d50c1ed"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/proof-packages.json",
+    "sha256": "1136856982a95d0455e448b822ab3e56cacf1f779014dcc3c256288143260377"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/python-verification.json",
+    "sha256": "908219cfcd9257ad78c55ebe5ef1f7deae6af8b676515142a1ca3483bf4bdf99"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/result.json",
+    "sha256": "1e44555927af92ee4d248afb2f5521cfac0d909c92b406e9e8d05228aa2a33ff"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1/run-config.json",
+    "sha256": "8631a926e424c6e3e4cc6d8ab7c90f60ab86b4870cad15a290432436ef613cb5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/dataset.json",
+    "sha256": "fb363e5b2688986bad43de3c50642c949ad6dc1c9fc62ca4f7f4114ff671d74c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/four-rpc-verification.json",
+    "sha256": "c7759c7aa6b136ec59710823a5786042bad15e9847c6a363b697cff232cf9a16"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/measurement-started.json",
+    "sha256": "0b972631fb70fa9b79c9165da8ca1ec304dd28b44ccbbf9185a2fe9b1ee783e2"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/proof-packages.json",
+    "sha256": "6ea314ebfa00e46c731598950228f341541869b429f51fb0d78a22b32f51d3e6"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/python-verification.json",
+    "sha256": "da96ebe5e84e5bd8c04d781b3b6a376025e53a5bf249d8fe8b05afa9ab4f57db"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/result.json",
+    "sha256": "fddf1b69cb5776f87cb988dd7a3fe619f49011e63ba56794ab59ccbb231f8227"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1/run-config.json",
+    "sha256": "85437277e26d9e0a71041f18342395df7e57be6b2d0d14ce022a75460108017e"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/dataset.json",
+    "sha256": "a3429438fce5511e013ccb1c15e2eff5f8f612592c67acb8437d9486197d942f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/four-rpc-verification.json",
+    "sha256": "8838ebe10e65ce09865f793a203ee99271e8a42c7098c0ea017dc37bd7046886"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/measurement-started.json",
+    "sha256": "10598d2c8ec7ab1270272dd6de26e84411349f85f457c4fe3e24dc0fdef30a54"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/proof-packages.json",
+    "sha256": "12bd3f663d6765f2a96dc7632643fadbae7897778b8b0c1083ff64c416dd7618"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/python-verification.json",
+    "sha256": "7e4ed917e1b688aa6fb4ed267095b8a99c8cb57ae4e97801318451ca59ae8396"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/result.json",
+    "sha256": "c69fbfb1e530b5124fcad13e32ca74f222e17c7137f4257f80b1a55cb1f7ed69"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1/run-config.json",
+    "sha256": "2224133ea89b9d6bebc5e38eb5c682a4283e32357c0497d197971feba82c8432"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/dataset.json",
+    "sha256": "47c3f2ae0d92c27da084aedeee71741f6c3a7794715f28dc18da07a7e9c31b81"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/four-rpc-verification.json",
+    "sha256": "3b68414fe6499b6b551a2fa1acac1a9cefa1988ed3ae3048aab6c27d32b0b22d"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/measurement-started.json",
+    "sha256": "b20a57f5751bfc2ab37710af1ba348a980b6b4aeaae5a51bd1c64594ea7a8432"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/proof-packages.json",
+    "sha256": "0910becffa297e3932c49c53bec8f71ab4f5ba5fdbb73f17ebf275a42488ead5"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/python-verification.json",
+    "sha256": "ba518c46f44ce2db72c318efffae159bfa428b3e75472e04f8d41a428d119f83"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/result.json",
+    "sha256": "3012dc6ea89b85f6118899d6a5bb5fc39dff8b8c30cf794786b3a23b445e70f4"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1/run-config.json",
+    "sha256": "f8bc33691cb30319340fdd000cfda792a9b4ff2ac4c6f3bed6570562b32bdb5b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/dataset.json",
+    "sha256": "d538463e02f3df6a465735d2bce28866c8200ab1accbc9d5d657172c1b72b749"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/four-rpc-verification.json",
+    "sha256": "40c467a112aef7f7f0df0d0c075f5b77a829ce97534eb5b85e927d254a861859"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/measurement-started.json",
+    "sha256": "b6f68302b0e398c22ae5a0450d3d5214a19b527bec3e48e4f6bfe1f05d245794"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/proof-packages.json",
+    "sha256": "5e57db47071b344d7a026846720c7c8d0a4a54a8d7b3fd726c3f880dfc445227"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/python-verification.json",
+    "sha256": "ec26cfb8b417a2d3ecb447add69a1a0e5650b8bcad5d9902791ab9d3365f2570"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/result.json",
+    "sha256": "e9c2e78f6187653d9b59f96742a028dbcf7ada64e487ca244e31d62dc2516498"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1/run-config.json",
+    "sha256": "7869ec2ef831e3ceb6c5620a75408ad3a16a8db6e0edf40970f1cec09fbdfd63"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/dataset.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/dataset.json",
+    "sha256": "37f2860c628c5d603daf374a70caeeca6c5f9460e5ddfc641ee8039a3f1b5b6f"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/four-rpc-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/four-rpc-verification.json",
+    "sha256": "ce4b24f37418cc9c99103042452bb1290f26ef3f91298193f7a6b76c463c3db6"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/measurement-started.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/measurement-started.json",
+    "sha256": "fc49cbade3d29404742121279299e390f19a1055ff07ac7c02234e88bba435c1"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/proof-packages.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/proof-packages.json",
+    "sha256": "903739b3971d288365979e743be83db3e40df8017d9efbd5203b61d5317eb85c"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/python-verification.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/python-verification.json",
+    "sha256": "bb015434bdf07d6fa2d12c464ff829dd5aef47e227a28376daf87339d655176b"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/result.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/result.json",
+    "sha256": "729b69dbfb3997f4f29ff8cd86aab155d54e5dc000ed37eb258c7d25f311c4a3"
+  },
+  {
+    "origin": "Phase10 validated raw input:phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/run-config.json",
+    "publishedPath": "research/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1/run-config.json",
+    "sha256": "f415f193ca98cf0cda414fd086f4a6ed93e9cb1eeeb6da889b1ba5d983bd05ff"
+  }
+]

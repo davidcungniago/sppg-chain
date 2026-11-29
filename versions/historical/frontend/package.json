@@ -1,0 +1,27 @@
+{
+  "name": "sppg-chain-frontend",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../../scripts/project.cjs frontend:historical",
+    "build": "node ../../../scripts/project.cjs frontend-build:historical",
+    "typecheck": "node ../../../scripts/project.cjs frontend-typecheck:historical"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.4",
+    "ethers": "6.17.0",
+    "lucide-react": "1.81.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

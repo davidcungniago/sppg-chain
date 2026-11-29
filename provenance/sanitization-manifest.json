@@ -1,0 +1,86 @@
+[
+  {
+    "path": "research/phase-10-report/excluded_attempts.csv",
+    "originalSHA256": "9a6389713cd0937750a31b82b7a63aae68655d37094963d78c08b0f9b449658c",
+    "publicationSHA256": "c77ec0b1c3f3e207850bebb16e5737c53b2f8baa18da779ba2dbbf4c0135740f",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-10-report/final_research_results.json",
+    "originalSHA256": "09b97cd8bcd355ecc220e76136662e424f3c1e9b71abb051dfbec6a60c8ec5f5",
+    "publicationSHA256": "9a12a80edfcbf9369862df10a30e3d4deb28ce9444221a707e2e8344cbae2fd3",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/campaign.json",
+    "originalSHA256": "6d629418a00e996dd6381c4d7bf6b384fc1371f155dfce7ce573354d993474ed",
+    "publicationSHA256": "8171873f365162d81304aede09d61476004b5a66235a4f8a24c67c562b87a83e",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/matrix-status.json",
+    "originalSHA256": "c9b58c858d8991e0b1ba954b8801f524fa3c784cac543ac48b397e005ee47c6f",
+    "publicationSHA256": "2bbb3bb76544a0403dba2aa82abfdb6c350081c461e09c3b539413751f42a665",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/analysis/invalid_attempts.csv",
+    "originalSHA256": "8db85dc6d5053f29998597a456a0ca4f26a0415938db4d00be5e1a73d9673795",
+    "publicationSHA256": "83798f34457b6d8bff94f945115b466b78990a0c86cb4e3ba86619bad28a2632",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/analysis/main_matrix_status.csv",
+    "originalSHA256": "bfcd27af74f0293101bc0b42e4c31145f757483f5fa043a2c476bdedaa52b076",
+    "publicationSHA256": "51e11e747247807a0a275bd50319a158cb9b1520ede04af1cc28e9bbd5b16491",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt1/failure.json",
+    "originalSHA256": "5b2241806fc81d0427a34536f84ec048cb707b396d53db8496c35f002cf698a9",
+    "publicationSHA256": "1476e1d6e24128889ee1327e4231e5bcb1608741e49279d641c6a54f85d49c45",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt1/failure.json",
+    "originalSHA256": "7394aed78726d0f1f6e97dde3aa8fc7a6bf851575737280fcbec4e51ea8e7472",
+    "publicationSHA256": "f60096641d7f3e2ba074b1d2763984d8e768bd4a2d2fd06f9db9d4c4fb5abe87",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt2/failure.json",
+    "originalSHA256": "f20e496cd629895da2210d1547143a6aa0f48145ad489fd14da0b395eb1d8cf5",
+    "publicationSHA256": "925b16d4002271a6c77faab7a6a1fab230686b02cc472c52a43076de53d084ee",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt1/failure.json",
+    "originalSHA256": "ff9800ae285331c9a4bdfe8de6f599cb73a0d18cb67212dd968f6331777f24d5",
+    "publicationSHA256": "37b982f1b3a07cb6762ad270029e2d88c6bb0ef29670971af97963ff32ad6117",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt1/failure.json",
+    "originalSHA256": "bd0e7e930d41301590216a4eac0938cf902fb00ecc232a166dd8bce881165948",
+    "publicationSHA256": "b3e32265c554d0185b5933883ddf22197af88fa8e05c4e300490be8d1698bb27",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-8-report/execution_checkpoint.json",
+    "originalSHA256": "ebf3d8257be6fde5c07c3a6256623aec8a0e6f7e083a1f5f2cf45cf366790820",
+    "publicationSHA256": "862be863e6d5b18b13195f731c5edb0f0cf557227f938eb5e0e78c0edef988d8",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-8-report/phase8_status.json",
+    "originalSHA256": "ebf3d8257be6fde5c07c3a6256623aec8a0e6f7e083a1f5f2cf45cf366790820",
+    "publicationSHA256": "862be863e6d5b18b13195f731c5edb0f0cf557227f938eb5e0e78c0edef988d8",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  },
+  {
+    "path": "research/phase-8-report/pilot_results.json",
+    "originalSHA256": "5e097baff54f6f2e61c2fa602819501151541ccd456a0d5e89feb4816b722e0d",
+    "publicationSHA256": "6afc026f249192ef4a74a9ca3bd6c37703afc06bc6b6f68c4aac51014c29ca58",
+    "reason": "Redact local profile/host metadata; measurement and cryptographic fields unchanged"
+  }
+]

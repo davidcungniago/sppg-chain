@@ -1,0 +1,39 @@
+[
+  {
+    "name": "cross-scope proposal API rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "zero gas rejected before durable transaction admission",
+    "status": "PASS"
+  },
+  {
+    "name": "direct observer contract dispute is rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "observer API cannot invoke investigator dispute",
+    "status": "PASS"
+  },
+  {
+    "name": "authorized investigator can hold distribution but cannot settle",
+    "status": "PASS"
+  },
+  {
+    "name": "mixed JSON RPC batch cannot smuggle mutation",
+    "status": "PASS"
+  },
+  {
+    "name": "observer requires JWT even for allowlisted read",
+    "status": "PASS"
+  },
+  {
+    "name": "five-node block bytecode state and receipt consistency",
+    "status": "PASS",
+    "receiptCount": 62
+  },
+  {
+    "name": "proposal SQL projection agrees with chain",
+    "status": "PASS"
+  }
+]

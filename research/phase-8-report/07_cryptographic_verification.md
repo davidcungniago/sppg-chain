@@ -1,0 +1,5 @@
+# Cryptographic Verification
+
+Pada 36 run valid yang selesai,5040 paket termasuk warm-up lolos verifier Python independen dengan dokumen asli,signature dan authentic RPC commitment. Paket invalid-run tetap disimpan terpisah;tidak menjadi observasi eksperimen valid. Correctness ukuran1,3,5 memiliki9paket tersendiri.
+
+[Proof timings](proof_measurements.csv),[verifier](../sppg-chain/tools/phase8-verify.py),dan per-run proof-packages.json/python-verification.json menyediakan reproduksi. TypeScript offline dan Python online timings dibedakan;Python mencakup authenticated RPC tetapi tidak startup process. tree() menghasilkan level dan seluruh path bersama;nilai per-batch yang berulang pada baris record tidak boleh dijumlahkan. proof_bytes adalah panjang sibling hashes;proof_json_bytes adalah ukuran JSONarray siblings,bukan total verification bundle atau dokumen. Metadata canonical record/signature/domain tetap diperlukan untuk verification individual maupun batch. Verifikasi inclusion tidak membuktikan pengiriman fisik.

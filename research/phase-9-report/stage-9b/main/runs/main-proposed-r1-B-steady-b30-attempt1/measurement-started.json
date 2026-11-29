@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-28T10:44:36.668Z",
+  "processId": 2448,
+  "purpose": "main",
+  "cohort": "main",
+  "mainExperiment": true,
+  "initialBlockNumber": 37402,
+  "initialBlockHash": "0x594471679fe5ef80b8a98012d8f3e56372196513c6299e11504c40be6e2143e8"
+}

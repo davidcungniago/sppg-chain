@@ -1,0 +1,157 @@
+[
+  {
+    "package": "@ethersproject/logger@5.8.0",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/edr-win32-x64-msvc@0.26.0",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-darwin-arm64@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-darwin-x64@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-arm64-gnu@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-arm64-musl@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-x64-gnu@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-linux-x64-musl@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@nomicfoundation/solidity-analyzer-win32-x64-msvc@0.1.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@openzeppelin/contracts@5.0.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "abstract-logging@2.0.1",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "agent-base@6.0.2",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "brorand@1.1.0",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "assertion-error@1.1.0",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "difflib@0.2.4",
+    "declaredLicense": [
+      {
+        "type": "PSF",
+        "url": "http://docs.python.org/license.html"
+      }
+    ],
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "eastasianwidth@0.2.0",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "elliptic@6.6.1",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "bn.js@4.11.6",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "hash.js@1.1.7",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "hmac-drbg@1.0.1",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "https-proxy-agent@5.0.1",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "lru_map@0.3.3",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "minimalistic-crypto-utils@1.0.1",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "pg-types@2.2.0",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "pgpass@1.0.5",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "tsort@0.0.1",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@esbuild/win32-x64@0.25.12",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@rollup/rollup-win32-x64-gnu@4.68.8",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  },
+  {
+    "package": "@rollup/rollup-win32-x64-msvc@4.68.8",
+    "declaredLicense": "MIT",
+    "note": "No top-level license text in installed distribution; metadata retained, manual notice review pending"
+  }
+]

@@ -1,0 +1,308 @@
+{
+  "seed": "SPPG-P8-20261127-v1",
+  "session": "pilot1",
+  "measuredRecords": 120,
+  "warmupRecords": 20,
+  "maxBatchWaitMs": 2000,
+  "plan": [
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "A",
+      "rate": 0,
+      "rep": 1,
+      "id": "pilot1-A-r1-a0-individual1-v2"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "A",
+      "rate": 0,
+      "rep": 1,
+      "id": "pilot1-A-r1-a0-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "A",
+      "rate": 0,
+      "rep": 1,
+      "id": "pilot1-A-r1-a0-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 1,
+      "rep": 1,
+      "id": "pilot1-B-r1-a1-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 1,
+      "rep": 1,
+      "id": "pilot1-B-r1-a1-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 1,
+      "rep": 1,
+      "id": "pilot1-B-r1-a1-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 5,
+      "rep": 1,
+      "id": "pilot1-B-r1-a5-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 5,
+      "rep": 1,
+      "id": "pilot1-B-r1-a5-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 5,
+      "rep": 1,
+      "id": "pilot1-B-r1-a5-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 10,
+      "rep": 1,
+      "id": "pilot1-B-r1-a10-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 10,
+      "rep": 1,
+      "id": "pilot1-B-r1-a10-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 10,
+      "rep": 1,
+      "id": "pilot1-B-r1-a10-batch30"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "A",
+      "rate": 0,
+      "rep": 2,
+      "id": "pilot1-A-r2-a0-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "A",
+      "rate": 0,
+      "rep": 2,
+      "id": "pilot1-A-r2-a0-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "A",
+      "rate": 0,
+      "rep": 2,
+      "id": "pilot1-A-r2-a0-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 1,
+      "rep": 2,
+      "id": "pilot1-B-r2-a1-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 1,
+      "rep": 2,
+      "id": "pilot1-B-r2-a1-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 1,
+      "rep": 2,
+      "id": "pilot1-B-r2-a1-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 5,
+      "rep": 2,
+      "id": "pilot1-B-r2-a5-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 5,
+      "rep": 2,
+      "id": "pilot1-B-r2-a5-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 5,
+      "rep": 2,
+      "id": "pilot1-B-r2-a5-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 10,
+      "rep": 2,
+      "id": "pilot1-B-r2-a10-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 10,
+      "rep": 2,
+      "id": "pilot1-B-r2-a10-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 10,
+      "rep": 2,
+      "id": "pilot1-B-r2-a10-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "A",
+      "rate": 0,
+      "rep": 3,
+      "id": "pilot1-A-r3-a0-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "A",
+      "rate": 0,
+      "rep": 3,
+      "id": "pilot1-A-r3-a0-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "A",
+      "rate": 0,
+      "rep": 3,
+      "id": "pilot1-A-r3-a0-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 1,
+      "rep": 3,
+      "id": "pilot1-B-r3-a1-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 1,
+      "rep": 3,
+      "id": "pilot1-B-r3-a1-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 1,
+      "rep": 3,
+      "id": "pilot1-B-r3-a1-batch10"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 5,
+      "rep": 3,
+      "id": "pilot1-B-r3-a5-batch30-v2"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 5,
+      "rep": 3,
+      "id": "pilot1-B-r3-a5-individual1-v2"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 5,
+      "rep": 3,
+      "id": "pilot1-B-r3-a5-batch10-v2"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 30,
+      "group": "B",
+      "rate": 10,
+      "rep": 3,
+      "id": "pilot1-B-r3-a10-batch30"
+    },
+    {
+      "strategy": "individual",
+      "batchSize": 1,
+      "group": "B",
+      "rate": 10,
+      "rep": 3,
+      "id": "pilot1-B-r3-a10-individual1"
+    },
+    {
+      "strategy": "batch",
+      "batchSize": 10,
+      "group": "B",
+      "rate": 10,
+      "rep": 3,
+      "id": "pilot1-B-r3-a10-batch10"
+    }
+  ],
+  "correctness": {
+    "strategy": "batch",
+    "batchSize": 30,
+    "group": "C",
+    "rate": 0,
+    "rep": 0,
+    "correctness": true,
+    "id": "pilot1-correctness-135-v2"
+  },
+  "order": "Rotate configuration order by repetition,all rates matched;sequential",
+  "scopeWarning": "Group B measures evidence application pipeline,not full business lifecycle"
+}

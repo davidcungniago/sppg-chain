@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-28T18:06:14.838Z",
+  "runId": "main-proposed-r3-B-steady-b10-attempt2",
+  "code": "CGROUP_SUSTAINED_PRESSURE",
+  "name": "Error",
+  "assertion": null,
+  "stackLocations": [
+    "    at fail (workspace/sppg-chain\\tools\\phase9b\\policy.cjs:11:37)",
+    "    at Object.resourceGuard (workspace/sppg-chain\\tools\\phase9b\\policy.cjs:11:727)",
+    "    at guard (workspace/sppg-chain\\tools\\phase9b\\engine.cjs:19:97)",
+    "    at waitReceipt (workspace/sppg-chain\\tools\\phase9b\\engine.cjs:22:86)"
+  ],
+  "cohort": "main"
+}

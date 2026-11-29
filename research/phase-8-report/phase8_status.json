@@ -1,0 +1,67 @@
+{
+  "phase": 8,
+  "status": "COMPLETE",
+  "updatedAt": "2026-11-27T16:33:24.488744+00:00",
+  "acceptance": {
+    "environmentReadiness": true,
+    "regressionSecurity": true,
+    "reproducibleDatasets": true,
+    "matchedComparisons": true,
+    "actualBatchAndWaitingTimes": true,
+    "independentVerification": true,
+    "rawMeasurementsAndStatistics": true,
+    "resourceEvidence": true,
+    "preservedFailures": true,
+    "mainProtocolRecommendation": true,
+    "finalReceiptBytecodeAudit": true,
+    "contractStorageObservations": true,
+    "securityAssertionsPreserved": true,
+    "finalOperationalHealth": true,
+    "independentCsvIntegrity": true,
+    "chartVisualReview": true,
+    "clockConsistency": true,
+    "databaseProjectionReconciliation": true,
+    "sanitizedDeliverables": true
+  },
+  "validRuns": 36,
+  "plannedRuns": 36,
+  "invalidRunsPreserved": [
+    "pilot1-A-r1-a0-individual1",
+    "pilot1-B-r3-a5-batch30"
+  ],
+  "wslLimit": "3GB unchanged",
+  "pagefileActive": true,
+  "phase9Started": false,
+  "academicPending": [
+    "Original AF3 unavailable",
+    "QBFT lecturer approval pending"
+  ],
+  "nextAction": "Review Phase8 gate before Phase9",
+  "acceptedMeasuredRecords": 4320,
+  "acceptedWarmupRecords": 720,
+  "independentVerifiedRecordsIncludingWarmup": 5040,
+  "controlledResourceRetries": 2,
+  "confirmedContainerOOMIncidents": 1,
+  "incompleteFixturesPreserved": [
+    {
+      "run_id": "pilot1-B-r3-a5-individual1",
+      "status": "incomplete-preserved",
+      "journal": "workspace/phase-8-report/runs/pilot1-B-r3-a5-individual1/journal.json",
+      "note": "Partial recorder output excluded from comparison;additional mined receipt may exist only in reconciliation evidence"
+    },
+    {
+      "run_id": "pilot1-correctness-135",
+      "status": "incomplete-preserved",
+      "journal": "workspace/phase-8-report/runs/pilot1-correctness-135/journal.json",
+      "note": "Partial recorder output excluded from comparison;additional mined receipt may exist only in reconciliation evidence"
+    }
+  ],
+  "mainExperimentPrerequisites": [
+    "Investigate native/cgroup memory under sustained writes and historical RPC;one prior confirmed OOM",
+    "Provide tested RPC-JWT and application-session renewal for long runs",
+    "Replace accumulated-array journaling before scaling and validate larger fixture capacity/budget",
+    "Calibrate steady-state arrival rates and workload diversity;pilot data are high-locality synthetic text",
+    "Review academic AF3 source and QBFT approval before main study"
+  ],
+  "scope": "Pilot only;GroupB evidence application pipeline,not registration-to-payment;window1transaction;not production readiness"
+}

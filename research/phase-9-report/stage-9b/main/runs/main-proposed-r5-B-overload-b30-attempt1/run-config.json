@@ -1,0 +1,17 @@
+{
+  "config": {
+    "id": "main-proposed-r5-B-overload-b30-attempt1",
+    "approvedRunId": "main-proposed-r5-B-overload-b30",
+    "attempt": 1,
+    "purpose": "main",
+    "group": "B-overload",
+    "records": 30,
+    "warmup": 10,
+    "preparedCount": 40,
+    "batchSize": 30,
+    "rate": 1,
+    "strategy": "batch",
+    "rep": 5
+  },
+  "engineSha256": "4aa1ea955354ff9339d2cb33237894aad8658d75ade8cf39babec126285fa11e"
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "scope": "main",
+    "run_id": "main-proposed-r1-A-b30-attempt1",
+    "classification": "resource_headroom_guard",
+    "code": "CGROUP_SUSTAINED_PRESSURE",
+    "oomConfirmed": false,
+    "unexpectedMinedRevert": false,
+    "evidence": "main/runs/main-proposed-r1-A-b30-attempt1/failure.json"
+  },
+  {
+    "scope": "preflight",
+    "run_id": "preflight-A-individual",
+    "classification": "instrumentation",
+    "code": "RESOURCE_BASELINE_STALE",
+    "corrected": true,
+    "evidence": "preflight/runs/preflight-A-individual/failure.json"
+  }
+]

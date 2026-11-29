@@ -1,0 +1,2403 @@
+{
+  "initial": 30,
+  "previouslyResolved": 4,
+  "reviewed": 30,
+  "reviews": [
+    {
+      "package": "@ethersproject/logger@5.8.0",
+      "status": "UPSTREAM_NOTICE_RETRIEVED",
+      "metadataURL": "https://registry.npmjs.org/%40ethersproject%2Flogger/5.8.0",
+      "sourceURL": "https://raw.githubusercontent.com/ethers-io/ethers.js/fa5f647bb2cde63dd0b9664c42cbfbdc1515e800/LICENSE.md",
+      "releaseGitHead": "fa5f647bb2cde63dd0b9664c42cbfbdc1515e800",
+      "notice": {
+        "path": "third-party/licenses/_ethersproject_logger_5.8.0/UPSTREAM_LICENSE",
+        "sha256": "38f156ca482f33e6ec062da7c682da058c65c2932782fd4ea47aaecd01138704"
+      },
+      "declaredLicense": "MIT",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "finalStatus": "REVIEWED_NOTICE_PRESERVED"
+    },
+    {
+      "package": "@nomicfoundation/edr-win32-x64-msvc@0.26.0",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fedr-win32-x64-msvc/0.26.0",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "https://github.com/NomicFoundation/edr.git",
+      "releaseCommit": null,
+      "metadataEvidence": {
+        "os": [
+          "win32"
+        ],
+        "cpu": [
+          "x64"
+        ],
+        "dist": {
+          "shasum": "4085161db2fcac0ee3acdbbb2472d4237e16aaa0",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/edr-win32-x64-msvc/-/edr-win32-x64-msvc-0.26.0.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-Fqnpqf2z4GKyXDWqJfDYUYyDsWkuLCJ0cdJ7t93OT3A5PooNixtpI8um9HM8yHkqxPeel9Ruy8vvcIcBEXgoIw==",
+          "signatures": [
+            {
+              "sig": "MEUCIGSjiuhalhwT/he0g7eWVFtCu6FTxRcG36qz8GbmujGTAiEA6ZWuZakrZ2XijXxy0RvKRZk0LXHsNqqrsfj5Pb1yq6k=",
+              "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+            },
+            {
+              "sig": "MEUCICDo+73acCyoQYj2kFOYFgYBisxp21/B1d5aI/aeNwITAiEA/u+vZSscmSry4gy4UvFQ98t3xP4G5CSK91Umy//R24E=",
+              "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fedr-win32-x64-msvc@0.26.0",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 28733412
+        },
+        "main": "edr.win32-x64-msvc.node",
+        "name": "@nomicfoundation/edr-win32-x64-msvc",
+        "engines": {
+          "node": ">= 22"
+        },
+        "license": "MIT",
+        "_npmUser": {
+          "name": "GitHub Actions",
+          "email": "npm-oidc-no-reply@github.com",
+          "trustedPublisher": {
+            "id": "github",
+            "oidcConfigId": "83750e55-ff0a-4190-8f00-bd6725c8d9fa"
+          }
+        },
+        "repository": {
+          "url": "https://github.com/NomicFoundation/edr.git",
+          "type": "git"
+        },
+        "directories": {},
+        "maintainers": [],
+        "_nodeVersion": "24.22.3",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/edr-win32-x64-msvc_0.26.0_1795187450011_0.4180821103824248",
+          "host": "s3://npm-registry-packages-npm-production"
+        },
+        "_id": "@nomicfoundation/edr-win32-x64-msvc@0.26.0",
+        "version": "0.26.0"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "ava": {
+          "timeout": "3m"
+        },
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "8bcea7d300157bf3a770a851d9f5c5e2db34ac55",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer/-/solidity-analyzer-0.1.2.tgz",
+          "fileCount": 8,
+          "integrity": "sha512-q4n32/FNKIhQ3zQGGw5CvPF6GTvDCpYwIf7bEY/dZTZbgfDsHyjJwURxUJf3VQuuJj+fDIFl4+KkBVbw4Ef6jA==",
+          "signatures": [
+            {
+              "sig": "MEQCIG9X2dgUspkLESujwYIwpv6TaDoFEeVOH4ZY6idpxlSSAiBRcro/QpKMU1LlR/YPc53t+16ctSeWLcZz7ECUJSJ7YQ==",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 42131
+        },
+        "main": "index.js",
+        "name": "@nomicfoundation/solidity-analyzer",
+        "napi": {
+          "name": "solidity-analyzer",
+          "triples": {
+            "defaults": false,
+            "additional": [
+              "aarch64-apple-darwin",
+              "x86_64-apple-darwin",
+              "aarch64-unknown-linux-gnu",
+              "aarch64-unknown-linux-musl",
+              "x86_64-unknown-linux-gnu",
+              "x86_64-unknown-linux-musl",
+              "x86_64-pc-windows-msvc"
+            ]
+          }
+        },
+        "types": "index.d.ts",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "scripts": {
+          "test": "ava",
+          "build": "napi build --platform --release",
+          "clean": "rm -rf index.js index.d.ts *.node target",
+          "version": "napi version",
+          "prettier": "prettier --write *.md *.json *.js *.d.ts __test__/*.mjs",
+          "artifacts": "napi artifacts",
+          "universal": "napi universal",
+          "build:debug": "napi build --platform",
+          "prepublishOnly": "napi prepublish -t npm"
+        },
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "`@nomicfoundation/solidity-analyzer` is an N-API library built in Rust, which exposes a single function, which takes the contents of a Solidity source file and returns its imports and version pragmas.",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "packageManager": "yarn@4.2.2",
+        "devDependencies": {
+          "ava": "5.1.1",
+          "prettier": "2.6.2",
+          "@napi-rs/cli": "2.18.3"
+        },
+        "optionalDependencies": {
+          "@nomicfoundation/solidity-analyzer-darwin-x64": "0.1.2",
+          "@nomicfoundation/solidity-analyzer-darwin-arm64": "0.1.2",
+          "@nomicfoundation/solidity-analyzer-linux-x64-gnu": "0.1.2",
+          "@nomicfoundation/solidity-analyzer-linux-x64-musl": "0.1.2",
+          "@nomicfoundation/solidity-analyzer-win32-x64-msvc": "0.1.2",
+          "@nomicfoundation/solidity-analyzer-linux-arm64-gnu": "0.1.2",
+          "@nomicfoundation/solidity-analyzer-linux-arm64-musl": "0.1.2"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer_0.1.2_1717780015737_0.5669975782778569",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-darwin-arm64@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-darwin-arm64/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "3a9c3b20d51360b20affb8f753e756d553d49557",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-darwin-arm64/-/solidity-analyzer-darwin-arm64-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-JaqcWPDZENCvm++lFFGjrDd8mxtf+CtLd2MiXvMNTBD33dContTZ9TWETwNFwg7JTJT5Q9HEecH7FA+HTSsIUw==",
+          "signatures": [
+            {
+              "sig": "MEQCIFeaPkIpr/fC2uFwBEgi+ZfvmriqT7Dsnwvj7vDl50obAiAK6maerLRLoCbEU7btCm+K7OH/7Ua+5hKKoLTJbryo0w==",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-darwin-arm64@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 471068
+        },
+        "main": "solidity-analyzer.darwin-arm64.node",
+        "name": "@nomicfoundation/solidity-analyzer-darwin-arm64",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **aarch64-apple-darwin** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-darwin-arm64_0.1.2_1717779989423_0.09690055705711931",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-darwin-arm64@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-darwin-x64@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-darwin-x64/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "74dcfabeb4ca373d95bd0d13692f44fcef133c28",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-darwin-x64/-/solidity-analyzer-darwin-x64-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-fZNmVztrSXC03e9RONBT+CiksSeYcxI1wlzqyr0L7hsQlK1fzV+f04g2JtQ1c/Fe74ZwdV6aQBdd6Uwl1052sw==",
+          "signatures": [
+            {
+              "sig": "MEUCIEp4BnTwdIHpWI/EephIzc++Oj2RtX7axAdPGsymZx1mAiEAr8E4Z/srHwQkzBHmA7p8t+XXelvQNyPOj3MEysVh35M=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-darwin-x64@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 484795
+        },
+        "main": "solidity-analyzer.darwin-x64.node",
+        "name": "@nomicfoundation/solidity-analyzer-darwin-x64",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **x86_64-apple-darwin** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-darwin-x64_0.1.2_1717779992914_0.6996455818363905",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-darwin-x64@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-linux-arm64-gnu@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-arm64-gnu/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "4af5849a89e5a8f511acc04f28eb5d4460ba2b6a",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-arm64-gnu/-/solidity-analyzer-linux-arm64-gnu-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-3d54oc+9ZVBuB6nbp8wHylk4xh0N0Gc+bk+/uJae+rUgbOBwQSfuGIbAZt1wBXs5REkSmynEGcqx6DutoK0tPA==",
+          "signatures": [
+            {
+              "sig": "MEYCIQC2lgWDB1opRQuGZpHN03/hqE8Bm0s2P5WEsb+oH2+QEgIhAJOxuqzrFBu5s8d7Ys6QVQpPiIpnW7ok4dr1Fn9lhdRW",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-linux-arm64-gnu@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 1995221
+        },
+        "main": "solidity-analyzer.linux-arm64-gnu.node",
+        "name": "@nomicfoundation/solidity-analyzer-linux-arm64-gnu",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **aarch64-unknown-linux-gnu** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-linux-arm64-gnu_0.1.2_1717779996805_0.7352058572778655",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-linux-arm64-gnu@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-linux-arm64-musl@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-arm64-musl/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "54036808a9a327b2ff84446c130a6687ee702a8e",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-arm64-musl/-/solidity-analyzer-linux-arm64-musl-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-iDJfR2qf55vgsg7BtJa7iPiFAsYf2d0Tv/0B+vhtnI16+wfQeTbP7teookbGvAo0eJo7aLLm0xfS/GTkvHIucA==",
+          "signatures": [
+            {
+              "sig": "MEUCIQD2Z/8xD4fIq7+Ee0qmpW1kIb5Jr70JcwSfCmiezffd6QIgAS5Mk+F68CVTRM7X72w7QCOGEeKynHiSni5dTMfb5fY=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-linux-arm64-musl@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 1967906
+        },
+        "main": "solidity-analyzer.linux-arm64-musl.node",
+        "name": "@nomicfoundation/solidity-analyzer-linux-arm64-musl",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **aarch64-unknown-linux-musl** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-linux-arm64-musl_0.1.2_1717780000776_0.6141184946734846",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-linux-arm64-musl@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-linux-x64-gnu@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-x64-gnu/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "466cda0d6e43691986c944b909fc6dbb8cfc594e",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-x64-gnu/-/solidity-analyzer-linux-x64-gnu-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-9dlHMAt5/2cpWyuJ9fQNOUXFB/vgSFORg1jpjX1Mh9hJ/MfZXlDdHQ+DpFCs32Zk5pxRBb07yGvSHk9/fezL+g==",
+          "signatures": [
+            {
+              "sig": "MEYCIQCnA8cytiMj0Dd5xZaFxpgVl+4qZHEZIDUsy8BWyqIn5QIhAOln13JNzAFlxw+piUS6ThZBA1h0YV/hD8Sv7mfXvfx8",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-linux-x64-gnu@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 1944124
+        },
+        "main": "solidity-analyzer.linux-x64-gnu.node",
+        "name": "@nomicfoundation/solidity-analyzer-linux-x64-gnu",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **x86_64-unknown-linux-gnu** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-linux-x64-gnu_0.1.2_1717780004749_0.30444052448019976",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-linux-x64-gnu@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-linux-x64-musl@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-linux-x64-musl/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "2b35826987a6e94444140ac92310baa088ee7f94",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-x64-musl/-/solidity-analyzer-linux-x64-musl-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-GzzVeeJob3lfrSlDKQw2bRJ8rBf6mEYaWY+gW0JnTDHINA0s2gPR4km5RLIj1xeZZOYz4zRw+AEeYgLRqB2NXg==",
+          "signatures": [
+            {
+              "sig": "MEUCIHsfaJH9N7zhZV0C6y6ADFS3Oe6fnLRbzB0XPTa6YYgRAiEAyyMwKB4yudQ5WBYk8th1cBfiKS1TR9U0Nyod/4kt97Y=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-linux-x64-musl@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 1931569
+        },
+        "main": "solidity-analyzer.linux-x64-musl.node",
+        "name": "@nomicfoundation/solidity-analyzer-linux-x64-musl",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **x86_64-unknown-linux-musl** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-linux-x64-musl_0.1.2_1717780008808_0.33980825829889283",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-linux-x64-musl@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@nomicfoundation/solidity-analyzer-win32-x64-msvc@0.1.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40nomicfoundation%2Fsolidity-analyzer-win32-x64-msvc/0.1.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+      "releaseCommit": "5e80defc5bad93257a26c2877d948ced94d8b217",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/NomicFoundation/solidity-analyzer/issues"
+        },
+        "dist": {
+          "shasum": "e6363d13b8709ca66f330562337dbc01ce8bbbd9",
+          "tarball": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-win32-x64-msvc/-/solidity-analyzer-win32-x64-msvc-0.1.2.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-Fdjli4DCcFHb4Zgsz0uEJXZ2K7VEO+w5KVv7HmT7WO10iODdU9csC2az4jrhEsRtiR9Gfd74FlG0NYlw1BMdyA==",
+          "signatures": [
+            {
+              "sig": "MEYCIQDpzNyY136fyNm/77nePhgSKjTdugPE8SCLEm6pVgbjyQIhAJfjl8bXjXWD9LtvMJ9w7QYdYasF4F/hPkJ0xTSGIHvk",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@nomicfoundation%2fsolidity-analyzer-win32-x64-msvc@0.1.2",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 385998
+        },
+        "main": "solidity-analyzer.win32-x64-msvc.node",
+        "name": "@nomicfoundation/solidity-analyzer-win32-x64-msvc",
+        "engines": {
+          "node": ">= 12"
+        },
+        "gitHead": "5e80defc5bad93257a26c2877d948ced94d8b217",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "alcuadrado",
+          "email": "email@patriciopalladino.com"
+        },
+        "homepage": "https://github.com/NomicFoundation/solidity-analyzer#readme",
+        "repository": {
+          "url": "git+https://github.com/NomicFoundation/solidity-analyzer.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.7.0",
+        "description": "This is the **x86_64-pc-windows-msvc** binary for `@nomicfoundation/solidity-analyzer`",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "alcuadrado",
+            "email": "email@patriciopalladino.com"
+          },
+          {
+            "name": "nomic-foundation-publisher",
+            "email": "packages@nomic.foundation"
+          }
+        ],
+        "_nodeVersion": "20.14.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/solidity-analyzer-win32-x64-msvc_0.1.2_1717780012389_0.929404102924225",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "@nomicfoundation/solidity-analyzer-win32-x64-msvc@0.1.2",
+        "version": "0.1.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@openzeppelin/contracts@5.0.2",
+      "status": "UPSTREAM_NOTICE_RETRIEVED",
+      "metadataURL": "https://registry.npmjs.org/%40openzeppelin%2Fcontracts/5.0.2",
+      "sourceURL": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v5.0.2/LICENSE",
+      "releaseGitHead": null,
+      "notice": {
+        "path": "third-party/licenses/_openzeppelin_contracts_5.0.2/UPSTREAM_LICENSE",
+        "sha256": "0e05b4f45c8769ece14ba2d202bf6f5ed7132600b642c981266f7255e0187ea3"
+      },
+      "declaredLicense": "MIT",
+      "direct": true,
+      "dependencyType": "direct",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "finalStatus": "REVIEWED_NOTICE_PRESERVED"
+    },
+    {
+      "package": "abstract-logging@2.0.1",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/abstract-logging/2.0.1",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/jsumners/abstract-logging.git",
+      "releaseCommit": "80dfaef91ee87008f4ed2b6e78921d383bccd406",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/jsumners/abstract-logging/issues"
+        },
+        "dist": {
+          "shasum": "6b0c371df212db7129b57d2e7fcf282b8bf1c839",
+          "tarball": "https://registry.npmjs.org/abstract-logging/-/abstract-logging-2.0.1.tgz",
+          "fileCount": 4,
+          "integrity": "sha512-2BjRTZxTPvheOvGbBslFSYOUkr+SjPtOnrLP33f+VIWLzezQpZcqVg7ja3L4dBXmzzgwT+a029jRx5PCi3JuiA==",
+          "signatures": [
+            {
+              "sig": "MEUCIQCOfnE2HhGMYy9BdBaDatHTYLHxLsdAYPpgznd2X1dsoQIgNcwKKI72EZXb2w2z/w1pG5ZZzzvZKGICImG5wdgkbQM=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 2300,
+          "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.13\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJfiuB0CRA9TVsSAnZWagAAVRYQAJs+B+vbTB7zbhgmvgR5\nY1F1/qHMGUmzvBo2qm9p971ElzGi7bfUx5gAOVNyjDPpi0+YgTIRtNMSq/d7\nD7ZtrnSxWN3DhHavrEahO66Ceo4AxmcdapmkWnZt3LGrqhbsxv1DlGZm4ISA\nhgPGvUDZ6D904na7gXFT/QXkQFeJZOzRW5p9sAX0GpYe0kM/ontwVYGwOXLp\nbXQ/FeWPkn3ewKRUD+bOyaRxqVOKEZQWMp2PoBMJIYYtiPml8901Iw2U9/Pb\nQBDHyh0ifbaPyZll+5rm/ztkD2+qN0YTRePBailhf3tpNJ7/kCLiioTHIvR1\nGHDaxIw7UBa1mOjCtyNvBWzHx5zCVWDcTeuHEIabzkHk4jOMrCuuLoMRSp3d\n3fxdBXVXE87hMbEnhszi0s/hsD60o7V9XhzjirnOymJ6/+tVSQl3pvR9LVoW\nG5L5rdTh9GL6UihW0rVZCZMSjN/Dze3c0fbO7IuOJnQC+HOx6Iq4DKkGKUSx\n7NG9dK+CxdgDWkltZ0J3+I1OzQAyl5vy9do93MqHGN58RQrTAHqYx2BOaIMF\n8L9udBQMwZaPUbPCE76TbHrkz/RVOYfV862CDDJw/mhFvFJvzp9S83A1DYlw\nTgRWbs7J9BwtxzaoJH1aePp+QvMjunzfElWf+S/96MOn1/TGR9lxhgZ3lgzY\n/LoX\r\n=4zG3\r\n-----END PGP SIGNATURE-----\r\n"
+        },
+        "main": "index.js",
+        "name": "abstract-logging",
+        "author": {
+          "name": "James Sumners",
+          "email": "james.sumners@gmail.com"
+        },
+        "gitHead": "80dfaef91ee87008f4ed2b6e78921d383bccd406",
+        "license": "MIT",
+        "scripts": {
+          "test": "node test.js"
+        },
+        "_npmUser": {
+          "name": "jsumners",
+          "email": "james.sumners@gmail.com"
+        },
+        "homepage": "https://github.com/jsumners/abstract-logging#readme",
+        "keywords": [
+          "log",
+          "logging",
+          "logger",
+          "pino"
+        ],
+        "repository": {
+          "url": "git+https://github.com/jsumners/abstract-logging.git",
+          "type": "git"
+        },
+        "_npmVersion": "6.14.6",
+        "description": "A noop logger that conforms to the Log4j interface for modules to stub out internal logging",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "jsumners",
+            "email": "james.sumners@gmail.com"
+          }
+        ],
+        "_nodeVersion": "10.22.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/abstract-logging_2.0.1_1602936948039_0.5296186965288434",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "abstract-logging@2.0.1",
+        "version": "2.0.1"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "agent-base@6.0.2",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/agent-base/6.0.2",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git://github.com/TooTallNate/node-agent-base.git",
+      "releaseCommit": "c4b8ea2e1a11bae023bb09b708050a50418204e9",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/TooTallNate/node-agent-base/issues"
+        },
+        "dist": {
+          "shasum": "49fff58577cfee3f37176feab4c22e00f86d7f77",
+          "tarball": "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz",
+          "fileCount": 10,
+          "integrity": "sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==",
+          "signatures": [
+            {
+              "sig": "MEQCICcZFCIuaqix48fxTrpk49ZLiOSzWZ3bWiA1Z7NkEKqsAiA394SmOxhYsFAnx1DkpW9DQS7xqR5d7gVHKEfLC2vEYA==",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 34582,
+          "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.13\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJfky/7CRA9TVsSAnZWagAAyoAQAIQvms9ni58rEgX+SVrB\nw9QrEQza6zP6q1Ht2RQ7D+uZNGeBHW/2wxv9o1iH/Rb4IWHj77qsv081nc0G\naRl/MOnEfHNqYL+b/jq5lcaNvAK6NRcdA5ZZm1AOju4AsfqkUAyU+AqnsCO/\nIffojTBTMdYL258Jwrkqqrx3LM9lGnax9T/uzPEK2b3jpQU3krIci2ngNE08\n/FFehjfy1ZztGviEPLarQKHeDG0Vso77SEypUHPjNhZsX4a+7I/i0GVnw68X\nCwBdmywE1gSlhLNFZH7hS6pQEI5fJ+Ih7mcSjnlnntXtWfmEA1a/VAQIUxvo\nmSyZDjhv/jYrscOdaFjHd3HRloT8ShI9ScVFp+1ML2U4jn3Brxf5Gupojf/A\nnLuiUp8bJ9UMZnl8jJPrzlGRiZm9KJlIBdhIMNpV5eUfr4/p0LohP1Zr1L4t\nCHthvf22lAP19Zqt11KYswsRLO+RIh4FjHWGNZJ1HNDgUywr/DByY9oJqbpF\nQlrUQxtGyToC66FBpZcSHFY5SPAd0EurdkMOTGT6m221c5986bv8ZoUpT+Ws\nHBHkuELBuH7JcIT74bWo+cxFJa/thZUrGG2WpD5O2sup7EIuuTlCa5E+Yz8g\nBK8QpjBqEMwU2sDDtaLJw51pVORISuM/fcIFG86Qm5USV8ismCVmxILYJ7kp\n6EGs\r\n=o4Fm\r\n-----END PGP SIGNATURE-----\r\n"
+        },
+        "main": "dist/src/index",
+        "name": "agent-base",
+        "author": {
+          "url": "http://n8.io/",
+          "name": "Nathan Rajlich",
+          "email": "nathan@tootallnate.net"
+        },
+        "engines": {
+          "node": ">= 6.0.0"
+        },
+        "gitHead": "c4b8ea2e1a11bae023bb09b708050a50418204e9",
+        "license": "MIT",
+        "scripts": {
+          "test": "mocha --reporter spec dist/test/*.js",
+          "build": "tsc",
+          "prebuild": "rimraf dist",
+          "postbuild": "cpy --parents src test '!**/*.ts' dist",
+          "test-lint": "eslint src --ext .js,.ts",
+          "prepublishOnly": "npm run build"
+        },
+        "typings": "dist/src/index",
+        "_npmUser": {
+          "name": "tootallnate",
+          "email": "nathan@tootallnate.net"
+        },
+        "homepage": "https://github.com/TooTallNate/node-agent-base#readme",
+        "keywords": [
+          "http",
+          "agent",
+          "base",
+          "barebones",
+          "https"
+        ],
+        "repository": {
+          "url": "git://github.com/TooTallNate/node-agent-base.git",
+          "type": "git"
+        },
+        "_npmVersion": "7.0.3",
+        "description": "Turn a function into an `http.Agent` instance",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "tootallnate",
+            "email": "nathan@tootallnate.net"
+          }
+        ],
+        "_nodeVersion": "15.0.1",
+        "dependencies": {
+          "debug": "4"
+        },
+        "_hasShrinkwrap": false,
+        "devDependencies": {
+          "ws": "^3.0.0",
+          "mocha": "^6.2.0",
+          "eslint": "5.16.0",
+          "rimraf": "^3.0.0",
+          "semver": "^7.1.2",
+          "cpy-cli": "^2.0.0",
+          "@types/ws": "^6.0.3",
+          "typescript": "^3.5.3",
+          "@types/node": "^14.0.20",
+          "@types/debug": "4",
+          "@types/mocha": "^5.2.7",
+          "async-listen": "^1.2.0",
+          "@types/semver": "^7.1.0",
+          "eslint-plugin-react": "7.12.4",
+          "eslint-config-airbnb": "17.1.0",
+          "eslint-plugin-import": "2.16.0",
+          "eslint-config-prettier": "4.1.0",
+          "eslint-plugin-jsx-a11y": "6.2.1",
+          "@typescript-eslint/parser": "1.1.0",
+          "@typescript-eslint/eslint-plugin": "1.6.0",
+          "eslint-import-resolver-typescript": "1.1.1"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/agent-base_6.0.2_1603481595243_0.4891369499229372",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "agent-base@6.0.2",
+        "version": "6.0.2"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "brorand@1.1.0",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/brorand/1.1.0",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/indutny/brorand.git",
+      "releaseCommit": "ddc4f9344287769d7e2c2ea987d26bbeec5456b4",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/indutny/brorand/issues"
+        },
+        "dist": {
+          "shasum": "12c25efe40a45e3c323eb8675a0a0ce57b22371f",
+          "tarball": "https://registry.npmjs.org/brorand/-/brorand-1.1.0.tgz",
+          "integrity": "sha512-cKV8tMCEpQs4hK/ik71d6LrPOnpkpGBR0wzxqr68g2m/LB2GxVYQroAjMJZRVM1Y4BCjCKc3vAamxSzOY2RP+w==",
+          "signatures": [
+            {
+              "sig": "MEYCIQDXHT3kpWk2Xql8zVCyA2ZN0Vqufcy+stcig/oW1zwgdAIhAJc1ya2ijyOvQV68hJxRMnma/jHd2XfZiO0lZzHdYhi7",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "index.js",
+        "name": "brorand",
+        "_from": ".",
+        "author": {
+          "name": "Fedor Indutny",
+          "email": "fedor@indutny.com"
+        },
+        "_shasum": "12c25efe40a45e3c323eb8675a0a0ce57b22371f",
+        "browser": {
+          "crypto": false
+        },
+        "gitHead": "ddc4f9344287769d7e2c2ea987d26bbeec5456b4",
+        "license": "MIT",
+        "scripts": {
+          "test": "mocha --reporter=spec test/**/*-test.js"
+        },
+        "_npmUser": {
+          "name": "indutny",
+          "email": "fedor@indutny.com"
+        },
+        "homepage": "https://github.com/indutny/brorand",
+        "keywords": [
+          "Random",
+          "RNG",
+          "browser",
+          "crypto"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/indutny/brorand.git",
+          "type": "git"
+        },
+        "_npmVersion": "3.10.8",
+        "description": "Random number generator for browsers and node.js",
+        "maintainers": [
+          {
+            "name": "indutny",
+            "email": "fedor@indutny.com"
+          }
+        ],
+        "_nodeVersion": "7.0.0",
+        "devDependencies": {
+          "mocha": "^2.0.1"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/brorand-1.1.0.tgz_1487799559972_0.5302366453688592",
+          "host": "packages-12-west.internal.npmjs.com"
+        },
+        "_id": "brorand@1.1.0",
+        "version": "1.1.0"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "assertion-error@1.1.0",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/assertion-error/1.1.0",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/chaijs/assertion-error.git",
+      "releaseCommit": "faa3f8cbbdba74d2760f9d2e95c008ba9ce4812e",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/chaijs/assertion-error/issues"
+        },
+        "dist": {
+          "shasum": "e60b6b0e8f301bd97e5375215bda406c85118c0b",
+          "tarball": "https://registry.npmjs.org/assertion-error/-/assertion-error-1.1.0.tgz",
+          "integrity": "sha512-jgsaNduz+ndvGyFt3uSuWqvy4lCnIJiovtouQN5JZHOKCS2QuhEdbcQHFhVksz2N2U9hXJo8odG7ETyWlEeuDw==",
+          "signatures": [
+            {
+              "sig": "MEQCIBLKjetp37+0lhhi9deyZvXmBZcF/3rW0uJJtY/162bGAiA/3giMIaJv7sRAruur386mr5e9OzyX7FBDJo6ugT1cxQ==",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "./index",
+        "name": "assertion-error",
+        "types": "./index.d.ts",
+        "author": {
+          "url": "http://qualiancy.com",
+          "name": "Jake Luer",
+          "email": "jake@qualiancy.com"
+        },
+        "engines": {
+          "node": "*"
+        },
+        "gitHead": "faa3f8cbbdba74d2760f9d2e95c008ba9ce4812e",
+        "license": "MIT",
+        "scripts": {
+          "test": "make test"
+        },
+        "_npmUser": {
+          "name": "chaijs",
+          "email": "chaijs@keithcirkel.co.uk"
+        },
+        "homepage": "https://github.com/chaijs/assertion-error#readme",
+        "keywords": [
+          "test",
+          "assertion",
+          "assertion-error"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/chaijs/assertion-error.git",
+          "type": "git"
+        },
+        "_npmVersion": "5.6.0",
+        "description": "Error constructor for test and validation frameworks that implements standardized AssertionError specification.",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "chaijs",
+            "email": "chaijs@keithcirkel.co.uk"
+          }
+        ],
+        "_nodeVersion": "8.8.0",
+        "dependencies": {},
+        "devDependencies": {
+          "component": "*",
+          "typescript": "^2.6.1"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/assertion-error-1.1.0.tgz_1515337170361_0.5846316555980593",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "assertion-error@1.1.0",
+        "version": "1.1.0"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "difflib@0.2.4",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/difflib/0.2.4",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": [
+        {
+          "type": "PSF",
+          "url": "http://docs.python.org/license.html"
+        }
+      ],
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git://github.com/qiao/difflib.js.git",
+      "releaseCommit": null,
+      "metadataEvidence": {
+        "dist": {
+          "shasum": "b5e30361a6db023176d562892db85940a718f47e",
+          "tarball": "https://registry.npmjs.org/difflib/-/difflib-0.2.4.tgz",
+          "integrity": "sha512-9YVwmMb0wQHQNr5J9m6BSj6fk4pfGITGQOOs+D9Fl+INODWFOfvhIU1hNv6GgR1RBoC/9NJcwu77zShxV0kT7w==",
+          "signatures": [
+            {
+              "sig": "MEUCIGkttfqD6FFUmMZUsC4jtBaXJ/afAI789ZSy8FlWVTTHAiEAzh45Vm4qJohIgkXrU2wAiCoxV7fcEU2ZZmSdLMXtr0o=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "./index.js",
+        "name": "difflib",
+        "author": {
+          "name": "Xueqiao Xu",
+          "email": "xueqiaoxu@gmail.com"
+        },
+        "engines": {
+          "node": "*"
+        },
+        "_npmUser": {
+          "name": "qiao",
+          "email": "xueqiaoxu@gmail.com"
+        },
+        "homepage": "https://github.com/qiao/difflib.js",
+        "keywords": [
+          "diff"
+        ],
+        "licenses": [
+          {
+            "url": "http://docs.python.org/license.html",
+            "type": "PSF"
+          }
+        ],
+        "repository": {
+          "url": "git://github.com/qiao/difflib.js.git",
+          "type": "git"
+        },
+        "_npmVersion": "1.1.18",
+        "description": "text diff library ported from Python's difflib module",
+        "maintainers": [
+          {
+            "name": "qiao",
+            "email": "xueqiaoxu@gmail.com"
+          }
+        ],
+        "_nodeVersion": "v0.6.15",
+        "dependencies": {
+          "heap": ">= 0.2.0"
+        },
+        "_defaultsLoaded": true,
+        "devDependencies": {
+          "mocha": ">= 1.0.1",
+          "should": ">= 0.6.0",
+          "uglify-js": ">= 1.2.5",
+          "browserify": ">= 1.10.4",
+          "coffee-script": ">= 1.3.0"
+        },
+        "_engineSupported": true,
+        "optionalDependencies": {},
+        "_id": "difflib@0.2.4",
+        "version": "0.2.4"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "eastasianwidth@0.2.0",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/eastasianwidth/0.2.0",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git://github.com/komagata/eastasianwidth.git",
+      "releaseCommit": "b89f04d44dc786885615e94cd6e2ba1ef7866fa4",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/komagata/eastasianwidth/issues"
+        },
+        "dist": {
+          "shasum": "696ce2ec0aa0e6ea93a397ffcf24aa7840c827cb",
+          "tarball": "https://registry.npmjs.org/eastasianwidth/-/eastasianwidth-0.2.0.tgz",
+          "integrity": "sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==",
+          "signatures": [
+            {
+              "sig": "MEUCIDNcp1SIwsuxLGmN5jJS4ZVTyfWVfHzoC3URtimwSMusAiEA4eLB2KCWmzEszVyewyStQBj4U38rvuXvf4AcXnx/IjM=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "eastasianwidth.js",
+        "name": "eastasianwidth",
+        "files": [
+          "eastasianwidth.js"
+        ],
+        "author": {
+          "name": "Masaki Komagata"
+        },
+        "gitHead": "b89f04d44dc786885615e94cd6e2ba1ef7866fa4",
+        "license": "MIT",
+        "scripts": {
+          "test": "mocha"
+        },
+        "_npmUser": {
+          "name": "komagata",
+          "email": "komagata@gmail.com"
+        },
+        "homepage": "https://github.com/komagata/eastasianwidth#readme",
+        "repository": {
+          "url": "git://github.com/komagata/eastasianwidth.git",
+          "type": "git"
+        },
+        "_npmVersion": "5.5.1",
+        "description": "Get East Asian Width from a character.",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "komagata",
+            "email": "komagata@gmail.com"
+          }
+        ],
+        "_nodeVersion": "8.9.1",
+        "devDependencies": {
+          "mocha": "~1.9.0"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/eastasianwidth-0.2.0.tgz_1514798767374_0.8861281618010253",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "eastasianwidth@0.2.0",
+        "version": "0.2.0"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "elliptic@6.6.1",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/elliptic/6.6.1",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/indutny/elliptic.git",
+      "releaseCommit": "9b77436a59cc35eccf4ffb848259c8762a492ee7",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/indutny/elliptic/issues"
+        },
+        "dist": {
+          "shasum": "3b8ffb02670bf69e382c7f65bf524c97c5405c06",
+          "tarball": "https://registry.npmjs.org/elliptic/-/elliptic-6.6.1.tgz",
+          "fileCount": 17,
+          "integrity": "sha512-RaddvvMatK2LJHqFJ+YA4WysVN5Ita9E35botqIYspQ4TkRAlCicdzKOjlyv/1Za5RyTNn7di//eEV0uTAfe3g==",
+          "signatures": [
+            {
+              "sig": "MEUCIQCy8V1DoM/9G53EBvmVntfvaC5nZqaUVQ0g7icurBu5gwIgcTXj5tM0ZPej8zbHzZA/fqR8fqKU2IkNSVw0p+nV6vU=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 120131
+        },
+        "main": "lib/elliptic.js",
+        "name": "elliptic",
+        "author": {
+          "name": "Fedor Indutny",
+          "email": "fedor@indutny.com"
+        },
+        "gitHead": "9b77436a59cc35eccf4ffb848259c8762a492ee7",
+        "license": "MIT",
+        "scripts": {
+          "lint": "eslint lib test",
+          "test": "npm run lint && npm run unit",
+          "unit": "istanbul test _mocha --reporter=spec test/index.js",
+          "version": "grunt dist && git add dist/",
+          "lint:fix": "npm run lint -- --fix"
+        },
+        "_npmUser": {
+          "name": "indutny",
+          "email": "blackhole@livebox.sh"
+        },
+        "homepage": "https://github.com/indutny/elliptic",
+        "keywords": [
+          "EC",
+          "Elliptic",
+          "curve",
+          "Cryptography"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/indutny/elliptic.git",
+          "type": "git"
+        },
+        "_npmVersion": "10.8.2",
+        "description": "EC cryptography",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "indutny",
+            "email": "blackhole@livebox.sh"
+          }
+        ],
+        "_nodeVersion": "22.5.1",
+        "dependencies": {
+          "bn.js": "^4.11.9",
+          "brorand": "^1.1.0",
+          "hash.js": "^1.0.0",
+          "inherits": "^2.0.4",
+          "hmac-drbg": "^1.0.1",
+          "minimalistic-assert": "^1.0.1",
+          "minimalistic-crypto-utils": "^1.0.1"
+        },
+        "_hasShrinkwrap": false,
+        "devDependencies": {
+          "brfs": "^2.0.2",
+          "grunt": "^1.2.1",
+          "mocha": "^8.0.1",
+          "eslint": "^7.6.0",
+          "istanbul": "^0.4.5",
+          "coveralls": "^3.1.0",
+          "grunt-cli": "^1.3.2",
+          "grunt-saucelabs": "^9.0.1",
+          "grunt-browserify": "^5.3.0",
+          "grunt-contrib-copy": "^1.0.0",
+          "grunt-contrib-uglify": "^5.0.0",
+          "grunt-mocha-istanbul": "^5.0.2",
+          "grunt-contrib-connect": "^3.0.0"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/elliptic_6.6.1_1731469190770_0.11110374868770889",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "elliptic@6.6.1",
+        "version": "6.6.1"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "bn.js@4.11.6",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/bn.js/4.11.6",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/indutny/bn.js.git",
+      "releaseCommit": "e4a82134c89ed85b0c3a03da7fabc016206898a4",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/indutny/bn.js/issues"
+        },
+        "dist": {
+          "shasum": "53344adb14617a13f6e8dd2ce28905d1c0ba3215",
+          "tarball": "https://registry.npmjs.org/bn.js/-/bn.js-4.11.6.tgz",
+          "integrity": "sha512-XWwnNNFCuuSQ0m3r3C4LE3EiORltHd9M05pq6FOlVeiophzRbMo50Sbz1ehl8K3Z+jw9+vmgnXefY1hz8X+2wA==",
+          "signatures": [
+            {
+              "sig": "MEUCIHPBH9Y2pShPG3UwFDYQqjaPSgZisLBaOcpi9Fjt8WD7AiEAsQQuquxzRgMx8xLD3ofSoUoStgmIJHaCwKzZcZRadB0=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "lib/bn.js",
+        "name": "bn.js",
+        "_from": ".",
+        "author": {
+          "name": "Fedor Indutny",
+          "email": "fedor@indutny.com"
+        },
+        "_shasum": "53344adb14617a13f6e8dd2ce28905d1c0ba3215",
+        "gitHead": "e4a82134c89ed85b0c3a03da7fabc016206898a4",
+        "license": "MIT",
+        "scripts": {
+          "lint": "semistandard",
+          "test": "npm run lint && npm run unit",
+          "unit": "mocha --reporter=spec test/*-test.js"
+        },
+        "_npmUser": {
+          "name": "indutny",
+          "email": "fedor@indutny.com"
+        },
+        "homepage": "https://github.com/indutny/bn.js",
+        "keywords": [
+          "BN",
+          "BigNum",
+          "Big number",
+          "Modulo",
+          "Montgomery"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/indutny/bn.js.git",
+          "type": "git"
+        },
+        "_npmVersion": "3.10.3",
+        "description": "Big number implementation in pure javascript",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "cwmma",
+            "email": "calvin.metcalf@gmail.com"
+          },
+          {
+            "name": "dcousens",
+            "email": "email@dcousens.com"
+          },
+          {
+            "name": "indutny",
+            "email": "fedor@indutny.com"
+          }
+        ],
+        "_nodeVersion": "6.3.0",
+        "devDependencies": {
+          "mocha": "^2.1.0",
+          "istanbul": "^0.3.5",
+          "semistandard": "^7.0.4"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/bn.js-4.11.6.tgz_1470100429753_0.28054949711076915",
+          "host": "packages-16-east.internal.npmjs.com"
+        },
+        "_id": "bn.js@4.11.6",
+        "version": "4.11.6"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "hash.js@1.1.7",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/hash.js/1.1.7",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/indutny/hash.js.git",
+      "releaseCommit": "fcd35edcc4e30145be4b7a737477ad54e83afc25",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/indutny/hash.js/issues"
+        },
+        "dist": {
+          "shasum": "0babca538e8d4ee4a0f8988d68866537a003cf42",
+          "tarball": "https://registry.npmjs.org/hash.js/-/hash.js-1.1.7.tgz",
+          "fileCount": 19,
+          "integrity": "sha512-taOaskGt4z4SOANNseOviYDvjEJinIkRgmp7LbKP2YTTmVxWBl87s/uzK9r+44BclBSp2X7K1hqeNfz9JbBeXA==",
+          "signatures": [
+            {
+              "sig": "MEUCIQDoLx14oJs3BKyw36hkHJB+tSO5Hr0y4BHdMC/gxB4DAwIgY7eTLCPXpxqM8uoR2R3iYOmwxSialSpg0HUwiB/dGmo=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 41697,
+          "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJcAZRsCRA9TVsSAnZWagAAK24P/j0OaTdXWUfwNTqMarCv\nEUzPS0oN71Rz19aDW94FXXguHW2jhfYbK/CUb3tXOIZgdNz7L9QubXbB2PZ+\nkVE0p99Oha+ESYS+LKKwIzcYBA59XtuRBQGlhg2QeWoJOwJzIsey1O74GPGl\nYXh/FlMaFA/OPBEfmLzSrlzIggCdPKYEU+Obtl9b+oTRRawyE/acH9gaK1/t\n21pi7zwku3xWsioArFqSGVSIy3ZIRqTrCkT1XvkhYqtZ81BUdXPh6zXmMsS6\nK/77qHNCUdDImvYUK2h65aNXc4pkYPuqP14cB9SJ/4HjnIj6z9KVt6GLC+kP\n728fUzRIwj+fA6U1YovuZnhfqGK5mDvJ4xaH6STnaOW29m9HScoFyTW/51ZW\n18gOpCndZOv90UKTfwkm6YpryczG8Asn1Jck8fC7gcNP1WyJRIzD15XPFEXI\nQOGOs7SHcxusmLztMSJfpCDfkQHVnPQ5IeLZCHJatCWNZwHsSL6chAcNFTUJ\nF2qA8mFx0YkK88Yvmt9QK5jcC42n90ni+wU+qlG7kviiXCO7M6hJB3ZNR7pl\nYCSHcBSvX2pAWx7GOTRO+kHQ7r5Y/vTNf6Dk0QusrYeEgeJcTlrrgipo//J5\nEP4kyHJh+QNHvUQxxJxMQGHrpCVw5DcOyBTRgtluysLFzmwuBKjo9rKWWj9e\nx7An\r\n=d0k+\r\n-----END PGP SIGNATURE-----\r\n"
+        },
+        "main": "lib/hash.js",
+        "name": "hash.js",
+        "author": {
+          "name": "Fedor Indutny",
+          "email": "fedor@indutny.com"
+        },
+        "gitHead": "fcd35edcc4e30145be4b7a737477ad54e83afc25",
+        "license": "MIT",
+        "scripts": {
+          "lint": "eslint lib/*.js lib/**/*.js lib/**/**/*.js test/*.js",
+          "test": "mocha --reporter=spec test/*-test.js && npm run lint"
+        },
+        "typings": "lib/hash.d.ts",
+        "_npmUser": {
+          "name": "indutny",
+          "email": "fedor@indutny.com"
+        },
+        "homepage": "https://github.com/indutny/hash.js",
+        "keywords": [
+          "hash",
+          "sha256",
+          "sha224",
+          "hmac"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/indutny/hash.js.git",
+          "type": "git"
+        },
+        "_npmVersion": "6.4.1",
+        "description": "Various hash functions that could be run by both browser and node",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "indutny",
+            "email": "fedor@indutny.com"
+          }
+        ],
+        "_nodeVersion": "11.0.0",
+        "dependencies": {
+          "inherits": "^2.0.3",
+          "minimalistic-assert": "^1.0.1"
+        },
+        "_hasShrinkwrap": false,
+        "devDependencies": {
+          "mocha": "^5.2.0",
+          "eslint": "^4.19.1"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/hash.js_1.1.7_1543607403183_0.5084942256681579",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "hash.js@1.1.7",
+        "version": "1.1.7"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "hmac-drbg@1.0.1",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/hmac-drbg/1.0.1",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/indutny/hmac-drbg.git",
+      "releaseCommit": "2592375270a7a689d3752a6ba7235a47eb234d15",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/indutny/hmac-drbg/issues"
+        },
+        "dist": {
+          "shasum": "d2745701025a6c775a6c545793ed502fc0c649a1",
+          "tarball": "https://registry.npmjs.org/hmac-drbg/-/hmac-drbg-1.0.1.tgz",
+          "integrity": "sha512-Tti3gMqLdZfhOQY1Mzf/AanLiqh1WTiJgEj26ZuYQ9fbkLomzGchCws4FyrSd4VkpBfiNhaE1On+lOz894jvXg==",
+          "signatures": [
+            {
+              "sig": "MEUCIDQy4gcFkbiW6ZXrm9hPYWt9ZlHGZnLxzpRRvAZ0e4WyAiEAhGK+P1jvYzWE0kkNWlpR9tcQIezfS/o8JlNerq0kBGQ=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "lib/hmac-drbg.js",
+        "name": "hmac-drbg",
+        "_from": ".",
+        "author": {
+          "name": "Fedor Indutny",
+          "email": "fedor@indutny.com"
+        },
+        "_shasum": "d2745701025a6c775a6c545793ed502fc0c649a1",
+        "gitHead": "2592375270a7a689d3752a6ba7235a47eb234d15",
+        "license": "MIT",
+        "scripts": {
+          "test": "mocha --reporter=spec test/*-test.js"
+        },
+        "_npmUser": {
+          "name": "indutny",
+          "email": "fedor@indutny.com"
+        },
+        "homepage": "https://github.com/indutny/hmac-drbg#readme",
+        "keywords": [
+          "hmac",
+          "drbg",
+          "prng"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/indutny/hmac-drbg.git",
+          "type": "git"
+        },
+        "_npmVersion": "4.5.0",
+        "description": "Deterministic random bit generator (hmac)",
+        "maintainers": [
+          {
+            "name": "indutny",
+            "email": "fedor@indutny.com"
+          }
+        ],
+        "_nodeVersion": "7.7.1",
+        "dependencies": {
+          "hash.js": "^1.0.3",
+          "minimalistic-assert": "^1.0.0",
+          "minimalistic-crypto-utils": "^1.0.1"
+        },
+        "devDependencies": {
+          "mocha": "^3.2.0"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/hmac-drbg-1.0.1.tgz_1491777209966_0.4443417629227042",
+          "host": "packages-12-west.internal.npmjs.com"
+        },
+        "_id": "hmac-drbg@1.0.1",
+        "version": "1.0.1"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "https-proxy-agent@5.0.1",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/https-proxy-agent/5.0.1",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git://github.com/TooTallNate/node-https-proxy-agent.git",
+      "releaseCommit": "d0d80cc0482f20495aa8595f802e1a9f3b1b3409",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/TooTallNate/node-https-proxy-agent/issues"
+        },
+        "dist": {
+          "shasum": "c59ef224a04fe8b754f3db0063a25ea30d0005d6",
+          "tarball": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz",
+          "fileCount": 11,
+          "integrity": "sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==",
+          "signatures": [
+            {
+              "sig": "MEQCIAX0ip0Ku5jpGaVVN/e5guGb0LZF5ysJ5/lBZsGMFRDjAiBI4+fcp/pgtGWTIMFBpL8Hj0bq2tSCUiLUtjMTB7cAhw==",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 26008,
+          "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v4.10.10\r\nComment: https://openpgpjs.org\r\n\r\nwsFzBAEBCAAGBQJiWGr4ACEJED1NWxICdlZqFiEECWMYAoorWMhJKdjhPU1b\r\nEgJ2VmoLrRAAnV1xcQL29ZKTpBVOZKXtPbM1HeDWeslZay5K7BNGdVEIVcib\r\nenaV7LvSuV4tsWmThRzEaCV8YpQ/rLmU3MhJAQ4gL36BWzyBZLbpH8GXA/ms\r\norVG3Brn+rsBn5qd3Rf1API4QEO97nb7dEqec1vfvneJ0I1Pj6bkYOp0GSeP\r\nL8reHwboA2R/rSnpDGphEDTRclUH3GC10YKrJ5+GJGQlwERf+FrdJlHtI2RK\r\nWXkras3bf3WTcZ0RucJOrJmYFkGT3jAlNmnnspzNB2TeXYIdSTOf3AV8pQYA\r\npqIj7f6UE0U782ni7b8tDnQ+dUSk5WQylF1zsCcao+wnwm+ScatirnIfMU4t\r\nP1ZdiwREgslVwMmKK+U5NjDOTPRJF+cJq9AnDsIcxhaCkpQDWseR4VfVnE0o\r\nAc6YIaEIWVdj+yGK8aXk7j3LYsK1D4fSBZxiGCXqZuOFXsBpwslA3dAMD7f4\r\nrZfVBiO5I660nH+aBn6T3doBGv6OuXjR+kn5MKWB8RNwymCNzrE+aeyjpVf+\r\nTBSSgdJEskMowLJe4D7yIoKfQDHJ+fWAKkOPNMV1SpZkY8Q5e2dmwXRSPfP8\r\nM7y2ghrIK5w8CwK8zucn3ul1111ZpM5syjtp79GquAYGwqwuiDwO/io0hCqI\r\nDtV4891qc3Mi6yTW6g7t/JKEQ1UlS+ktku0=\r\n=iREH\r\n-----END PGP SIGNATURE-----\r\n"
+        },
+        "main": "dist/index",
+        "name": "https-proxy-agent",
+        "types": "dist/index",
+        "author": {
+          "url": "http://n8.io/",
+          "name": "Nathan Rajlich",
+          "email": "nathan@tootallnate.net"
+        },
+        "engines": {
+          "node": ">= 6"
+        },
+        "gitHead": "d0d80cc0482f20495aa8595f802e1a9f3b1b3409",
+        "license": "MIT",
+        "scripts": {
+          "test": "mocha --reporter spec",
+          "build": "tsc",
+          "prebuild": "rimraf dist",
+          "test-lint": "eslint src --ext .js,.ts",
+          "prepublishOnly": "npm run build"
+        },
+        "_npmUser": {
+          "name": "tootallnate",
+          "email": "nathan@tootallnate.net"
+        },
+        "homepage": "https://github.com/TooTallNate/node-https-proxy-agent#readme",
+        "keywords": [
+          "https",
+          "proxy",
+          "endpoint",
+          "agent"
+        ],
+        "repository": {
+          "url": "git://github.com/TooTallNate/node-https-proxy-agent.git",
+          "type": "git"
+        },
+        "_npmVersion": "8.6.0",
+        "description": "An HTTP(s) proxy `http.Agent` implementation for HTTPS",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "tootallnate",
+            "email": "nathan@tootallnate.net"
+          }
+        ],
+        "_nodeVersion": "14.19.1",
+        "dependencies": {
+          "debug": "4",
+          "agent-base": "6"
+        },
+        "_hasShrinkwrap": false,
+        "devDependencies": {
+          "mocha": "^6.2.2",
+          "proxy": "1",
+          "eslint": "5.16.0",
+          "rimraf": "^3.0.0",
+          "typescript": "^3.5.3",
+          "@types/node": "^12.12.11",
+          "@types/debug": "4",
+          "eslint-plugin-react": "7.12.4",
+          "eslint-config-airbnb": "17.1.0",
+          "eslint-plugin-import": "2.16.0",
+          "eslint-config-prettier": "4.1.0",
+          "eslint-plugin-jsx-a11y": "6.2.1",
+          "@typescript-eslint/parser": "1.1.0",
+          "@typescript-eslint/eslint-plugin": "1.6.0",
+          "eslint-import-resolver-typescript": "1.1.1"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/https-proxy-agent_5.0.1_1649961720594_0.7177664695298436",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "https-proxy-agent@5.0.1",
+        "version": "5.0.1"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "lru_map@0.3.3",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/lru_map/0.3.3",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/rsms/js-lru.git",
+      "releaseCommit": "427fd5dde56ac1cf5ba14511d4a4daa47bdb21ce",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/rsms/js-lru/issues"
+        },
+        "dist": {
+          "shasum": "b5c8351b9464cbd750335a79650a0ec0e56118dd",
+          "tarball": "https://registry.npmjs.org/lru_map/-/lru_map-0.3.3.tgz",
+          "integrity": "sha512-Pn9cox5CsMYngeDbmChANltQl+5pi6XmTrraMSzhPmMBbmgcxmqWry0U3PGapCU1yB4/LqCcom7qhHZiF/jGfQ==",
+          "signatures": [
+            {
+              "sig": "MEYCIQCzfoQ7SkMCLvRHrZxcwFd3AJhpKK+q6OAI48CxNO7srQIhAPvnonC5ZmEoo+j52F7R21AO8EwyzrixMoyj5igXdU8l",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "lru.js",
+        "name": "lru_map",
+        "_from": ".",
+        "author": {
+          "name": "Rasmus Andersson",
+          "email": "me@rsms.me"
+        },
+        "_shasum": "b5c8351b9464cbd750335a79650a0ec0e56118dd",
+        "gitHead": "427fd5dde56ac1cf5ba14511d4a4daa47bdb21ce",
+        "license": "MIT",
+        "scripts": {
+          "test": "node test.js && echo 'Verifying TypeScript definition...' && tsc --noEmit",
+          "benchmark": "node --expose-gc benchmark.js",
+          "prepublish": "npm test"
+        },
+        "typings": "lru.d.ts",
+        "_npmUser": {
+          "name": "rsms",
+          "email": "rasmus@notion.se"
+        },
+        "homepage": "https://github.com/rsms/js-lru#readme",
+        "keywords": [
+          "cache",
+          "lru",
+          "buffer",
+          "map"
+        ],
+        "repository": {
+          "url": "git+https://github.com/rsms/js-lru.git",
+          "type": "git"
+        },
+        "_npmVersion": "3.10.10",
+        "description": "Finite key-value map using the Least Recently Used (LRU) algorithm where the most recently used objects are keept in the map while less recently used items are evicted to make room for new ones.",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "rsms",
+            "email": "rasmus@notion.se"
+          }
+        ],
+        "_nodeVersion": "7.3.0",
+        "devDependencies": {
+          "typescript": "^2.0.10"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/lru_map-0.3.3.tgz_1489258818355_0.34295228752307594",
+          "host": "packages-12-west.internal.npmjs.com"
+        },
+        "_id": "lru_map@0.3.3",
+        "version": "0.3.3"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "minimalistic-crypto-utils@1.0.1",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/minimalistic-crypto-utils/1.0.1",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+ssh://git@github.com/indutny/minimalistic-crypto-utils.git",
+      "releaseCommit": "f4f2b13a3ac78d8ee6991994bae89ec93304d225",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/indutny/minimalistic-crypto-utils/issues"
+        },
+        "dist": {
+          "shasum": "f6c00c1c0b082246e5c4d99dfb8c7c083b2b582a",
+          "tarball": "https://registry.npmjs.org/minimalistic-crypto-utils/-/minimalistic-crypto-utils-1.0.1.tgz",
+          "integrity": "sha512-JIYlbt6g8i5jKfJ3xz7rF0LXmv2TkDxBLUkiBeZ7bAx4GnnNMr8xFpGnOxn6GhTEHx3SjRrZEoU+j04prX1ktg==",
+          "signatures": [
+            {
+              "sig": "MEUCIQDBkMGYq9svBjIrWW2HEpV7tqUekMrz7FYnAnU+2o1RtwIgKucbM2ZvIg+uyyZH5froq77GUqXfZrn+Jf3Jb8M0Eqo=",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "lib/utils.js",
+        "name": "minimalistic-crypto-utils",
+        "_from": ".",
+        "author": {
+          "name": "Fedor Indutny",
+          "email": "fedor@indutny.com"
+        },
+        "_shasum": "f6c00c1c0b082246e5c4d99dfb8c7c083b2b582a",
+        "gitHead": "f4f2b13a3ac78d8ee6991994bae89ec93304d225",
+        "license": "MIT",
+        "scripts": {
+          "test": "mocha --reporter=spec test/*-test.js"
+        },
+        "_npmUser": {
+          "name": "indutny",
+          "email": "fedor@indutny.com"
+        },
+        "homepage": "https://github.com/indutny/minimalistic-crypto-utils#readme",
+        "keywords": [
+          "minimalistic",
+          "utils",
+          "crypto"
+        ],
+        "repository": {
+          "url": "git+ssh://git@github.com/indutny/minimalistic-crypto-utils.git",
+          "type": "git"
+        },
+        "_npmVersion": "3.10.8",
+        "description": "Minimalistic tools for JS crypto modules",
+        "maintainers": [
+          {
+            "name": "indutny",
+            "email": "fedor@indutny.com"
+          }
+        ],
+        "_nodeVersion": "7.0.0",
+        "devDependencies": {
+          "mocha": "^3.2.0"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/minimalistic-crypto-utils-1.0.1.tgz_1487798457360_0.7726138497237116",
+          "host": "packages-18-east.internal.npmjs.com"
+        },
+        "_id": "minimalistic-crypto-utils@1.0.1",
+        "version": "1.0.1"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "pg-types@2.2.0",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/pg-types/2.2.0",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git://github.com/brianc/node-pg-types.git",
+      "releaseCommit": "d9d9dfb87eb50914043cbc178c301b7dd3b0c50d",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/brianc/node-pg-types/issues"
+        },
+        "dist": {
+          "shasum": "2d0250d636454f7cfa3b6ae0382fdfa8063254a3",
+          "tarball": "https://registry.npmjs.org/pg-types/-/pg-types-2.2.0.tgz",
+          "fileCount": 13,
+          "integrity": "sha512-qTAAlrEsl8s4OiEQY69wDvcMIdQN6wdz5ojQiOy6YRMuynxenON0O5oCpJI6lshc6scgAY8qvJ2On/p+CXY0GA==",
+          "signatures": [
+            {
+              "sig": "MEYCIQCRucSNKOjb3R9ulXDx2NkIisYmv9KI49zQNsz9x9sr6QIhALpMg9D2AxZPkgiBWz/RB+hlchFxN5PtDcswR/ikMKvW",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 35296,
+          "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJdSiY1CRA9TVsSAnZWagAAV5wQAJEFpe8j0dsedUvGzE9w\nU65FLv6LLMS79yQfSOzyrOxPgb3iCZHgZMscJrN2cN1CEAj421UsOzDif8w3\nBfbXKgFHR5jka+Uu1Qn6HolCk5Urk3g/AC5IBOiiLxIuC7tuSmvxZOk9zJ3G\n4EMvOrRwaAMgqhLubHuMWO+CKFa4YQYRzg4yN2ZYAXDIQFEEkgQDmpp5giDC\nys17WfXh2ADhwbr5Vv7lG1nOw+m6rXeviWanIKSK3fJjbvmszDa0CFn0/6yp\n/ZIzZntRgXtXZChwgwnT18TnNXU8Qk12wQ89SBEM94SmdL/ovgnQQ6vz6iLR\nENgkyOw+DOmc0XztirCTJ6qPiURIyHTiDPb5r7R6oJl/v8Zsp1ANHsBrISDN\nQ9jZJX/rJ4zpsX3mXiVBAfKErhzw++2zfkzwgE7Z0zmgDVEMCWgidTU4hwly\ni+a6gKTTsDYHtMV1nDjEYDJ20f0/L5j1qGMhpCiGyQqXGDy7piNy/ErvovEj\ngrvKobqo1wE2vyDx8k4H69SFsX5Hjn1tOFb7JrMnwxk9cbmC3H9OoV2ypRYe\n/aPW8SytXTyWz5HQ6xSKJM1xmSI5hgH/Ttfx7xzSenba2dLcr74NM+u4EH3w\niMZ5vmxwgCEnY0WXeQbGYkB39OPypP+rothG8LiKZuR6IxzsvSJaq+McQ/Jt\nCiR6\r\n=rqEQ\r\n-----END PGP SIGNATURE-----\r\n"
+        },
+        "main": "index.js",
+        "name": "pg-types",
+        "author": {
+          "name": "Brian M. Carlson"
+        },
+        "engines": {
+          "node": ">=4"
+        },
+        "gitHead": "d9d9dfb87eb50914043cbc178c301b7dd3b0c50d",
+        "license": "MIT",
+        "scripts": {
+          "test": "tape test/*.js | tap-spec && npm run test-ts",
+          "test-ts": "if-node-version '>= 8' tsd"
+        },
+        "_npmUser": {
+          "name": "bendrucker",
+          "email": "bvdrucker@gmail.com"
+        },
+        "homepage": "https://github.com/brianc/node-pg-types",
+        "keywords": [
+          "postgres",
+          "PostgreSQL",
+          "pg"
+        ],
+        "repository": {
+          "url": "git://github.com/brianc/node-pg-types.git",
+          "type": "git"
+        },
+        "_npmVersion": "6.9.0",
+        "description": "Query result type converters for node-postgres",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "bendrucker",
+            "email": "bvdrucker@gmail.com"
+          },
+          {
+            "name": "brianc",
+            "email": "brian.m.carlson@gmail.com"
+          }
+        ],
+        "_nodeVersion": "10.15.0",
+        "dependencies": {
+          "pg-int8": "1.0.1",
+          "postgres-date": "~1.0.4",
+          "postgres-array": "~2.0.0",
+          "postgres-bytea": "~1.0.0",
+          "postgres-interval": "^1.1.0"
+        },
+        "_hasShrinkwrap": false,
+        "devDependencies": {
+          "pff": "^1.0.0",
+          "tsd": "^0.7.4",
+          "tape": "^4.0.0",
+          "tap-spec": "^4.0.0",
+          "if-node-version": "^1.1.1"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/pg-types_2.2.0_1565140532940_0.6059651589271351",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "pg-types@2.2.0",
+        "version": "2.2.0"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "pgpass@1.0.5",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/pgpass/1.0.5",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/hoegaarden/pgpass.git",
+      "releaseCommit": "4230ed5e417ba6044ea7eb80b7c33db9ec301398",
+      "metadataEvidence": {
+        "bugs": {
+          "url": "https://github.com/hoegaarden/pgpass/issues"
+        },
+        "dist": {
+          "shasum": "9b873e4a564bb10fa7a7dbd55312728d422a223d",
+          "tarball": "https://registry.npmjs.org/pgpass/-/pgpass-1.0.5.tgz",
+          "fileCount": 4,
+          "integrity": "sha512-FdW9r/jQZhSeohs1Z3sI1yxFQNFvMcnmfuj4WBMUTxOrAyLMaTcE1aAMBiTlbMNaXvBCQuVi0R7hd8udDSP7ug==",
+          "signatures": [
+            {
+              "sig": "MEYCIQDJgkuEL3mOy1F0jNnPV+CGZLQk6enYYPhc7pA9gg969gIhAN1SPWHWQPa2NSsV6XMhAd5FYxLpR3S4sdOGMrDHRU2I",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ],
+          "unpackedSize": 10323,
+          "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.13\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJhvxzYCRA9TVsSAnZWagAAnEUQAJ4OQ00YCjVcEJxparbP\nYl98rQJhYlD1Gc7JGrYS/rdc+T/Ck5huiq4joHt74Zf2SVZOngdV/gklVQQ1\naZGckgYBGwItLbge7PWJASOoPfyx+cROFiEjF5NV1dlX8+YJvct7jM5K+cuN\nQWI0alWh2qA1J1qItLqOKmVKZ5uR9j0gzwe0f5VYdwSIOz+UZ0U0a2Be9Kjk\nt5pf5YsQbhpHE1KPMFqPS43MxPC7yiQMKzBagli9e/scs07mBPTg0gC6QX7p\nnI0VnS/LorWMrkiS6//2ASkGN5CgjJObXWGVte6AaYeVwXSq0pZ/W06G/zG/\nwMtc5Vyxl98XE+9r0kkFo1OI9SMUP2f6MqrNnmb7sSblHB6mTEuQVr00giP+\nR/g7/+Cp2PeL/eGb+Va36QuDxo9qsSCqhLiXl5LoSDQOv4B+HM0m3dsKJ8cf\nuRJ3K/QERlIzAm1DbwA0AqeH3IUgVjjo5M2Udg/0K8rKTsxemqm6oQTEQzN1\nw0jyoL/AjMOL4SEtRgQpTAehrp1SzcwNA0PzlLveL/v1Wk00RESEUjlhMEqt\n0L5rFbWnXBiiVxUuBPDxcf1cmUSsCFhWgRKp+3YAePCbRsFiIvhc3tqHmaX1\ng/uDlPKl95SyTa6bJ2LpbGZ/1ePdsGZbBE9XKvs2GtWaxcDGgQdzpP55mFHL\nXKrp\r\n=s46y\r\n-----END PGP SIGNATURE-----\r\n"
+        },
+        "main": "lib/index",
+        "name": "pgpass",
+        "author": {
+          "name": "Hannes H\u00f6rl",
+          "email": "hannes.hoerl+pgpass@snowreporter.com"
+        },
+        "gitHead": "4230ed5e417ba6044ea7eb80b7c33db9ec301398",
+        "license": "MIT",
+        "scripts": {
+          "test": "\"$npm_execpath\" run _hint && \"$npm_execpath\" run _covered_test",
+          "_hint": "jshint --exclude node_modules --verbose lib test",
+          "_test": "mocha --recursive -R list",
+          "pretest": "chmod 600 ./test/_pgpass",
+          "_covered_test": "nyc --reporter html --reporter text \"$npm_execpath\" run _test"
+        },
+        "_npmUser": {
+          "name": "hoegaarden",
+          "email": "hannes.hoerl+npm@snowreporter.com"
+        },
+        "homepage": "https://github.com/hoegaarden/pgpass#readme",
+        "keywords": [
+          "postgres",
+          "pg",
+          "pgpass",
+          "password",
+          "postgresql"
+        ],
+        "repository": {
+          "url": "git+https://github.com/hoegaarden/pgpass.git",
+          "type": "git"
+        },
+        "_npmVersion": "8.3.0",
+        "description": "Module for reading .pgpass",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "hoegaarden",
+            "email": "hannes.hoerl+npm@snowreporter.com"
+          }
+        ],
+        "_nodeVersion": "12.22.7",
+        "dependencies": {
+          "split2": "^4.1.0"
+        },
+        "_hasShrinkwrap": false,
+        "devDependencies": {
+          "pg": "^8.4.1",
+          "nyc": "^15.1.0",
+          "tmp": "^0.2.1",
+          "mocha": "^8.2.0",
+          "which": "^2.0.2",
+          "jshint": "^2.12.0",
+          "resumer": "0.0.0",
+          "pg-escape": "^0.2.0",
+          "pg-native": "3.0.0"
+        },
+        "_npmOperationalInternal": {
+          "tmp": "tmp/pgpass_1.0.5_1639914712433_0.08538203135044942",
+          "host": "s3://npm-registry-packages"
+        },
+        "_id": "pgpass@1.0.5",
+        "version": "1.0.5"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "tsort@0.0.1",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/tsort/0.0.1",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git@github.com:eknkc/tsort.git",
+      "releaseCommit": null,
+      "metadataEvidence": {
+        "dist": {
+          "shasum": "e2280f5e817f8bf4275657fd0f9aebd44f5a2786",
+          "tarball": "https://registry.npmjs.org/tsort/-/tsort-0.0.1.tgz",
+          "integrity": "sha512-Tyrf5mxF8Ofs1tNoxA13lFeZ2Zrbd6cKbuH3V+MQ5sb6DtBj5FjrXVsRWT8YvNAQTqNoz66dz1WsbigI22aEnw==",
+          "signatures": [
+            {
+              "sig": "MEQCIFCysu4pMmCZRQBtkR+e7M231eG9x98W/NTTIvdeekNhAiA79NnviVq15Kfy/LSY5PVB8QRWyAipz6z6EJrPENkOSg==",
+              "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+            }
+          ]
+        },
+        "main": "index.js",
+        "name": "tsort",
+        "_from": ".",
+        "author": {
+          "name": "Ekin Koc"
+        },
+        "readme": "# tsort - node.js topological sort utility\n\n    npm install tsort\n\n## usage\n\n```js\nvar tsort = require('tsort');\n\n// create an empty graph\nvar graph = tsort();\n\n// add nodes\ngraph.add('a', 'b');\ngraph.add('b', 'c');\ngraph.add('0', 'a');\n\n// outputs: [ '0', 'a', 'b', 'c' ]\nconsole.dir(graph.sort());\n\n// can add more than one node\ngraph.add('1', '2', '3', 'a');\n// outputs: [ '0', '1', '2', '3', 'a', 'b', 'c' ]\nconsole.dir(graph.sort());\n\n// can add in array form\ngraph.add(['1', '1.5']);\ngraph.add(['1.5', 'a']);\n// outputs: [ '0', '1', '2', '3', '1.5', 'a', 'b', 'c' ]\nconsole.dir(graph.sort());\n\n// detects cycles\ngraph.add('first', 'second');\ngraph.add('second', 'third', 'first');\n// throws: Error: There is a cycle in the graph. It is not possible to derive a topological sort.\ngraph.sort();\n```\n\n#license\nMIT\n",
+        "license": "MIT",
+        "scripts": {
+          "test": "./node_modules/.bin/mocha"
+        },
+        "_npmUser": {
+          "name": "eknkc",
+          "email": "ekin@eknkc.com"
+        },
+        "keywords": [
+          "dependency",
+          "graph",
+          "topological",
+          "sort",
+          "graph"
+        ],
+        "repository": {
+          "url": "git@github.com:eknkc/tsort.git",
+          "type": "git"
+        },
+        "_npmVersion": "1.2.10",
+        "description": "Topological sort on directed graphs.",
+        "maintainers": [
+          {
+            "name": "eknkc",
+            "email": "ekin@eknkc.com"
+          }
+        ],
+        "readmeFilename": "README.md",
+        "devDependencies": {
+          "mocha": "*"
+        },
+        "_id": "tsort@0.0.1",
+        "version": "0.0.1"
+      },
+      "finalStatus": "REVIEWED_REFERENCE_ONLY_NOTICE_UNAVAILABLE",
+      "copyrightLines": [],
+      "residualRequirement": "Exact release notice could not be retrieved; no code from this package redistributed. Human review required before distributing installed dependencies/binaries."
+    },
+    {
+      "package": "@esbuild/win32-x64@0.25.12",
+      "status": "UPSTREAM_NOTICE_RETRIEVED",
+      "metadataURL": "https://registry.npmjs.org/%40esbuild%2Fwin32-x64/0.25.12",
+      "sourceURL": "https://raw.githubusercontent.com/evanw/esbuild/208f539945b145e7c9d6d844290f81c3fe5af320/LICENSE.md",
+      "releaseGitHead": "208f539945b145e7c9d6d844290f81c3fe5af320",
+      "notice": {
+        "path": "third-party/licenses/_esbuild_win32-x64_0.25.12/UPSTREAM_LICENSE",
+        "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+      },
+      "declaredLicense": "MIT",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "finalStatus": "REVIEWED_NOTICE_PRESERVED"
+    },
+    {
+      "package": "@rollup/rollup-win32-x64-gnu@4.68.8",
+      "status": "PENDING",
+      "reason": "No notice at exact release commit/tag",
+      "metadataURL": "https://registry.npmjs.org/%40rollup%2Frollup-win32-x64-gnu/4.68.8",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "officialRepository": "git+https://github.com/rollup/rollup.git",
+      "releaseCommit": "a845aca377e70a43bab0575931f2d403de1c35fa",
+      "metadataEvidence": {
+        "os": [
+          "win32"
+        ],
+        "cpu": [
+          "x64"
+        ],
+        "bugs": {
+          "url": "https://github.com/rollup/rollup/issues"
+        },
+        "dist": {
+          "shasum": "90ed29dc76850696a69bbab65be4e2dd626c40e8",
+          "tarball": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.68.8.tgz",
+          "fileCount": 3,
+          "integrity": "sha512-63dWiHgvpWcienfdr465lT3SIn4u3535vbDfaLKhSn0F2KJ06bbcUsewDGJZUPZCbJ67qESrPDhb85UnWdb5ew==",
+          "signatures": [
+            {
+              "sig": "MEUCIQDPoEigs5cudsD0I2uR1/DekSX+tC+CEYwUt1jMc9fU/gIgME4hYlfPnVOnamT8VcR561nor0F8vKVPSOAnFHgY1+Q=",
+              "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+            },
+            {
+              "sig": "MEUCIQCLp6WbDP2nhfNoSeUDPGg4Mb5fZ3g/6C2MmU2YrOxS+QIgMnH1jSMl5rWVyLujymLroV+SVgqCrKQleWgHd+qqTTY=",
+              "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/@rollup%2frollup-win32-x64-gnu@4.68.8",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 2166815
+        },
+        "main": "./rollup.win32-x64-gnu.node",
+        "name": "@rollup/rollup-win32-x64-gnu",
+        "author": {
+          "name": "Lukas Taegert-Atkinson"
+        },
+        "gitHead": "a845aca377e70a43bab0575931f2d403de1c35fa",
+        "license": "MIT",
+        "_npmUser": {
+          "name": "GitHub Actions",
+          "email": "npm-oidc-no-reply@github.com",
+          "trustedPublisher": {
+            "id": "github",
+            "oidcConfigId": "e9f9fb08-f43d-4c22-8570-90e922e4e3bd"
+          }
+        },
+        "homepage": "https://rollupjs.org/",
+        "repository": {
+          "url": "git+https://github.com/rollup/rollup.git",
+          "type": "git"
+        },
+        "_npmVersion": "11.15.0",
+        "description": "Native bindings for Rollup",
+        "directories": {},
+        "maintainers": [
+          {
+            "name": "shellscape",
+            "email": "andrew@shellscape.org"
+          },
+          {
+            "name": "rich_harris",
+            "email": "richard.a.harris@gmail.com"
+          },
+          {
+            "name": "guybedford",
+            "email": "guybedford@gmail.com"
+          },
+          {
+            "name": "lukastaegert",
+            "email": "lukas.taegert@tngtech.com"
+          }
+        ],
+        "_nodeVersion": "24.10.0",
+        "_hasShrinkwrap": false,
+        "_npmOperationalInternal": {
+          "tmp": "tmp/rollup-win32-x64-gnu_4.68.8_1795244298831_0.00015131324230144294",
+          "host": "s3://npm-registry-packages-npm-production"
+        },
+        "_id": "@rollup/rollup-win32-x64-gnu@4.68.8",
+        "version": "4.68.8"
+      },
+      "sourceURL": "https://raw.githubusercontent.com/rollup/rollup/a845aca377e70a43bab0575931f2d403de1c35fa/LICENSE.md",
+      "notice": {
+        "path": "third-party/licenses/_rollup_rollup-win32-x64-gnu_4.68.8/REVIEWED_UPSTREAM_LICENSE",
+        "sha256": "fa1bd040c5bdeefe65b3821cebf474f2733ce65df13089bd151dda1778e62fe8"
+      },
+      "copyrightLines": [
+        "Copyright (c) 2017 [these people](https://github.com/rollup/rollup/graphs/contributors)",
+        "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+        "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "> Copyright 2024 Justin Ridgewell <justin@ridgewell.name>",
+        "> The above copyright notice and this permission notice shall be included in",
+        "> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+        "> Copyright (c) 2019 RollupJS Plugin Contributors (https://github.com/rollup/plugins/graphs/contributors)",
+        "> The above copyright notice and this permission notice shall be included in",
+        "> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+        "> Copyright (c) 2019 Elan Shanker, Paul Miller (https://paulmillr.com)"
+      ],
+      "finalStatus": "REVIEWED_NOTICE_PRESERVED"
+    },
+    {
+      "package": "@rollup/rollup-win32-x64-msvc@4.68.8",
+      "status": "UPSTREAM_NOTICE_RETRIEVED",
+      "metadataURL": "https://registry.npmjs.org/%40rollup%2Frollup-win32-x64-msvc/4.68.8",
+      "sourceURL": "https://raw.githubusercontent.com/rollup/rollup/a845aca377e70a43bab0575931f2d403de1c35fa/LICENSE.md",
+      "releaseGitHead": "a845aca377e70a43bab0575931f2d403de1c35fa",
+      "notice": {
+        "path": "third-party/licenses/_rollup_rollup-win32-x64-msvc_4.68.8/UPSTREAM_LICENSE",
+        "sha256": "fa1bd040c5bdeefe65b3821cebf474f2733ce65df13089bd151dda1778e62fe8"
+      },
+      "declaredLicense": "MIT",
+      "direct": false,
+      "dependencyType": "transitive",
+      "spdx": "MIT",
+      "codeRedistributed": false,
+      "distribution": "Referenced in lockfile; node_modules excluded. No native binary shipped.",
+      "obligations": "Preserve copyright and license with copies or substantial portions; inspect notices before redistributing installed dependencies.",
+      "compatibility": "No conflict identified from declared permissive terms; project ownership/license remains human decision.",
+      "finalStatus": "REVIEWED_NOTICE_PRESERVED"
+    }
+  ],
+  "projectLicenseChosen": false
+}

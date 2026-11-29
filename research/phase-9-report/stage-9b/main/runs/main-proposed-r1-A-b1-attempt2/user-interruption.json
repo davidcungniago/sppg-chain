@@ -1,0 +1,16 @@
+{
+  "runId": "main-proposed-r1-A-b1-attempt2",
+  "status": "INTERRUPTED_BY_EXPLICIT_USER_REQUEST",
+  "notOOM": true,
+  "preparedHashesReconciled": 2333,
+  "minedHashes": 2333,
+  "pendingTransactions": 0,
+  "anchoringTransactionsMined": 263,
+  "durableMeasuredRecords": 232,
+  "durableWarmupRecords": 30,
+  "generatedDurableProofPackages": 262,
+  "partialProofsIndependentlyVerified": false,
+  "acceptedAnchorWithoutCompleteTimingFrame": 1,
+  "missingDurationsAreNotInvented": true,
+  "pairPolicy": "EntirematchedGroup1Aattempt2excluded;all3methodsrequirefreshattempt3;completedartifactsretained"
+}

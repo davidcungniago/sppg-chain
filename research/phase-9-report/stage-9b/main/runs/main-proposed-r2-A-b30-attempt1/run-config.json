@@ -1,0 +1,17 @@
+{
+  "config": {
+    "id": "main-proposed-r2-A-b30-attempt1",
+    "approvedRunId": "main-proposed-r2-A-b30",
+    "attempt": 1,
+    "purpose": "main",
+    "group": "A",
+    "records": 990,
+    "warmup": 30,
+    "preparedCount": 1020,
+    "batchSize": 30,
+    "rate": 0,
+    "strategy": "batch",
+    "rep": 2
+  },
+  "engineSha256": "4aa1ea955354ff9339d2cb33237894aad8658d75ade8cf39babec126285fa11e"
+}

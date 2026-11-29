@@ -1,0 +1,49 @@
+{
+  "name": "sppg-chain-network-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SPPG-Chain: synthetic permissioned blockchain laboratory and archived research",
+  "scripts": {
+    "compile:historical": "node scripts/project.cjs compile:historical",
+    "compile:demo": "node scripts/project.cjs compile:demo",
+    "test:historical": "node scripts/project.cjs test:historical",
+    "test:demo": "node scripts/project.cjs test:demo",
+    "build:historical": "node scripts/project.cjs build:historical",
+    "build:demo": "node scripts/project.cjs build:demo",
+    "frontend:historical": "node scripts/project.cjs frontend:historical",
+    "frontend:demo": "node scripts/project.cjs frontend:demo",
+    "backend:historical": "node scripts/project.cjs backend:historical",
+    "backend:demo": "node scripts/project.cjs backend:demo",
+    "network:init": "node scripts/project.cjs network:init",
+    "network:up": "node scripts/project.cjs network:up",
+    "network:stop": "node scripts/project.cjs network:stop",
+    "db:init": "node scripts/project.cjs db:init",
+    "deploy": "node scripts/project.cjs deploy",
+    "seed": "node scripts/project.cjs seed",
+    "data:verify": "node scripts/project.cjs data:verify",
+    "analysis": "node scripts/project.cjs analysis",
+    "security:scan": "node scripts/project.cjs security:scan",
+    "check:scripts": "node scripts/project.cjs check:scripts"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.17.0",
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
+    "@nomicfoundation/hardhat-ethers": "3.1.3",
+    "@types/pg": "8.15.6",
+    "chai": "4.5.0",
+    "fast-check": "4.3.0",
+    "hardhat": "2.30.0",
+    "solc": "0.8.28",
+    "solidity-coverage": "0.8.17",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "tmp": "0.2.7",
+    "serialize-javascript": "7.1.3"
+  }
+}

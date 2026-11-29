@@ -1,0 +1,1169 @@
+{
+  "version": "main-execution-v1.1",
+  "state": "APPROVED_FROZEN_EXECUTION",
+  "frozenUtc": "2026-11-28T06:02:46.774982+00:00",
+  "approvedProposalSha256": "ca804e4285f0ac891186e4277bc4217ce5375caab921516cca76635bdce48d03",
+  "approvedProposalPath": "evidence/approved-proposal-v1.2.json",
+  "researchReviewDecision": {
+    "recordedUtc": "2026-11-28T03:46:47.361944+00:00",
+    "source": "Explicit user Stage9B authorization following independent research review",
+    "approvedProposalVersion": "main-proposal-v1.2",
+    "approvedSHA256": "ca804e4285f0ac891186e4277bc4217ce5375caab921516cca76635bdce48d03",
+    "groupA": {
+      "measured": 990,
+      "warmup": 30,
+      "strategies": [
+        1,
+        10,
+        30
+      ],
+      "repetitions": 5
+    },
+    "groupB": {
+      "measured": 30,
+      "warmup": 10,
+      "rates": [
+        0.2,
+        1
+      ],
+      "strategies": [
+        1,
+        10,
+        30
+      ],
+      "repetitions": 5
+    },
+    "plannedValidRuns": 45,
+    "measuredRecords": 15750,
+    "warmupRecords": 750,
+    "totalRecords": 16500,
+    "proceedAfterTechnicalPreflight": true,
+    "laterUnapprovedV1_3NotUsed": true,
+    "mainStarted": false
+  },
+  "userAuthorization": {
+    "proceedAfterTechnicalPreflight": true,
+    "source": "User Stage9B authorization;990-record amendment;no further approval required for design-equivalent implementation"
+  },
+  "matrix": [
+    {
+      "runId": "main-proposed-r1-A-b10",
+      "pairedBlock": 1,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-A-b30",
+      "pairedBlock": 1,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-A-b1",
+      "pairedBlock": 1,
+      "group": "A",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-B-steady-b1",
+      "pairedBlock": 1,
+      "group": "B-steady",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-B-steady-b10",
+      "pairedBlock": 1,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-B-steady-b30",
+      "pairedBlock": 1,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-B-overload-b30",
+      "pairedBlock": 1,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-B-overload-b1",
+      "pairedBlock": 1,
+      "group": "B-overload",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r1-B-overload-b10",
+      "pairedBlock": 1,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-B-overload-b30",
+      "pairedBlock": 2,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-B-overload-b10",
+      "pairedBlock": 2,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-B-overload-b1",
+      "pairedBlock": 2,
+      "group": "B-overload",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-B-steady-b30",
+      "pairedBlock": 2,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-B-steady-b1",
+      "pairedBlock": 2,
+      "group": "B-steady",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-B-steady-b10",
+      "pairedBlock": 2,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-A-b1",
+      "pairedBlock": 2,
+      "group": "A",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-A-b10",
+      "pairedBlock": 2,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r2-A-b30",
+      "pairedBlock": 2,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-A-b30",
+      "pairedBlock": 3,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-A-b1",
+      "pairedBlock": 3,
+      "group": "A",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-A-b10",
+      "pairedBlock": 3,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-B-steady-b30",
+      "pairedBlock": 3,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-B-steady-b10",
+      "pairedBlock": 3,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-B-steady-b1",
+      "pairedBlock": 3,
+      "group": "B-steady",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-B-overload-b1",
+      "pairedBlock": 3,
+      "group": "B-overload",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-B-overload-b30",
+      "pairedBlock": 3,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r3-B-overload-b10",
+      "pairedBlock": 3,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-B-overload-b10",
+      "pairedBlock": 4,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-B-overload-b30",
+      "pairedBlock": 4,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-B-overload-b1",
+      "pairedBlock": 4,
+      "group": "B-overload",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-B-steady-b1",
+      "pairedBlock": 4,
+      "group": "B-steady",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-B-steady-b30",
+      "pairedBlock": 4,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-B-steady-b10",
+      "pairedBlock": 4,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-A-b30",
+      "pairedBlock": 4,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-A-b10",
+      "pairedBlock": 4,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r4-A-b1",
+      "pairedBlock": 4,
+      "group": "A",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-A-b1",
+      "pairedBlock": 5,
+      "group": "A",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-A-b30",
+      "pairedBlock": 5,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-A-b10",
+      "pairedBlock": 5,
+      "group": "A",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0,
+      "measuredRecords": 990,
+      "warmupRecords": 30,
+      "maximumBatchWaitSeconds": null,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-B-steady-b10",
+      "pairedBlock": 5,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-B-steady-b30",
+      "pairedBlock": 5,
+      "group": "B-steady",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-B-steady-b1",
+      "pairedBlock": 5,
+      "group": "B-steady",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 0.2,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-B-overload-b1",
+      "pairedBlock": 5,
+      "group": "B-overload",
+      "strategy": "individual",
+      "targetBatchSize": 1,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-B-overload-b10",
+      "pairedBlock": 5,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 10,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    },
+    {
+      "runId": "main-proposed-r5-B-overload-b30",
+      "pairedBlock": 5,
+      "group": "B-overload",
+      "strategy": "batch",
+      "targetBatchSize": 30,
+      "arrivalRateRps": 1,
+      "measuredRecords": 30,
+      "warmupRecords": 10,
+      "maximumBatchWaitSeconds": 2,
+      "executionStatus": "NOT_STARTED"
+    }
+  ],
+  "datasetSeed": "SPPG-MAIN-PROPOSED-20261128-v1",
+  "randomSeed": 20261128,
+  "canonicalEvidenceSchema": 2,
+  "counts": {
+    "runs": 45,
+    "measuredRecords": 15750,
+    "excludedWarmupRecords": 750,
+    "allRecords": 16500
+  },
+  "environment": {
+    "wslMemory": "3GB",
+    "validatorCount": 4,
+    "validatorCapMiB": 512,
+    "jvmXmxMiB": 256,
+    "pagefile": "system-managed;7168MB active observed;actual size logged each run",
+    "chainId": 20261126,
+    "consensus": "existing QBFT unchanged",
+    "git": "Not initialized by user choice;source checksums used"
+  },
+  "actualGenesis": {
+    "config": {
+      "chainId": 20261126,
+      "berlinBlock": 0,
+      "londonBlock": 0,
+      "zeroBaseFee": true,
+      "qbft": {
+        "blockperiodseconds": 3,
+        "epochlength": 30000,
+        "requesttimeoutseconds": 6
+      }
+    },
+    "nonce": "0x0",
+    "timestamp": "0x0",
+    "extraData": "0xf87aa00000000000000000000000000000000000000000000000000000000000000000f854941beba8c2aad2566684fcb3da49c5282a66e60b1b9436ed46196517022e75114a0c59f57b6910577bd394189a300b5db45ba14f0dd52d83930ab0caa07a8094be3a65181b66ab098a709cf92fe3a8c540809bd3c080c0",
+    "gasLimit": "0x1c9c380",
+    "difficulty": "0x1",
+    "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+    "coinbase": "0x0000000000000000000000000000000000000000",
+    "baseFeePerGas": "0x0",
+    "alloc": {
+      "f58b4cdac7b109ac844bbf371fc419a10d8283b2": {
+        "balance": "0x3635c9adc5dea00000"
+      },
+      "2b078b427ecef1cfdaf8c6f412525e1db2f740bf": {
+        "balance": "0x3635c9adc5dea00000"
+      },
+      "bcb465ae20a2686de0fb51bb3bcc5c4161702c34": {
+        "balance": "0x3635c9adc5dea00000"
+      },
+      "c9f2c0370e37f2f3bac1666fc4d1aa7600de6b0c": {
+        "balance": "0x3635c9adc5dea00000"
+      }
+    }
+  },
+  "actualRuntimeVersions": {
+    "timestamp": "2026-11-28T04:05:43.947Z",
+    "node": "v22.18.0",
+    "nodeVersions": {
+      "node": "22.18.0",
+      "acorn": "8.15.0",
+      "ada": "2.9.2",
+      "amaro": "1.1.0",
+      "ares": "1.34.5",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "2.1.0",
+      "cldr": "47.0",
+      "icu": "77.1",
+      "llhttp": "9.3.0",
+      "modules": "127",
+      "napi": "10",
+      "nbytes": "0.1.1",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.64.0",
+      "openssl": "3.0.16",
+      "simdjson": "3.13.0",
+      "simdutf": "6.4.2",
+      "sqlite": "3.50.2",
+      "tz": "2025b",
+      "undici": "6.21.2",
+      "unicode": "16.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.21",
+      "v8": "12.4.254.21-node.27",
+      "zlib": "1.3.1-470d3a2",
+      "zstd": "1.5.7"
+    },
+    "docker": {
+      "exitCode": 0,
+      "stdout": "{\"Client\":{\"Version\":\"29.4.1\",\"ApiVersion\":\"1.54\",\"DefaultAPIVersion\":\"1.54\",\"GitCommit\":\"055a478\",\"GoVersion\":\"go1.26.2\",\"Os\":\"windows\",\"Arch\":\"amd64\",\"BuildTime\":\"Mon Apr 20 16:35:45 2026\",\"Context\":\"desktop-linux\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.71.0 (225177)\"},\"Version\":\"29.4.1\",\"ApiVersion\":\"1.54\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.4.1\",\"Details\":{\"ApiVersion\":\"1.54\",\"Arch\":\"amd64\",\"BuildTime\":\"Mon Apr 20 16:32:41 2026\",\"Experimental\":\"false\",\"GitCommit\":\"6c91b92\",\"GoVersion\":\"go1.26.2\",\"KernelVersion\":\"6.18.58.1-microsoft-standard-WSL2\",\"MinAPIVersion\":\"1.40\",\"Module\":\"github.com/moby/moby/v2\",\"ModuleVersion\":\"v2.0.0+unknown\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.2.3\",\"Details\":{\"GitCommit\":\"77c84241c7cbdd9b4eca2591793e3d4f4317c590\"}},{\"Name\":\"runc\",\"Version\":\"1.3.5\",\"Details\":{\"GitCommit\":\"v1.3.5-0-g488fc13e\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"6c91b92\",\"GoVersion\":\"go1.26.2\",\"KernelVersion\":\"6.18.58.1-microsoft-standard-WSL2\",\"BuildTime\":\"2026-04-20T16:32:41.000000000+00:00\"}}\n",
+      "stderr": ""
+    },
+    "compose": {
+      "exitCode": 0,
+      "stdout": "Docker Compose version v5.1.3\n",
+      "stderr": ""
+    },
+    "python": {
+      "exitCode": 0,
+      "stdout": "Python 3.12.10\r\n",
+      "stderr": ""
+    },
+    "besu": {
+      "exitCode": 0,
+      "stdout": "besu/v26.11.2/linux-x86_64/openjdk-java-25\n",
+      "stderr": ""
+    }
+  },
+  "actualHostConfiguration": {
+    "totalPhysicalMemoryBytes": 16524783616,
+    "cpu": {
+      "Name": "AMD Ryzen 9 5900HX with Radeon Graphics        ",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16
+    },
+    "timestamp": "2026-11-28T04:09:13.8797852Z",
+    "pagefile": [
+      {
+        "Name": "C:\\pagefile.sys",
+        "AllocatedBaseSize": 7168,
+        "CurrentUsage": 120,
+        "PeakUsage": 123
+      }
+    ],
+    "wslConfiguration": "[wsl2]\r\n# Limit how much RAM WSL and Docker can use (Adjust to your preference)\r\nmemory=3GB \r\nnetworkingMode=mirrored\r\n\r\n# Optional: Tells WSL to slowly give memory back to Windows when idle\r\n[experimental]\r\nautoMemoryReclaim=gradual",
+    "automaticManagedPagefile": true,
+    "os": {
+      "Caption": "Microsoft Windows 11 Home Single Language",
+      "Version": "10.0.26200",
+      "BuildNumber": "26200"
+    }
+  },
+  "frozenHost": {
+    "commitLimitBytes": 24040976384,
+    "pagefileAllocatedMB": [
+      7168
+    ]
+  },
+  "environmentEvidenceSha256": "5ac82f23c60654f21cf055543e4c564a382f0edd0b8101ba9312f0e1adfdead6",
+  "preflightEvidenceSha256": "3e02d7ad5fc4216759a6adbc95e5670af262598d9e7ad0aee1f9cddca6210fb7",
+  "regressionEvidence": {
+    "contract-regression": {
+      "path": "preflight/evidence/contract-regression.log",
+      "sha256": "066261706e8495c870a2a3cdf77c89975b5393e196c2a2320376558e5214660a",
+      "passingCases": 127,
+      "countsNotPooled": true
+    },
+    "backend-regression": {
+      "path": "preflight/evidence/backend-regression.log",
+      "sha256": "9308f8c4796d061215700248da941f42a71f8e57b6a3d53f2b36b4b89b9f8fa4",
+      "passingCases": 11,
+      "countsNotPooled": true
+    },
+    "security-unit": {
+      "path": "preflight/evidence/security-unit.log",
+      "sha256": "4c3a2fe143230a6e0248b89119f64aead89c38055ad217295f7a0068c989d530",
+      "passingCases": 7,
+      "countsNotPooled": true
+    },
+    "hardening-regression": {
+      "path": "preflight/evidence/hardening-regression.log",
+      "sha256": "19993d2eb759c9bae577e8bc9db8a620e224894c5be0a1ef53972e4c371a84cd",
+      "passingCases": 15,
+      "countsNotPooled": true
+    },
+    "runner-policy-tests-final": {
+      "path": "preflight/evidence/runner-policy-tests-final.log",
+      "sha256": "9f56bd26ac8bbc51072f81180e15bb934985300a3e2b973526027b77c4804a78",
+      "passingCases": 5,
+      "countsNotPooled": true
+    },
+    "analysis-tests": {
+      "path": "preflight/evidence/analysis-tests.log",
+      "sha256": "7402bd020942937c4944209f9bfb07a96ef185c0df769cad636ad5779051f71c",
+      "passingCases": 3,
+      "countsNotPooled": true
+    },
+    "monitor-tests": {
+      "path": "preflight/evidence/monitor-tests.log",
+      "sha256": "6e77e8bdc315a8787b7d4b21ef691df52d7f05683b126ede7fa865e6cb2b742d",
+      "passingCases": 3,
+      "countsNotPooled": true
+    },
+    "journal-frame-tests": {
+      "path": "preflight/evidence/journal-frame-tests.log",
+      "sha256": "7a18577dbcb4f5a76df97970d4cc3397c4b525f34cf3b9963a0ba59e6cbf4a22",
+      "passingCases": 2,
+      "countsNotPooled": true
+    },
+    "accounting-tests": {
+      "path": "preflight/evidence/accounting-tests.log",
+      "sha256": "f3b77ab119e6d8cc209a58f4ff04fff69cf56ecccd89ed285f17b1afdffed9fc",
+      "passingCases": 2,
+      "countsNotPooled": true
+    },
+    "main-runner-regression-final": {
+      "path": "preflight/evidence/main-runner-regression-final.log",
+      "sha256": "13fe5193331fb9f3c3694c77abad5673e0d086fd86e633a8fc6efb5b22017433",
+      "passingCases": 15,
+      "countsNotPooled": true
+    },
+    "budget-revision-regression": {
+      "path": "budget-review/budget-revision-regression.log",
+      "sha256": "8b2e5c7a63d5bc8ba3d212aba691787799d79a4314888fffdec2d8932e12e5c2",
+      "passingCases": 18,
+      "countsNotPooled": true
+    }
+  },
+  "transport": {
+    "A": "Direct authorized EVM submission;business prerequisites prepared before timer;one transaction in flight",
+    "B": "Actual loopback HTTP evidence application pipeline;no browser;prerequisites and record signatures prepared before timer;not complete registration-to-payment workflow"
+  },
+  "primaryOutcomes": {
+    "A": "Run-level total gas divided by accepted measured records;all security checks retained",
+    "B": "Run-level record end-to-end P95;interpret queue/backlog and actual batch size separately for steady-state candidate and overload"
+  },
+  "secondaryOutcomes": [
+    "gas and transaction count",
+    "observed serial workload throughput;not maximum network capacity",
+    "client submit-to-observed and backend broadcast-to-receipt latency",
+    "staging/admission/post-admission waits",
+    "actual batch size and flush reasons",
+    "selection and dispatch timeout overshoot",
+    "proof generation,independent verification and proof size",
+    "physical ledger/database snapshots with compaction/cache caveats",
+    "resource and failure counts"
+  ],
+  "timingDefinitions": {
+    "arrival": "Independent producer scheduled i/rate,actual arrival recorded with monotonic clock",
+    "staging": "Actual arrival to admission start;includes batch formation/FIFO scheduling",
+    "admission": "Document upload+evidence admission+queue API duration",
+    "batchWait": "Logical driver FIFO insertion atarrival to anchor preparation;includes staging and HTTPadmission;not only server batch_queue residence;2s is FIFOselection threshold,not a guaranteed network completion bound",
+    "backendQueue": "Export actual DBqueued_at and transactioncreated_at separately;their difference uses DBwall clock,not cross-process monotonic time",
+    "timeoutOvershoot": "Separate FIFOselection,anchorpreparation,and actualclientsubmit overshoot;legacy dispatch field denotes anchorpreparation start;v1actualsubmit unknown/null",
+    "clientConfirmation": "Client submit helper entry to confirmed receipt plus sendernonce refresh;includes guard/proactive sessionrenewal,HTTP,and client bookkeeping;prepare/signing separate;not wire-only latency",
+    "backendConfirmation": "Same-process monotonic before provider.broadcastTransaction to metrics construction after receipt/event handling and DBrowupdate/read;includes bookkeeping;restart durations null;DBcreated_at is not measured wire timestamp",
+    "endToEnd": "Actual record arrival to client observation of confirmed receipt",
+    "throughput": "Accepted measured records divided by last completion minus first measured arrival;finite workload observation",
+    "storage": "du allocation and PG bytes are physical snapshots,not exact Solidity state or inferred savings"
+  },
+  "locality": "OneSPPG,vendor,school,procurement,and application signer perfreshfixture;shared authorization slots can benefit from transaction-scoped warm access underEIP2929. This is a restricted workload population,not a measured diversity effect;no diversity factor inprimary matrix;do not generalize gas effects to heterogeneous batches",
+  "isolation": [
+    "New contract deployment and isolated PG schema for everyconfiguration;unique IDs/nonces/signature domains",
+    "Paired block shares logical dataset content/quantities,not identical addresses/signatures",
+    "Graceful rolling restart before everyconfiguration;3validators stay available;verify canonical pre-reset prefix on4RPC;no volume deletion",
+    "Fresh benchmark process perconfiguration;fixed warmup record counts;OS page cache not declared cold",
+    "Only one transaction in flight;same monitoring interval and read-probe policy forpaired methods",
+    "Pre-run pagefile allocation/commit limit must match frozen environment;material changes pause collection and require a documented protocol revision plus repeat ofaffected paired groups",
+    "Preserve append-only shared ledger;record initial block/data sizes and execution order as residual confounders"
+  ],
+  "stoppingRule": {
+    "target": "Five completed paired blocks;no optional stopping based on fastest or significant results",
+    "resourceFailure": "Stop new submissions safely;preserve prepared hashes/receipts,logs,baseline,and allfailed attempts;diagnose cgroup/host/JVM separately",
+    "retry": "At most3controlled retries perresource incident;no blind rebroadcast/newnonce;reconcile samehash;manual intervention if required",
+    "pairedInvalidation": "Verified resource/configuration or measurement defect invalidates entire affected matched configuration group;repeat all3methods with fresh namespace after recovery;never delete failed observations",
+    "slowRuns": "Slow valid runs and bounded read retries remain included with resource labels;no exclusion for unfavorable performance",
+    "budget": "Pause for review if observed projected duration or stability exceeds bounded validated window;no5k/10k escalation"
+  },
+  "analysisPlan": {
+    "unit": "Run-level paired block;record rows are nested observations,not independent repetitions",
+    "n": 5,
+    "effects": "Report each paired difference and logratio,median/mean effect and range;descriptive interval only with explicit small-n assumptions",
+    "latency": "Compute within-runP50/P95,then summarize five run-level results;do not treat records as independent n",
+    "inference": "No significance promise;with5pairs minimum two-sided exact sign-flip p=2/32=0.0625. Primary report descriptive;multiple comparisons flagged exploratory",
+    "cohorts": "Pilot,calibration,reliability,and main datasets remain separate;HTTP transport revision not pooled with Fastify inject",
+    "missingMetrics": "Report null/unavailable and boundary;never fabricate or derive storage reduction fromgas/transaction reduction"
+  },
+  "budget": {
+    "components": {
+      "A_measured_seconds": 16833.775943875004,
+      "A_warmup_seconds": 510.11442254166667,
+      "A_setup_seconds": 5661.225,
+      "A_independent_verification_seconds": 2600.250612244898,
+      "A_rolling_reset_seconds": 1510.845,
+      "B_measured_seconds": 3049.1351132500004,
+      "B_warmup_seconds": 1001.0109199166668,
+      "B_setup_seconds": 3101.3215705765406,
+      "B_independent_verification_seconds": 203.9412244897959,
+      "B_rolling_reset_seconds": 3021.69
+    },
+    "estimatedTotalHours": 10.414808279692936,
+    "planningHoursWith25PercentOperationalContingency": 13.01851034961617,
+    "estimatesNotNewMeasurements": true,
+    "empiricalInputs": {
+      "phase8ValidRuns": 36,
+      "A_observed_serial_seconds_per_record": {
+        "1": 3.0002548286111113,
+        "10": 0.30054244277777775,
+        "30": 0.09996554555555555
+      },
+      "stage9a1020PrerequisiteSeconds": 377.415,
+      "stage9a14PrerequisiteMedianSeconds": 96.107,
+      "stage9aPostprocessingSecondsPerVerifiedRecord": 0.16995102040816326,
+      "stage9aRollingResetSeconds": 100.723
+    },
+    "limitations": [
+      "Linear setup/verification extrapolation;not confidence interval",
+      "B-overload uses new12record HTTP diagnostics,not oldFastifyinject timing;finite-window extrapolation remains uncertain",
+      "Prior interrupted setup lasted about15minutes;recovery can exceed25percent reserve",
+      "Historical ledger growth/cache/resource effects may change duration",
+      "Reliability used paced960/5400records/s;unpaced mainA and full45run matrix remain prospective,not demonstrated by this soak",
+      "No5k/10k run authorized;do not infer capacity from serial driver"
+    ]
+  },
+  "implementationBoundaries": {
+    "A": "Prevalidated physical synthetic dossiers;direct signed EVM transactions;one in flight;fresh contract/schema/process;HTTP session and documents prepared outside timer",
+    "B": "Real loopback HTTP evidence pipeline;FIFO arrival-to-receipt observed by same-process monotonic clock;prerequisites and signatures prepared before timer;not complete business workflow/browser",
+    "wait": "Two-second FIFO selection threshold;staging/admission and dispatch overshoot measured separately;not guaranteed completion SLA",
+    "durability": "Fsync hash-chained incremental prepared hashes,receipts,record/proof frames;end snapshots once;process/schema perconfiguration;resume uses read-only reconciliation;no blind replay",
+    "storage": "Physical BGN data directory and shared PG database allocation sampled;includes logs,compaction,other application activity;not isolated Solidity storage or inferred savings",
+    "verification": "Every package independently verified by Python against authentic RPC;each anchor receipt and runtime hash compared onfourRPC"
+  },
+  "safePauseConditions": {
+    "resourceSampleMaxAgeSeconds": 60,
+    "nativeSampleMaxAgeSeconds": 90,
+    "minimumWindowsCommitHeadroomMiB": 512,
+    "minimumPhysicalAvailableMiB": 512,
+    "minimumWSLAvailableMiB": 256,
+    "minimumDiskFreeGiB": 10,
+    "cgroupCurrentPressure": "At least97percent of512MiB in3successive native samples pauses;historical memory.peak alone doesnot",
+    "oom": "Any OOM/oom_kill counter pauses;preserve and diagnose;do not assumeWSLcause",
+    "retry": "At mostthree controlled retries perincident;controller pauses for documented diagnosis;whole matched3method group invalidated onverified resource/config/measurement defect",
+    "nativeAttribution": "Incomplete;status,cgroup,GC,compaction observed;smaps and NMT unavailable;no complete offheap attribution claim"
+  },
+  "analysisRules": {
+    "quantile": "Linear interpolation at(n-1)*p",
+    "sd": "SampleSD n-1;null when n<2",
+    "primaryGas": "Sum receipt gas forsuccessful measured anchors / accepted measured recordcount;warmup excluded",
+    "primaryB": "WithinrunP95 evidencepipeline E2E;separate steady candidate/overload",
+    "paired": "Fiveblocks;allthreepairwise differences,relative effects,log ratios;descriptive mean/median/sampleSD/range;no optional significance stopping",
+    "resourceExport": "Only samples in each measurement-started.timestamp through result.completedUtc inclusive;contains warmup and verification;setup excluded;allraw stream retained",
+    "preflightIsolation": "Separate namespace/directories/cohort;never main observations",
+    "invalidations": "Allfailed/interrupted attempts retained outside primary dataset;slowvalid retained;no outcome-directed exclusion"
+  },
+  "reviewedLegacySourceDifferences": [
+    {
+      "path": "tools/phase9a/propose-protocol.py",
+      "reviewedSHA256": "a8c270f45d70d757e2ba6cc252a97125875b0717ea10659c9c89710cae8ba27a",
+      "currentSHA256": "7db353a33265ac3b38bc3fce7aa1c1fc2d6b999fe690dfd365da7c9726ef200c",
+      "usedByMainRunner": false,
+      "reason": "Legacy proposal/report tools changed beforeStage9B;original reviewed bytes preserved separately;not invoked bymain"
+    },
+    {
+      "path": "tools/phase9a/reports.py",
+      "reviewedSHA256": "bf24bd30cdf4cb782362d41e876a3deda6dc359b9eb953736002bb4846c36f2f",
+      "currentSHA256": "2b3daf3b51a8f55309f093f534d2461d960e5d0534e435664530a0692da22585",
+      "usedByMainRunner": false,
+      "reason": "Legacy proposal/report tools changed beforeStage9B;original reviewed bytes preserved separately;not invoked bymain"
+    }
+  ],
+  "originalReviewedSourcePreservation": {
+    "reviewedFiles": 77,
+    "archive": "stage9a_review_bundle-v1.2.zip",
+    "archiveSHA256": "c2ae63e21935867dd09b3df02a08da7a4ca298308ae6828759bcb2174526bc70",
+    "outputDirectory": "evidence/reviewed-v1.2-source",
+    "allReviewedChecksumsMatch": true,
+    "reviewedEnvironmentFiles": 7,
+    "environmentOutputDirectory": "evidence/reviewed-v1.2-environment",
+    "allReviewedEnvironmentChecksumsMatch": true
+  },
+  "sourceChecksums": {
+    "artifacts/contracts/ApprovalWorkflow.sol/ApprovalWorkflow.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/ApprovalWorkflow.sol/ApprovalWorkflow.json": "e3c9926a88cd0b557b0e50965533035c70a03e522817ed2600a39d21ed2ac9c9",
+    "artifacts/contracts/BusinessModules.sol/DistributionRegistry.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/BusinessModules.sol/DistributionRegistry.json": "99a411dae2f3ffe6d71358667b13cfe92b3e88b36f0bf69ac284603d8f8689b3",
+    "artifacts/contracts/BusinessModules.sol/EvidenceEligibility.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/BusinessModules.sol/EvidenceEligibility.json": "0c75a6a99cac1469b4bfe05182cca5bbd14e6d52d85ad9653dfaa748fc7273e7",
+    "artifacts/contracts/BusinessModules.sol/ProcurementRegistry.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/BusinessModules.sol/ProcurementRegistry.json": "f3b25125d6c7a81b6b5328b162a7f1570080fad0e565981ec305d62e7006cf5c",
+    "artifacts/contracts/BusinessModules.sol/SchoolReceipt.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/BusinessModules.sol/SchoolReceipt.json": "b2e5039d241996c4d6a051a2378c5d6c289c62752122b9e1e68c21e92220f0d3",
+    "artifacts/contracts/EvidenceAnchoring.sol/EvidenceAnchoring.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/EvidenceAnchoring.sol/EvidenceAnchoring.json": "62e0e00b60b7d7572e2a9109c0a5e743762fde978cad0e16a0ae4d75c77c0ebe",
+    "artifacts/contracts/InstitutionRegistry.sol/InstitutionRegistry.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/InstitutionRegistry.sol/InstitutionRegistry.json": "fc3d3c01317f3ae1c35ad16ad4e1d814387768398005cbdf1fe3226f16d5a53b",
+    "artifacts/contracts/PaymentAuthorization.sol/PaymentAuthorization.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/PaymentAuthorization.sol/PaymentAuthorization.json": "faa2d74cfde1b0e54a9882131bcbd0f6eed2e513ada6349b0267630ff76b4c4e",
+    "artifacts/contracts/PaymentAuthorization.sol/UnavailableAnchoring.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/PaymentAuthorization.sol/UnavailableAnchoring.json": "237f9b010f6a6a70bcdedcc01462a3a19c05c389527fa316065d069e46fbb7d0",
+    "artifacts/contracts/Policy.sol/IAnchoring.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/Policy.sol/IAnchoring.json": "9db1db49663ab2c09b75204a5781bad5211669157121c807fea0a5f1fca44420",
+    "artifacts/contracts/Policy.sol/IRegistry.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/Policy.sol/IRegistry.json": "e6ec81716c60cbf8b36baf73462d3fa02a5ecc9a09baef64784de332992b346b",
+    "artifacts/contracts/Policy.sol/IWorkflow.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/Policy.sol/IWorkflow.json": "166c6b88fbadb51bf758687920efeab0dba8c06fbfb1662aef790bd34377020e",
+    "artifacts/contracts/Policy.sol/Policy.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/Policy.sol/Policy.json": "19e870c3f7397b3322bce0445d7b6746d2f2fe2489ba9f6c3566a4fa51c5e97d",
+    "artifacts/contracts/SPPGCore.sol/IPaymentCoreBinding.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/SPPGCore.sol/IPaymentCoreBinding.json": "da046a779d22369287a5d92aea19eac5c7fdcd27870bf62cb1a0bd4d24475e6c",
+    "artifacts/contracts/SPPGCore.sol/SPPGCore.dbg.json": "fb0e6ed5a59ca31550272f46b638c8b03d3fda5037e82e325e318264d4e030fa",
+    "artifacts/contracts/SPPGCore.sol/SPPGCore.json": "09fa11d668d7d408c197094da73db93107947f051a43f91f1708febf9ad94908",
+    "artifacts/contracts/test/AnchoringHarness.sol/CoreHarness.dbg.json": "8899f976091a80ea0a9cdabb1e2a5bdbe2d38ab84d8f0f36bbc264ca1ec16e6e",
+    "artifacts/contracts/test/AnchoringHarness.sol/CoreHarness.json": "69130583232a91dda5361ff883d775787caadc68b836577d146db20de6b5108c",
+    "artifacts/contracts/test/AnchoringHarness.sol/TestAnchoring.dbg.json": "8899f976091a80ea0a9cdabb1e2a5bdbe2d38ab84d8f0f36bbc264ca1ec16e6e",
+    "artifacts/contracts/test/AnchoringHarness.sol/TestAnchoring.json": "1a3617324d30f9e89e1d14368a02c0a6b5a0e45c88970bf85d4da6d1fe30a5c1",
+    "backend/build/app.js": "d1a0e144ddb09e75820cf7d1b5f5c8e16e5c55a3d8a07f2bf0d084f37a925183",
+    "backend/build/application-api.js": "3f75c03c9061dcdc2507cfee5e075152f6f19ce25b0f475420a37e461aa3b3a2",
+    "backend/build/batch-worker.js": "5579d2c90121dd4466cbcbf6e89df198b37536e52467f12b6dbcc5c913ab2868",
+    "backend/build/chain.js": "8f580ac0b353eed6e32ed0ebdc04e9133a38907af7a81f100445d9aaea4b8e90",
+    "backend/build/frontend-contract.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "backend/build/frontend-read.js": "579f1921cc9f7e8a194fe5efe83ba2cde2c7b9db6fd32020e203ea2e5f77a7af",
+    "backend/build/openapi.js": "e35389865acba4081a8c060c89acf69fd2b86fa6043d91c9a6d6a5c39cfec531",
+    "backend/build/repositories.js": "0eaf3b1a5e0ab0d0434c7953e2f3e20cc082ccaba6c629d386e18bf0ae5f0436",
+    "backend/build/routes.js": "b9d5561b5b207c82ae96516bb98d125fa00f76d6298095a90790014960b10a7d",
+    "backend/build/rpc-auth.js": "c2b9f30b566b8e0d66cd40f480102e1b6efeb58abcc468222a360cd6a67193b8",
+    "backend/build/security.js": "ca984566087881dc0bc6c64f36bae4d2a3143236767fdd7a54fae32681820b8d",
+    "backend/build/server.js": "1ba2e8ec4135cdc8365594b5349a9d75b35c9febb2af30d2656b3444cb8fe261",
+    "backend/build/storage.js": "2323fb1e589e2fae71ec8e402d797c33b8e5fbbb3433839b4f6a9c625500413f",
+    "backend/migrations/001_initial.sql": "86005839ac6ca7811e71ac20b662b949dcd30d4711d13010e06ee9dcf6453d6b",
+    "backend/migrations/002_integration.sql": "275c55ff7f49dd06160634cb129973fd60808df9a505d6fd0f77b40fbc2cf654",
+    "backend/migrations/003_projection_views.sql": "21a29fc2115d786fb529b6a2f6e192a842916cc9eb7ef125c91a5cc656c1ae11",
+    "backend/migrations/004_corrections.sql": "fbe5f3703b84ab42e3a0ebb23f2b20645be312ba4028feb17ff487afb48924eb",
+    "backend/migrations/005_observation_idempotency.sql": "162aceefbd91882ed5aea989e36d42b95360a8923b2b10f60e8fcc8ebd7af782",
+    "backend/migrations/006_document_bindings.sql": "2e6736f0535b5bae8e17b95c1872bbd5ba16f67e0fe5bf071e0654fe56c040f6",
+    "backend/migrations/007_record_latency.sql": "fe991c934650ec993c802051cd7e1a7e57f9f214c7eb328c826c2413557afb59",
+    "backend/migrations/008_session_renewal.sql": "44f9625bcfc84bcabdbddec8f224878256196c557032e333ab82b5a9bcadbf39",
+    "backend/src/app.ts": "080371e15edf7589fd19f21f617459045be5439f63fe556e731977f82a1d7c5c",
+    "backend/src/application-api.ts": "13a31d9e182dc85c46f3e10071960335ec48d31a7f3c322abc5c5e5676279b21",
+    "backend/src/batch-worker.ts": "20a841354dc592b9660c396e80074eb3ce1426c23f8f790eb6d7c3120ce9bd8c",
+    "backend/src/chain.ts": "e1f6b8ec94acdf680c82c533f4d4c8cadbb824f6ea509e39ccd39fca3373baac",
+    "backend/src/frontend-contract.ts": "7fa68638e13ad1ee61645e8e2acfd81a81ecb4faf6c9fda816729928ee0dc1e4",
+    "backend/src/frontend-read.ts": "5077e5cbe0d36d33256ce5094bf4333e9b666ee2c1a38e7bb5570014ce36f63b",
+    "backend/src/openapi.ts": "f4f2561dcf743f3b5e90ddc87be529db475c10a2cd9aea20c2a2f460c59899ba",
+    "backend/src/repositories.ts": "5dc8a79d2ae832b13ca6ecd0b6c80d059dc61182537c8ca60fc448c877aac4fc",
+    "backend/src/routes.ts": "82820523ce5960024b2e69ec9b13449aae622141c1b5f6dfd22cf4b54e584ec0",
+    "backend/src/rpc-auth.ts": "bccdd72a7c3f88ca5a6d7f7239f6b8a8eed72d20e359a1c13b5ecdee633f7886",
+    "backend/src/security.ts": "96fc5468ba7a54c861cb3c7b13a54eacbb43143ba5af070f5fca3a1e5bd71f75",
+    "backend/src/server.ts": "6ae1f55fc2f8afc294160cba3054b591e880f3d30e1b3ea1eac44711e8b7ac3b",
+    "backend/src/storage.ts": "10dff5e171a81c25cf7aaf313e2c3cc459ce125d498f84e22001fb752f7c2c26",
+    "backend/tsconfig.json": "0fdc0b2b7e52db607b8c06348b2583f7099c02c6d83f9709af1f6ecddd47a0a9",
+    "compose.yaml": "8862a2ec4da46362d08e005140871a13d91a098365e66908b154cfc409e78007",
+    "contracts/ApprovalWorkflow.sol": "ac87509ff61f3f347254d18046afb59af9762558dfa5f2c5b569ad8b75a4e58f",
+    "contracts/BusinessModules.sol": "4fb39230b22e7413d83ac049539f5bdcaa9d56cd409ee6ac84f43eb1e94e58ac",
+    "contracts/EvidenceAnchoring.sol": "c51024e3e4ea9a45f9768c04328239d595801a3a4413dada68b95a1f0dbcdbf6",
+    "contracts/InstitutionRegistry.sol": "f2f07b925446b3f4cd77fab51341f3c2d1b2d7cf5311c259690186b477f2f9ff",
+    "contracts/PaymentAuthorization.sol": "1ec4d6187a5a6c690905576d4b265e7287b04a17de7f33c49d7243655d51e6c4",
+    "contracts/Policy.sol": "cae1af07d97d866480a3f9a2038c1abe4bec6929d6433d32f2adca17f6e226e6",
+    "contracts/SPPGCore.sol": "0fd20db91c75ff52f7a0e87ea7d8855fd5325144d01da199cef4dd665a64073c",
+    "contracts/test/AnchoringHarness.sol": "d433a4dfc3553b0cc549e9be4395864651667547ccbd2898e28fda10e9827e99",
+    "dist/src/evidence.js": "ae6063c26444848f31ed5290b53f783e7e8fbb441f119dca1cc27116a0676d80",
+    "dist/src/instrumentation.js": "e1810d59e486e124d072111b0ffe0f57cd0dfc5e5bfbe5bb62ba550fe14c0809",
+    "dist/src/pilot-instrumentation.js": "5ed3cabe38b5cd20a0014894061f718d5d5b8969d7773e4e0ba25bbe4295fe4d",
+    "network/deployment-manifest.json": "c3c231ae7fe753da10e4cbe50c436b31fb2b77748a03bbe95af671cb4dcb5b5a",
+    "network/genesis.json": "5c2f7440d2d03eadacd7aefee0c15b1f56cd0a7177e868023493a41a3684e854",
+    "package-lock.json": "e3b0d19c6a4f28e3eed6ab68e1b8ec1ea631d03cf40817342c619a1d48f6573c",
+    "package.json": "4e3b70999dc22adb65414eae93401e5c802bcadbf7c4fea80d9510012b1b792c",
+    "spec/evidence-v2.json": "3a487fce628a2ba18d2e9301d044e6ce0c5bdd2b860b3b8478ee6263d7bfe219",
+    "src/evidence.ts": "2d1bf5bda5d2aa4b3ebdb404bf306cdb91ba11973789c41ced41f2551ca7e243",
+    "src/instrumentation.ts": "86c666b6c340d0115a73840b7763e79ab9ecec00fd36c2fd7ca1a6b8a28ff92e",
+    "src/pilot-instrumentation.ts": "c1f4c5126682065aa8578b9ce9cf7f510fb5a71080ca31ab265efb225cc76d32",
+    "tools/phase8-pilot.cjs": "6fba48b649324ab28d9be2a38ebc65582c9d1b89da912e55088acd3c53e03ad3",
+    "tools/phase8-verify.py": "b7dde4238acd1ff7da1a22742f54631fb0719153948a81f4cd802dcdf1e6b01f",
+    "tools/phase9a/analyze.py": "bc974b7e85d5f922f5ccd64188c76d810a520a2a053b8b29afd93ac6efcceccd",
+    "tools/phase9a/atomic-snapshot.cjs": "f17875a02f92e194cf7d35a387ce314cb363ca8c5c70e2f4850c8df6a00b0ae1",
+    "tools/phase9a/atomic-snapshot.test.cjs": "4119539a833ae4e65d72c3e874bf8d4a0eea884c49bbd06368eabb012031de98",
+    "tools/phase9a/base-backend-regression.cjs": "36dca300b1ac5893855c7a9b4728ff3747eb2fbc58ae153cd231e738c9f17cbb",
+    "tools/phase9a/build-engine.py": "e347eff9662d3c895b3f0f98beebad92a1f7b83d5e6ebff8fe98b331bfc6416a",
+    "tools/phase9a/campaign.cjs": "487b74e331b217777e969af8377fea776128b4770a1df4c7de2f10b6eaa9caa1",
+    "tools/phase9a/charts.py": "616dd10dca4b9770925bf664cfe20ed0d6b5fba9a5a16cc47483822d1fdee824",
+    "tools/phase9a/checkpoint-diagnosis.cjs": "2103846fa587b9543d9d1eaea19699ea5ee5eede3d056ed6ae239e79e806dbd2",
+    "tools/phase9a/checkpoint-recovery.test.cjs": "c489a7724d8b8576192cd0be9c255eac30d4032b495b2c97d11aa7a218dfcb67",
+    "tools/phase9a/durable-log.cjs": "4121991eaff869e21a7b8496d4eba8a4ba7dc911039fd316bbc9c44c72cbb77b",
+    "tools/phase9a/durable-log.test.cjs": "9cdf9c8b37bf48199209ad2593a168592ce9ddd6878599f825a8c072eb050958",
+    "tools/phase9a/engine-routines.inc": "ec169ac9e034c474b3b7024a3953fc451c06840c8713c4f25ad6bd5bd2a9cfd8",
+    "tools/phase9a/engine.cjs": "eded7463d115f1a082f91acbeeff39145ce40644953657484272b09a1240cb93",
+    "tools/phase9a/freeze-review-revision.py": "2fb239b744c9bdb8af4c445bb33350b7de84bcd21473b17d13fb2211a7f8cce0",
+    "tools/phase9a/history-probe.cjs": "f08144b3f4f8ec6e491d736fc920a2798f671b0ee66e521e748ca245e77cb9c3",
+    "tools/phase9a/host-sample.ps1": "d4b00a7799c3bfcd055a00eceab00926198da61aefd2cdc49e8d1c19225f0fd5",
+    "tools/phase9a/interruption-audit.cjs": "b2bf9e0750df25dae1b286a2f669f987153fcf85c642498cb2a2b9762f6d4d4b",
+    "tools/phase9a/lab.cjs": "d793b4b5f2951e07011132155940817ed7f6b348e5b4c19f22a651020220d5ae",
+    "tools/phase9a/lifetime-gate.cjs": "19f747434a6a761ea4cccd682bb449d4294a2b0f2e42e8a238f07e1babbfee9f",
+    "tools/phase9a/overload-check.cjs": "6df61c140d1a60f6f224b7e57d738390568365adcc234e836b0ba9de76be8d88",
+    "tools/phase9a/package-review.py": "dc25e09fdf32e76d8adf382763b8c4c91f0805d435974eb34e2c5ce8cedbfc76",
+    "tools/phase9a/postprocess.cjs": "548bccc88bbbd7330b14e5c8f7cf5c2f99ac8cf1aa374797d48b3b1cfa019612",
+    "tools/phase9a/progress.cjs": "14474c88762456f200e72d20ebc9233acc446fecad8f62ec851cc3c61c48c34a",
+    "tools/phase9a/propose-protocol.py": "7db353a33265ac3b38bc3fce7aa1c1fc2d6b999fe690dfd365da7c9726ef200c",
+    "tools/phase9a/reconcile.cjs": "37785e2dfba709691ca073767be98440d881c72df6e813ccfa7716d9e4bf5f02",
+    "tools/phase9a/recover-index-checkpoint.cjs": "42c6e3eb12bc768ba9a44326a1ec6c49c9c7a7ef110af38c760f2d1857b9f47e",
+    "tools/phase9a/reports.py": "2b3daf3b51a8f55309f093f534d2461d960e5d0534e435664530a0692da22585",
+    "tools/phase9a/resource-monitor.cjs": "fe9d70fdfa0bd5ab2a7d35d4b003cb7c9abb32015949cdb7bb8532bd24611416",
+    "tools/phase9a/rolling-reset.cjs": "5584c256bdae41fcd5e24e232b7f4c745ded062a93bb0e49640ad3ab31c1b3ad",
+    "tools/phase9a/rpc-auth.test.cjs": "a12c20509dc92095d400cb8b815afd691fea65bff588bb5c1b6f48444e15611c",
+    "tools/phase9a/rpc-live-renewal.cjs": "3449c77f0f12d891de80bd12d07417ae57c906221b746da400530a4121b66b42",
+    "tools/phase9a/security-unit.cjs": "96b0661405b7a04afc7dbcd7afe7d96af00269080ba1297229e884c13cbe3733",
+    "tools/phase9a/session.test.cjs": "45defd2ba16b571e83f0a0e50d1a6a96810bae83fa4f87f8aa27b3b2dcb687cc",
+    "tools/phase9a/snapshot-windows-integration.cjs": "40aa109aa1015f4ba255d0b660ce9f37517cea1abe5ff12e7edfd7275a3232d2",
+    "tools/phase9a/validate-archive.py": "325241633d2f11686bb016e67cf306128a25be4af92b1c97b55a5bf065133787",
+    "tools/phase9a/validate-journals.cjs": "97deb600fbc1ddec5216d4ed71e3b90daa0ef3207ca5877872104f0fa832f562",
+    "tools/phase9b/README.md": "f10ad365c1ee78b39b9d752444bb37a05fb03b33e47b5cf249a8af9d573b3d61",
+    "tools/phase9b/accounting.cjs": "04dfbe00e5cb84608d834839367810994a89aaea4f704b5188fb2de6fa3fabe0",
+    "tools/phase9b/accounting.test.cjs": "037f41f439b323f485aa39049c02090e71550c3b5a667b4e5778316efcb23dde",
+    "tools/phase9b/analyze.cjs": "f587e35bf622413ff4b3344b89d21a1cdc6de4c8eb381cfdae10d4551c32c32b",
+    "tools/phase9b/analyze.test.cjs": "44877edee495414a2f92fb1006362d80ca12febbe7767c3ec9b84043b49f102e",
+    "tools/phase9b/annotate-run.cjs": "76684d41f1feb84efa133963ecadc257d069483bc93f57a51bf7450b2ff439ac",
+    "tools/phase9b/atomic-snapshot.cjs": "c72f03614a45ce78bedfe2daca842238a8112bdfe4c5c4778d7858e810fd824b",
+    "tools/phase9b/atomic-snapshot.test.cjs": "20e2ac264baea17ca784332f67d3ce1ade691dd88b666f0e119e7e743ce8ac02",
+    "tools/phase9b/base-backend-regression.cjs": "a2d18d039b33b92aceccd96ae9fdb59355aef60e966f5ee6921664292386c4cf",
+    "tools/phase9b/build-engine.py": "f1d4c2898b7e501e9415c777284501da5fbc3ec809b880cff2c51df8cbc78dfc",
+    "tools/phase9b/checkpoint-recovery.test.cjs": "16955878d4e85f350e192ca691ee5b07436ad9afca4b2b4eb7598c87f3d4d49c",
+    "tools/phase9b/checkpoint.cjs": "3e9d7b6b9c7ebe7a418d4770f2c9546b4f0119b6b12774bc46203de2bc2ce1dd",
+    "tools/phase9b/controller.cjs": "d3497dedae1a7268d6e5536132e46c08bbb42df4482aabbfae8ec34a609f0be2",
+    "tools/phase9b/durable-log.cjs": "60ec431a9395f056500d9252970b400f29d76539f38647b8fa7a1f7050a2a921",
+    "tools/phase9b/durable-log.test.cjs": "6dba3b3d68bb0c66f54a533ce54ad781987afe3005186a406ca5ba2b4601057d",
+    "tools/phase9b/engine.cjs": "4aa1ea955354ff9339d2cb33237894aad8658d75ade8cf39babec126285fa11e",
+    "tools/phase9b/finalize.py": "a6b530f673e9258cf876d994492412313ece82552a9da17e4f6c282e513ad789",
+    "tools/phase9b/freeze.py": "19a15fe5252bb918843f915653d0b3ffbac946de536ba901571fb6a98220ccf4",
+    "tools/phase9b/gate-and-main.cjs": "768bda3b217730b5a36a16f948d5576febde73cc8ec789bf2221a5e23156cf6c",
+    "tools/phase9b/host-sample.ps1": "7397bc85927b66f972a6f9745856d65873ecf97070e919dc06c0541c19abc3b6",
+    "tools/phase9b/journal-frames.cjs": "232ba60128ebe1124d429b226d3f732cacfa186ec984f64f4708803336bd5232",
+    "tools/phase9b/journal-frames.test.cjs": "8ff808b4f9d4e25993a9d78ee7952a7cfecfada9b1f9c9ae88e5da0a97a12403",
+    "tools/phase9b/lab.cjs": "02850528053bd3d7dc2a21c8825c29549333a8b68cfd4659765ab775b02a8573",
+    "tools/phase9b/monitor.test.cjs": "ddb68b536e12fd4c0807aa7f15e140d4dcf606531217582ca762ce3bc9c551e5",
+    "tools/phase9b/policy.cjs": "8c72cd3415f8a585fa9a010334af790da5a3cf9ed8179648896bbd1bccfd1511",
+    "tools/phase9b/policy.test.cjs": "d093d136ba9dff5384c146d4696b83fd3642b04b2cdd2f732c8de5e014b950ea",
+    "tools/phase9b/readiness.cjs": "c13f38d9951b039c9cfe8f29f4079f12125d34329db9a526b621e547a0d4a052",
+    "tools/phase9b/reconcile-run.cjs": "f5c1cb367325a5998db2bfefc6eed0c882d473b8ef4f49ce007a7b478a4ceaf6",
+    "tools/phase9b/recover-group.cjs": "f09fa3b0b5d02953163fcd5e7de0bb4814152415137a75e1e08b0b4ac2cf5a8c",
+    "tools/phase9b/recover-index-checkpoint.cjs": "20201cb5bbd8d31e3944df748b489faffe5a887dae0273b4413d63724aa531ac",
+    "tools/phase9b/resource-monitor.cjs": "a7fec5051bb1d762faf105970ace52cbbd4a2b8558d7d057d6345d1d1baa3729",
+    "tools/phase9b/rolling-reset.cjs": "192ca4b3c669b4d6c97e81974e77d09e947e7931e71cc2f1698eae1d35ef4d31",
+    "tools/phase9b/rpc-auth.test.cjs": "a12c20509dc92095d400cb8b815afd691fea65bff588bb5c1b6f48444e15611c",
+    "tools/phase9b/run-engine.inc": "27115825c2bf505e7ae1ef87b7e35b77681d8b97927050bb8ed2f423e75514b0",
+    "tools/phase9b/security-unit.cjs": "2368230855697ea20b8477ad9c09e2d34219f2a5d23d00733b7f8b08fc9084f8",
+    "tools/phase9b/session.test.cjs": "f85f1d01f477c624a62f46a16cd3db16c8a458dbe2171fbd23acc194d3fbc570",
+    "tools/phase9b/state.cjs": "d9416d0df0e6f062cbec142392cf9e6f10a4ed28bd20d96996aff0e36c929b81",
+    "tools/phase9b/supervise.cjs": "7809218b3c9b04a190e07bcabd5dac25afb5bdd246bdb43a51e77e6b7df118ee",
+    "tsconfig.json": "89d938353a0adfe6b7442632036627e44978dea7f8fe0a8b556bac638ed87765",
+    "verifier/test_reference.py": "f96f120fd62e816915bcc167631afef9916a259aca6a47296ae45a0c9abc53d1",
+    "verifier/verify.py": "4c7ed65d9b927f4ffb6a9e121045627b70b77b263d39c5fc15f8b07c98262a60",
+    "tools/phase9b/budget-model.test.cjs": "ada2a354b45c82bd056d92f0e15d9fb372164060b69999dc5c02d9672c55c99e"
+  },
+  "proposedUtc": "2026-11-28T05:52:05.865379+00:00",
+  "priorExecutionProtocolSHA256": "e1521d16c217de8413f5b44091853cde574165ac3669325582fbe837129937f8",
+  "operationalBudget": {
+    "approvalStatus": "APPROVED_BY_USER",
+    "approvedTotalHours": 18.0,
+    "scope": "Totalcampaignoperationalbudget,not18additionalhours",
+    "forecastModel": {
+      "resetSeconds": 224.4649999141693,
+      "postSecondsPerRecord": 0.4738529411016726,
+      "fixtureASeconds": 403.4300000667572,
+      "fixtureBSeconds": 103.37738568588469
+    },
+    "basis": "Observed main timings;latest conservativepost/reset,smallBsetup remainsStage9A extrapolation;notruntimeguarantee",
+    "evidence": "evidence/updated-operational-budget-review.json",
+    "onlyChanges": [
+      "Operationalceiling13.02to18hours ifapproved",
+      "Refreshremainingcostforecastusingobservedreset/postprocessing"
+    ],
+    "unchanged": [
+      "45runmatrixandexecutionorder",
+      "15750measured+750warmup",
+      "allsecurityandbusinessvalidation",
+      "measurementboundariesandanalysisrules",
+      "WSL3GB,validator512MiB,JVM256MiB",
+      "gas/consensusparameters",
+      "datasetseed/schema/locality",
+      "resourceguardsandmax3controlledretries"
+    ],
+    "currentValidatedPendingRuns": [
+      "main-proposed-r1-A-b10-attempt2",
+      "main-proposed-r1-A-b30-attempt2"
+    ],
+    "noRepeatOfConfirmedAnchors": true
+  },
+  "approvedUtc": "2026-11-28T06:01:30.676546+00:00",
+  "budgetReviewApproval": {
+    "timestamp": "2026-11-28T06:01:30.676546+00:00",
+    "userDecision": "Setujui batas total 18 jam",
+    "approvedTotalHours": 18,
+    "scope": "Operationalbudgetandremainingcostforecastonly;matrix,environment,security,measurementsandanalysisunchanged",
+    "approvedCandidateSHA256": "8572c8a82e0e10f4ae21698b312f2a3de0c22555ae603fe930e9c63af9de339c"
+  },
+  "budgetRevisionComparability": {
+    "scope": "Operationalbudgetandforecastonly",
+    "existingTwoCompletedRunMeasurementsRetained": true,
+    "mainEngineSHA256Unchanged": "4aa1ea955354ff9339d2cb33237894aad8658d75ade8cf39babec126285fa11e",
+    "coreContractBackendCanonicalSourcesUnchanged": true,
+    "originalMatrixAndAnalysisUnchanged": true
+  }
+}

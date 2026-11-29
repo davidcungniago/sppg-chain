@@ -1,0 +1,15 @@
+[
+  {
+    "incident_id": "CGROUP_PRESSURE_1",
+    "retry": 1,
+    "attempt": 2,
+    "timestamp": "2026-11-28T05:02:01.726062+00:00",
+    "configurationChanged": false,
+    "beforeExecutionBaseline": "recovery/incident-1/baseline-resource.json",
+    "dockerAndJVM": "512MiB/256MiB unchanged",
+    "outcome": "Batch10andBatch30passed;campaignpausedforbudgetreview beforeIndividual",
+    "recoveryEvidence": "recovery/incident-1/decision.json",
+    "oomConfirmed": false,
+    "maximumRetries": 3
+  }
+]

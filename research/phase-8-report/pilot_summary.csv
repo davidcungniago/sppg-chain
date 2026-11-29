@@ -1,0 +1,306 @@
+group,strategy,target_batch_size,arrival_rate_rps,metric,unit,observation_unit,run_count,sample_count,mean,median,standard_deviation,minimum,maximum,p50,p95
+A,batch,10,0,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,31679040,31679088,1296.6664952870494,31677720,31680312,31679088.0,31680189.6
+A,batch,10,0,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,263992.0,263992.4,10.80555412738109,263981.0,264002.6,263992.4,264001.57999999996
+A,batch,10,0,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,3.3273235829953363,3.3244988378258515,0.00570433181766123,3.323582799990385,3.3338891111697717,3.3244988378258515,3.33295008383538
+A,batch,10,0,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3327323582995336,0.33244988378258516,0.0005704331817661175,0.3323582799990385,0.33338891111697716,0.33244988378258516,0.333295008383538
+A,batch,10,0,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,36.065093133333335,36.0956661,0.0617702854364738,35.9939986,36.1056147,36.0956661,36.10461984
+A,batch,10,0,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+A,batch,10,0,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,8,8,0.0,8,8,8.0,8.0
+A,batch,10,0,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,0,0,0.0,0,0,0.0,0.0
+A,batch,10,0,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,19495.698683333332,19484.9674,10371.528670529693,3055.893,36039.0525,19484.9674,36032.4129
+A,batch,10,0,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,16553.745466666667,16652.4496,10379.780872423236,0.0786,33271.3784,16652.4496,32925.9938
+A,batch,10,0,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,0,0.0,0.0,0,0,0.0,0.0
+A,batch,10,0,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,16553.745466666667,16652.4496,10379.780872423236,0.0786,33271.3784,16652.4496,32925.9938
+A,batch,10,0,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2915.0308083333334,3037.9749,166.0088065385222,2691.0175,3089.5775,3037.9749,3087.9899
+A,batch,10,0,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,16553.745466666667,16652.4496,10379.780872423236,0.0786,33271.3784,16652.4496,32925.9938
+A,batch,10,0,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,0,0.0,0.0,0,0,0.0,0.0
+A,batch,10,0,transaction_gas_used,gas,"transaction,clustered within run",3,36,2639920.0,2639928.0,95.89279728649369,2639718.0,2640078.0,2639928.0,2640045.0
+A,batch,10,0,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,36,9444.0,9444.0,0.0,9444.0,9444.0,9444.0,9444.0
+A,batch,10,0,transaction_event_bytes,bytes,"transaction,clustered within run",3,36,4032.0,4032.0,0.0,4032.0,4032.0,4032.0,4032.0
+A,batch,10,0,transaction_actual_batch_size,records,"transaction,clustered within run",3,36,10.0,10.0,0.0,10.0,10.0,10.0,10.0
+A,batch,10,0,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,36,2915.0308083333334,3037.9749,168.12965797312225,2691.0175,3089.5775,3037.9749,3087.325025
+A,batch,10,0,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,5.228951111111111,4.9285,0.9043032356792954,4.1047,8.2169,4.9285,6.845305000000001
+A,batch,10,0,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,206.63584777777777,198.69164999999998,36.06045333646409,135.6154,341.7837,198.69164999999998,267.41812500000003
+A,batch,10,0,proof_bytes,sibling bytes,"proof,clustered within run",3,360,128.0,128.0,0.0,128.0,128.0,128.0,128.0
+A,batch,10,0,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,277.0,277.0,0.0,277.0,277.0,277.0,277.0
+A,batch,10,0,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,36,1.4678472222222223,1.4191,0.3425997894137549,1.0302,2.6404,1.4191,2.133625
+A,batch,30,0,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,30540292,30540516,1536.2968463158413,30538656,30541704,30540516.0,30541585.2
+A,batch,30,0,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,254502.43333333332,254504.3,12.802473719309377,254488.8,254514.2,254504.3,254513.21000000002
+A,batch,30,0,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,10.004074662115075,9.988481948515767,0.09718800883290518,9.915625709819363,10.108116328010093,9.988481948515767,10.09615289006066
+A,batch,30,0,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3334691554038358,0.33294939828385894,0.0032396002944301886,0.33052085699397876,0.3369372109336698,0.33294939828385894,0.3365384296686887
+A,batch,30,0,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,11.995865466666666,12.0138376,0.11627768780855276,11.8716481,12.102110699999999,12.0138376,12.09328339
+A,batch,30,0,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+A,batch,30,0,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,5.333333333333333,4,2.309401076758503,4,8,4.0,7.6
+A,batch,30,0,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,0,0,0.0,0,0,0.0,0.0
+A,batch,30,0,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,7505.780008333333,7497.7238,3321.0291358933173,2825.1024,12041.7491,7497.7238,12041.7491
+A,batch,30,0,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,4575.558166666667,4637.53715,3392.7465680470004,0.0939,9245.865,4637.53715,9245.865
+A,batch,30,0,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,0,0.0,0.0,0,0,0.0,0.0
+A,batch,30,0,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,4575.558166666667,4637.53715,3392.7465680470004,0.0939,9245.865,4637.53715,9245.865
+A,batch,30,0,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2900.7420916666665,2807.13115,154.31255459959544,2752.3339,3126.5917,2807.13115,3126.5917
+A,batch,30,0,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,4575.558166666667,4637.53715,3392.7465680470004,0.0939,9245.865,4637.53715,9245.865
+A,batch,30,0,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,0,0.0,0.0,0,0,0.0,0.0
+A,batch,30,0,transaction_gas_used,gas,"transaction,clustered within run",3,12,7635073.0,7635132.0,333.8682374829927,7634598.0,7635510.0,7635132.0,7635490.2
+A,batch,30,0,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,12,28004.0,28004.0,0.0,28004.0,28004.0,28004.0,28004.0
+A,batch,30,0,transaction_event_bytes,bytes,"transaction,clustered within run",3,12,11712.0,11712.0,0.0,11712.0,11712.0,11712.0,11712.0
+A,batch,30,0,transaction_actual_batch_size,records,"transaction,clustered within run",3,12,30.0,30.0,0.0,30.0,30.0,30.0,30.0
+A,batch,30,0,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,12,2900.7420916666665,2807.13115,160.9501980006885,2752.3339,3126.5917,2807.13115,3121.0495149999997
+A,batch,30,0,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,5.8987875,5.26165,1.6848357934534186,4.2227,12.3413,5.26165,9.6623
+A,batch,30,0,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,202.76165166666667,195.8725,31.544927329347477,136.0583,291.7654,195.8725,258.44068
+A,batch,30,0,proof_bytes,sibling bytes,"proof,clustered within run",3,360,160.0,160.0,0.0,160.0,160.0,160.0,160.0
+A,batch,30,0,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,346.0,346.0,0.0,346.0,346.0,346.0,346.0
+A,batch,30,0,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,12,3.220875,3.24825,0.5934432516715862,2.3845,4.3813,3.24825,4.133855
+A,individual,1,0,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,36755676,36756552,1643.5619854450272,36753780,36756696,36756552.0,36756681.6
+A,individual,1,0,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,306297.3,306304.6,13.696349878698744,306281.5,306305.8,306304.6,306305.68
+A,individual,1,0,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,0.33330506676647154,0.3333649482760072,0.00015050622319680472,0.3331338363205272,0.3334164157028803,0.3333649482760072,0.33341126896019296
+A,individual,1,0,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.33330506676647154,0.3333649482760072,0.00015050622319680472,0.3331338363205272,0.3334164157028803,0.3333649482760072,0.33341126896019296
+A,individual,1,0,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,360.03057943333334,359.9658591,0.16261120359471323,359.9102934,360.2155858,359.9658591,360.19061313
+A,individual,1,0,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+A,individual,1,0,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,48,48,4.0,44,52,48.0,51.6
+A,individual,1,0,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,0,0,0.0,0,0,0.0,0.0
+A,individual,1,0,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,181474.9242936111,181399.20225,104072.58454485553,2726.4936,360178.7269,181399.20225,342293.79695
+A,individual,1,0,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,178507.31082722222,178501.84084999998,104073.44046287476,0.0656,357106.49,178501.84084999998,339290.82774000004
+A,individual,1,0,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,0,0.0,0.0,0,0,0.0,0.0
+A,individual,1,0,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,178507.31082722222,178501.84084999998,104073.44046287476,0.0656,357106.49,178501.84084999998,339290.82774000004
+A,individual,1,0,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2967.5998597222224,3032.0853500000003,135.32193584747915,2620.7743,3296.5261,3032.0853500000003,3063.9972300000004
+A,individual,1,0,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,178507.31082722222,178501.84084999998,104073.44046287476,0.0656,357106.49,178501.84084999998,339290.82774000004
+A,individual,1,0,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,0,0.0,0.0,0,0,0.0,0.0
+A,individual,1,0,transaction_gas_used,gas,"transaction,clustered within run",3,360,306297.3,306304.0,16.30486025596582,306256.0,306316.0,306304.0,306316.0
+A,individual,1,0,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,360,932.0,932.0,0.0,932.0,932.0,932.0,932.0
+A,individual,1,0,transaction_event_bytes,bytes,"transaction,clustered within run",3,360,352.0,352.0,0.0,352.0,352.0,352.0,352.0
+A,individual,1,0,transaction_actual_batch_size,records,"transaction,clustered within run",3,360,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+A,individual,1,0,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,360,2967.5998597222224,3032.0853500000003,135.32193584747915,2620.7743,3296.5261,3032.0853500000003,3063.9972300000004
+A,individual,1,0,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,5.042122777777778,4.898350000000001,1.116703392954581,3.7167,9.33,4.898350000000001,7.2671800000000015
+A,individual,1,0,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,186.120045,176.00495,30.380761519593165,136.429,298.67379999999997,176.00495,239.36518
+A,individual,1,0,proof_bytes,sibling bytes,"proof,clustered within run",3,360,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+A,individual,1,0,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,2.0,2.0,0.0,2.0,2.0,2.0,2.0
+B,batch,10,1,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,36061278.333333336,36061373,4094.820793799569,36057137,36065325,36061373.0,36064929.8
+B,batch,10,1,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,300510.65277777775,300511.44166666665,34.12350661499819,300476.14166666666,300544.375,300511.44166666665,300541.08166666667
+B,batch,10,1,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,0.9759329170594133,0.9759373758943136,0.000854845030114853,0.975075851333302,0.9767855239506245,0.9759373758943136,0.9767007091449934
+B,batch,10,1,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3253109723531378,0.3253124586314379,0.00028494834337163623,0.3250252837777673,0.32559517465020815,0.3253124586314379,0.32556690304833114
+B,batch,10,1,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,122.95933386666667,122.9587092,0.10770405862187493,122.85194349999999,123.0673489,122.9587092,123.05648493
+B,batch,10,1,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,batch,10,1,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,36,36,0.0,36,36,36.0,36.0
+B,batch,10,1,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3394218.6666666665,3350528,82870.2223318686,3342336,3489792,3350528.0,3475865.6
+B,batch,10,1,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,4230.551606666667,4062.1072999999997,914.6938397874192,2744.1168,6088.9596,4062.1072999999997,5918.761555
+B,batch,10,1,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,270.41618,250.9379,193.88617943852208,34.8268,843.6345,250.9379,553.33598
+B,batch,10,1,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,1615.3047286111114,1455.1031499999954,744.8424045015298,491.31410000000324,3230.2927,1455.1031499999954,3050.9595500000005
+B,batch,10,1,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,1885.720908611111,1690.1467,923.9845142890472,544.798,4036.994,1690.1467,3519.91791
+B,batch,10,1,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2320.2588141666665,2355.147,217.2299460881282,1917.5673,3473.3238,2355.147,2630.3348
+B,batch,10,1,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,1885.720908611111,1690.1467,923.9845142890472,544.798,4036.994,1690.1467,3519.91791
+B,batch,10,1,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,5.212915833333334,4.42765,4.746767582759312,-1.83,15.7433,4.42765,13.487405
+B,batch,10,1,transaction_gas_used,gas,"transaction,clustered within run",3,120,901531.9583333334,901672.0,106548.3156713104,653133.0,1148908.0,901672.0,1148743.6
+B,batch,10,1,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,120,2948.0,2948.0,399.0118887889908,2020.0,3876.0,2948.0,3876.0
+B,batch,10,1,transaction_event_bytes,bytes,"transaction,clustered within run",3,120,1344.0,1344.0,165.1083677747548,960.0,1728.0,1344.0,1728.0
+B,batch,10,1,transaction_actual_batch_size,records,"transaction,clustered within run",3,120,3.0,3.0,0.42996970774675736,2.0,4.0,3.0,4.0
+B,batch,10,1,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,120,2336.444655,2362.8259500000004,215.47333915429692,1917.5673,3473.3238,2362.8259500000004,2652.59311
+B,batch,10,1,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,5.033291666666667,4.6850000000000005,0.9525770421104998,3.9634,9.2583,4.6850000000000005,6.824665000000001
+B,batch,10,1,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,202.18732749999998,190.3271,34.54223803650428,136.1666,315.4226,190.3271,261.44584
+B,batch,10,1,proof_bytes,sibling bytes,"proof,clustered within run",3,360,62.044444444444444,64.0,7.675756591034909,32.0,64.0,64.0,64.0
+B,batch,10,1,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,134.78333333333333,139.0,16.550850149419023,70.0,139.0,139.0,139.0
+B,batch,10,1,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,120,0.5559183333333333,0.5413,0.13124517116900747,0.2912,1.2685,0.5413,0.8042400000000001
+B,batch,30,1,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,36063076.666666664,36063919,2645.0804020546016,36060113,36065198,36063919.0,36065070.1
+B,batch,30,1,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,300525.6388888889,300532.6583333333,22.042336683789582,300500.94166666665,300543.31666666665,300532.6583333333,300542.2508333333
+B,batch,30,1,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,0.974983631781318,0.9750602422688306,0.0009361159719107592,0.9740115646633299,0.9758790884117934,0.9750602422688306,0.9757972037974971
+B,batch,30,1,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.32499454392710597,0.32502008075627686,0.0003120386573035864,0.3246705215544433,0.3252930294705978,0.32502008075627686,0.3252657345991657
+B,batch,30,1,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,123.07906496666666,123.06931900000001,0.11818641463943051,122.9660533,123.2018226,123.06931900000001,123.18857224
+B,batch,30,1,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,batch,30,1,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,33.333333333333336,32,2.309401076758503,32,36,32.0,35.6
+B,batch,30,1,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3489792,3432448,113806.9011615728,3416064,3620864,3432448.0,3602022.4
+B,batch,30,1,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,4217.792571944445,4086.14335,904.1917796240924,2770.8468,6836.9038,4086.14335,5865.444485
+B,batch,30,1,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,271.8567566666667,250.5879,195.36010516220006,34.4595,961.4009,250.5879,597.4046950000002
+B,batch,30,1,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,1603.9655572222223,1499.1072999999997,724.2680995396074,481.450499999999,4074.2181,1499.1072999999997,2758.1206550000024
+B,batch,30,1,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,1875.8223138888889,1759.69825,904.2342566594973,524.996,4730.6348,1759.69825,3407.1630900000005
+B,batch,30,1,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2319.8278983333335,2364.39225,245.39155377460992,1779.957,3598.7345,2364.39225,2683.10908
+B,batch,30,1,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,1875.8223138888889,1759.69825,904.2342566594973,524.996,4730.6348,1759.69825,3407.1630900000005
+B,batch,30,1,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,5.606618055555556,5.445600000000001,5.08861090631939,-1.5369,17.8033,5.445600000000001,13.578715
+B,batch,30,1,transaction_gas_used,gas,"transaction,clustered within run",3,120,901576.9166666666,901684.0,101590.32227303552,653193.0,1148884.0,901684.0,1148824.0
+B,batch,30,1,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,120,2948.0,2948.0,380.4429086245255,2020.0,3876.0,2948.0,3876.0
+B,batch,30,1,transaction_event_bytes,bytes,"transaction,clustered within run",3,120,1344.0,1344.0,157.42465184463126,960.0,1728.0,1344.0,1728.0
+B,batch,30,1,transaction_actual_batch_size,records,"transaction,clustered within run",3,120,3.0,3.0,0.4099600308453939,2.0,4.0,3.0,4.0
+B,batch,30,1,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,120,2338.4851425,2365.33875,256.74534315796126,1779.957,3598.7345,2365.33875,2697.08356
+B,batch,30,1,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,7.390783611111111,4.6808499999999995,4.690810721779121,3.9475,35.4729,4.6808499999999995,15.644325000000004
+B,batch,30,1,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,213.31763555555554,192.30214999999998,65.5987955310939,135.7465,672.0843,192.30214999999998,304.74086
+B,batch,30,1,proof_bytes,sibling bytes,"proof,clustered within run",3,360,62.22222222222222,64.0,7.340167322977713,32.0,64.0,64.0,64.0
+B,batch,30,1,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,135.16666666666666,139.0,15.827235790170695,70.0,139.0,139.0,139.0
+B,batch,30,1,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,120,0.590545,0.5473,0.2325355944019443,0.2727,1.8746,0.5473,0.9947199999999999
+B,individual,1,1,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,36754688,36753732,1760.7861880421483,36753612,36756720,36753732.0,36756421.2
+B,individual,1,1,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,306289.06666666665,306281.1,14.673218233698005,306280.1,306306.0,306281.1,306303.51
+B,individual,1,1,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3334077271434977,0.3334102780351402,7.53452800393638e-05,0.33333113881074417,0.3334817645846088,0.3334102780351402,0.33347461592966193
+B,individual,1,1,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3334077271434977,0.3334102780351402,7.53452800393638e-05,0.33333113881074417,0.3334817645846088,0.3334102780351402,0.33347461592966193
+B,individual,1,1,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,359.91968486666667,359.9169189,0.08133752998319313,359.83976559999996,360.0023701,359.9169189,359.99382498
+B,individual,1,1,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,individual,1,1,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,68,68,0.0,68,68,68.0,68.0
+B,individual,1,1,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3547136,3489792,113806.9011615728,3473408,3678208,3489792.0,3659366.4
+B,individual,1,1,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,121943.55134194445,121911.15685,69380.9415215883,2717.2045,240992.0059,121911.15685,229275.652475
+B,individual,1,1,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,0.12571722222222223,0.121,0.02847552402653158,0.0796,0.4015,0.121,0.16484500000000002
+B,individual,1,1,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,119082.33494055555,119121.28769999999,69379.58241498558,122.582,238327.74709999998,119121.28769999999,226316.87157000002
+B,individual,1,1,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,119082.46065777777,119121.40455,69379.58093864328,122.6906,238327.8603,119121.40455,226316.97645000002
+B,individual,1,1,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2861.080565,2926.94485,136.15966116470284,2588.0675,3157.0502,2926.94485,2995.0013550000003
+B,individual,1,1,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,119082.46065777777,119121.40455,69379.58093864328,122.6906,238327.8603,119121.40455,226316.97645000002
+B,individual,1,1,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,5.9773322222222225,5.7842,4.145348677676697,-1.6819,17.804,5.7842,13.016110000000001
+B,individual,1,1,transaction_gas_used,gas,"transaction,clustered within run",3,360,306289.06666666665,306292.0,16.472683558581764,306232.0,306316.0,306292.0,306316.0
+B,individual,1,1,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,360,932.0,932.0,0.0,932.0,932.0,932.0,932.0
+B,individual,1,1,transaction_event_bytes,bytes,"transaction,clustered within run",3,360,352.0,352.0,0.0,352.0,352.0,352.0,352.0
+B,individual,1,1,transaction_actual_batch_size,records,"transaction,clustered within run",3,360,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+B,individual,1,1,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,360,2861.080565,2926.94485,136.15966116470284,2588.0675,3157.0502,2926.94485,2995.0013550000003
+B,individual,1,1,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,4.1770575,4.03165,0.4364772809938865,3.6969,6.2806,4.03165,4.9809600000000005
+B,individual,1,1,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,174.61437416666666,170.64145,20.601704913264594,126.47609999999999,247.52349999999998,170.64145,215.99048499999998
+B,individual,1,1,proof_bytes,sibling bytes,"proof,clustered within run",3,360,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,individual,1,1,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,2.0,2.0,0.0,2.0,2.0,2.0,2.0
+B,batch,10,10,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,31678436,31680192,3240.940604207365,31674696,31680420,31680192.0,31680397.2
+B,batch,10,10,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,263986.9666666667,264001.6,27.007838368395117,263955.8,264003.5,264001.6,264003.31
+B,batch,10,10,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,1.6998370925601136,1.6729396792879836,0.11166252006107824,1.6040799602687572,1.8224916381235998,1.6729396792879836,1.8075364422400382
+B,batch,10,10,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.16998370925601136,0.16729396792879836,0.01116625200610782,0.16040799602687572,0.18224916381235998,0.16729396792879836,0.1807536442240038
+B,batch,10,10,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,70.7943946,71.73002199999999,4.555300905483394,65.8439235,74.8092383,71.73002199999999,74.50131667000001
+B,batch,10,10,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,batch,10,10,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,28,28,0.0,28,28,28.0,28.0
+B,batch,10,10,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3123882.6666666665,3088384,91344.77958445865,3055616,3227648,3088384.0,3213721.6
+B,batch,10,10,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,32936.68990055555,33045.019799999995,16977.504091144492,4923.011,63801.9314,33045.019799999995,59931.796445
+B,batch,10,10,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,1224.1096358333334,1166.5478,818.0545767668376,37.973,4446.8694,1166.5478,2592.74206
+B,batch,10,10,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,28451.518289722222,29847.0187,16993.145799349903,1032.6598,60055.980500000005,29847.0187,55217.26781
+B,batch,10,10,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,29675.627925555556,30866.201699999998,16974.09464496064,2269.106,61017.0691,30866.201699999998,56345.234545
+B,batch,10,10,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,3233.683002777778,3528.04665,729.8768842031163,996.1507,4197.7443,3528.04665,4043.8218
+B,batch,10,10,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,29675.627925555556,30866.201699999998,16974.09464496064,2269.106,61017.0691,30866.201699999998,56345.234545
+B,batch,10,10,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,5.482571666666667,4.676,4.611569256650991,-1.3781,15.4184,4.676,13.799710000000001
+B,batch,10,10,transaction_gas_used,gas,"transaction,clustered within run",3,36,2639869.6666666665,2640006.0,226.96280374923614,2639514.0,2640102.0,2640006.0,2640078.0
+B,batch,10,10,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,36,9444.0,9444.0,0.0,9444.0,9444.0,9444.0,9444.0
+B,batch,10,10,transaction_event_bytes,bytes,"transaction,clustered within run",3,36,4032.0,4032.0,0.0,4032.0,4032.0,4032.0,4032.0
+B,batch,10,10,transaction_actual_batch_size,records,"transaction,clustered within run",3,36,10.0,10.0,0.0,10.0,10.0,10.0,10.0
+B,batch,10,10,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,36,3233.683002777778,3528.04665,739.2014523945296,996.1507,4197.7443,3528.04665,3912.936675
+B,batch,10,10,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,8.091379444444444,7.2908,3.714848699464159,4.177,28.8771,7.2908,13.404420000000002
+B,batch,10,10,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,262.67759,242.84375,78.20460414230415,142.5546,455.5021,242.84375,386.68616000000003
+B,batch,10,10,proof_bytes,sibling bytes,"proof,clustered within run",3,360,128.0,128.0,0.0,128.0,128.0,128.0,128.0
+B,batch,10,10,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,277.0,277.0,0.0,277.0,277.0,277.0,277.0
+B,batch,10,10,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,36,2.0464333333333333,1.661,1.0952392878792678,1.091,5.3941,1.661,5.0257000000000005
+B,batch,30,10,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,30679211,30678387,1628.6583435453858,30678159,30681087,30678387.0,30680817.0
+B,batch,30,10,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,255660.09166666667,255653.225,13.572152862876335,255651.325,255675.725,255653.225,255673.475
+B,batch,30,10,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,2.6480204041438093,2.54382146372212,0.42439680906868266,2.2854277148448223,3.114812033864486,2.54382146372212,3.057712976850249
+B,batch,30,10,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.11033418350599207,0.10599256098842168,0.01768320037786178,0.09522615478520094,0.1297838347443536,0.10599256098842168,0.1274047073687604
+B,batch,30,10,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,46.0684347,47.1731219,7.05565215705455,38.525599199999995,52.506583,47.1731219,51.973236889999995
+B,batch,30,10,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,batch,30,10,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,21.333333333333332,20,2.309401076758503,20,24,20.0,23.6
+B,batch,30,10,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3096576,3153920,106496.0,2973696,3162112,3153920.0,3161292.8
+B,batch,30,10,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,22842.74262138889,21403.329700000002,9134.030486644235,6641.1687,41406.8172,21403.329700000002,38213.84005
+B,batch,30,10,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,3377.9305019444446,3148.02055,2302.537635354883,36.6593,9257.5843,3148.02055,7690.062350000001
+B,batch,30,10,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,16838.380309444445,15578.03035,9272.008443256573,2118.8039,38095.4366,15578.03035,31628.393975000003
+B,batch,30,10,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,20216.31081138889,18526.002800000002,9333.55498272753,4435.9833,38957.4692,18526.002800000002,35425.85465
+B,batch,30,10,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2598.1883416666665,2602.40535,648.7134808687463,995.6587,4367.4139,2602.40535,4367.4139
+B,batch,30,10,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,20216.31081138889,18526.002800000002,9333.55498272753,4435.9833,38957.4692,18526.002800000002,35425.85465
+B,batch,30,10,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,5.157400277777778,3.9261,5.358008908835324,-1.5276,47.3888,3.9261,14.163255
+B,batch,30,10,transaction_gas_used,gas,"transaction,clustered within run",3,15,6135842.2,7634634.0,2137715.232069283,2391916.0,7635438.0,7634634.0,7635404.4
+B,batch,30,10,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,15,22436.0,28004.0,7944.3366350771275,8516.0,28004.0,28004.0,28004.0
+B,batch,30,10,transaction_event_bytes,bytes,"transaction,clustered within run",3,15,9408.0,11712.0,3287.3117110663975,3648.0,11712.0,11712.0,11712.0
+B,batch,30,10,transaction_actual_batch_size,records,"transaction,clustered within run",3,15,24.0,30.0,8.560707580902077,9.0,30.0,30.0,30.0
+B,batch,30,10,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,15,2586.3923866666664,2581.4513,779.6063654995365,995.6587,4367.4139,2581.4513,3809.219199999999
+B,batch,30,10,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,7.784681666666667,6.3891,3.2595129396988236,4.1664,18.7771,6.3891,13.902375
+B,batch,30,10,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,272.64652916666665,251.67499999999998,86.08247906798898,140.1368,519.1868,251.67499999999998,425.515335
+B,batch,30,10,proof_bytes,sibling bytes,"proof,clustered within run",3,360,157.6,160.0,8.44025372890866,128.0,160.0,160.0,160.0
+B,batch,30,10,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,340.825,346.0,18.1992971029593,277.0,346.0,346.0,346.0
+B,batch,30,10,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,15,3.57328,3.7118,1.533143099369024,1.1208,6.2091,3.7118,5.784129999999999
+B,individual,1,10,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,36756108,36756456,720.0999930565199,36755280,36756588,36756456.0,36756574.8
+B,individual,1,10,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,306300.9,306303.8,6.000833275475946,306294.0,306304.9,306303.8,306304.79000000004
+B,individual,1,10,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3333887910186579,0.3333815088134764,6.505648217216099e-05,0.33332768204025737,0.3334571822022401,0.3333815088134764,0.3334496148633637
+B,individual,1,10,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.3333887910186579,0.3333815088134764,6.505648217216099e-05,0.33332768204025737,0.3334571822022401,0.3333815088134764,0.3334496148633637
+B,individual,1,10,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,359.94012480000004,359.947978,0.07023535812375291,359.8662929,360.00610350000005,359.947978,360.00029095
+B,individual,1,10,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,individual,1,10,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,68,68,4.0,64,72,68.0,71.6
+B,individual,1,10,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3691861.3333333335,3694592,53300.48695212205,3637248,3743744,3694592.0,3738828.8
+B,individual,1,10,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,175503.8463013889,175564.72675,100586.56391200208,2827.376,348098.9285,175564.72675,330834.358055
+B,individual,1,10,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,0.16382944444444444,0.11860000000000001,0.08335198393150123,0.0812,0.724,0.11860000000000001,0.3168
+B,individual,1,10,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,172671.18232416667,172622.0588,100587.06536617412,120.9577,345400.9715,172622.0588,328041.15671
+B,individual,1,10,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,172671.3461536111,172622.2544,100587.06916238452,121.0679,345401.079,172622.2544,328041.85064
+B,individual,1,10,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2832.4869969444444,2860.8571,135.70464748687974,2446.8338,3097.746,2860.8571,3010.7686949999998
+B,individual,1,10,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,172671.3461536111,172622.2544,100587.06916238452,121.0679,345401.079,172622.2544,328041.85064
+B,individual,1,10,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,6.4071380555555555,6.75125,3.98385691251023,-0.9939,15.9149,6.75125,13.64329
+B,individual,1,10,transaction_gas_used,gas,"transaction,clustered within run",3,360,306300.9,306304.0,12.296748670081584,306244.0,306316.0,306304.0,306316.0
+B,individual,1,10,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,360,932.0,932.0,0.0,932.0,932.0,932.0,932.0
+B,individual,1,10,transaction_event_bytes,bytes,"transaction,clustered within run",3,360,352.0,352.0,0.0,352.0,352.0,352.0,352.0
+B,individual,1,10,transaction_actual_batch_size,records,"transaction,clustered within run",3,360,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+B,individual,1,10,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,360,2832.4869969444444,2860.8571,135.70464748687974,2446.8338,3097.746,2860.8571,3010.7686949999998
+B,individual,1,10,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,6.2863,4.2293,3.369865645553362,3.6522,25.8394,4.2293,11.967315000000001
+B,individual,1,10,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,222.75878083333333,174.2942,87.88452008459258,123.0137,462.3057,174.2942,378.225315
+B,individual,1,10,proof_bytes,sibling bytes,"proof,clustered within run",3,360,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,individual,1,10,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,2.0,2.0,0.0,2.0,2.0,2.0,2.0
+B,batch,10,5,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,31678148,31677660,983.4388643937151,31677504,31679280,31677660.0,31679118.0
+B,batch,10,5,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,263984.56666666665,263980.5,8.195323869943815,263979.2,263994.0,263980.5,263992.65
+B,batch,10,5,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,2.5114643026411,2.844807392979247,0.7981763975380093,1.6006507349523904,3.088934779991663,2.844807392979247,3.064522041290421
+B,batch,10,5,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.25114643026411,0.28448073929792467,0.07981763975380092,0.16006507349523905,0.3088934779991663,0.28448073929792467,0.3064522041290421
+B,batch,10,5,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,51.99999016666667,42.1821176,19.961904106850056,38.8483437,74.9695092,42.1821176,71.69077004
+B,batch,10,5,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,batch,10,5,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,25.333333333333332,28,4.618802153517006,20,28,28.0,28.0
+B,batch,10,5,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3099306.6666666665,3145728,148890.2103609681,2932736,3219456,3145728.0,3212083.2
+B,batch,10,5,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,17635.052993333335,14023.58075,12354.359395925618,4120.9023,52966.7947,14023.58075,47268.718775
+B,batch,10,5,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,1123.6594852777778,1057.30615,755.3529349300948,39.2151,3140.5701,1057.30615,2632.516125
+B,batch,10,5,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,14722.854896944444,12099.69505,11723.903119982286,1863.4892999999997,48233.0935,12099.69505,43145.35290500001
+B,batch,10,5,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,15846.514382222222,12959.9565,11927.157091743302,1906.1884,50109.9591,12959.9565,44423.092675
+B,batch,10,5,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,1766.1418805555556,1014.34825,963.868071784747,949.9488,3933.5203,1014.34825,3679.5212
+B,batch,10,5,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,15846.514382222222,12959.9565,11927.157091743302,1906.1884,50109.9591,12959.9565,44423.092675
+B,batch,10,5,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,7.003051111111111,8.306799999999999,4.854082888985971,-1.6217,33.472,8.306799999999999,12.776135
+B,batch,10,5,transaction_gas_used,gas,"transaction,clustered within run",3,36,2639845.6666666665,2639814.0,75.358950553809,2639742.0,2639994.0,2639814.0,2639982.0
+B,batch,10,5,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,36,9444.0,9444.0,0.0,9444.0,9444.0,9444.0,9444.0
+B,batch,10,5,transaction_event_bytes,bytes,"transaction,clustered within run",3,36,4032.0,4032.0,0.0,4032.0,4032.0,4032.0,4032.0
+B,batch,10,5,transaction_actual_batch_size,records,"transaction,clustered within run",3,36,10.0,10.0,0.0,10.0,10.0,10.0,10.0
+B,batch,10,5,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,36,1766.1418805555556,1014.34825,976.1820027468101,949.9488,3933.5203,1014.34825,3361.79705
+B,batch,10,5,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,7.6927988888888885,5.08765,4.671902875297223,4.1144,45.5669,5.08765,15.820840000000002
+B,batch,10,5,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,272.3048261111111,201.92534999999998,118.85666631782775,148.804,653.0131,201.92534999999998,493.53658
+B,batch,10,5,proof_bytes,sibling bytes,"proof,clustered within run",3,360,128.0,128.0,0.0,128.0,128.0,128.0,128.0
+B,batch,10,5,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,277.0,277.0,0.0,277.0,277.0,277.0,277.0
+B,batch,10,5,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,36,1.9275222222222221,1.52335,1.1922349735113007,0.9632,6.2658,1.52335,4.232075
+B,batch,30,5,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,30675893.666666668,30675288,2095.2174906995533,30674168,30678225,30675288.0,30677931.3
+B,batch,30,5,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,255632.44722222222,255627.4,17.46014575582486,255618.06666666668,255651.875,255627.4,255649.4275
+B,batch,30,5,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,2.667800084603008,3.0484692511766807,0.6690933870593794,1.8952248295818177,3.0597061730505253,3.0484692511766807,3.0585824808631408
+B,batch,30,5,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.11115833685845866,0.12701955213236168,0.027878891127474142,0.07896770123257574,0.12748775721043856,0.12701955213236168,0.12744093670263087
+B,batch,30,5,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,47.3001656,39.3640185,13.871196417797533,39.2194522,63.3170261,39.3640185,60.921725339999995
+B,batch,30,5,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,batch,30,5,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,21.333333333333332,20,2.309401076758503,20,24,20.0,23.6
+B,batch,30,5,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3192149.3333333335,3162112,97733.455425117,3112960,3301376,3162112.0,3287449.6
+B,batch,30,5,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,18294.19768222222,16157.4636,10199.356002546616,4119.6575,43095.7562,16157.4636,40122.67067000001
+B,batch,30,5,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,3165.568908333333,2859.4233,2268.5488664799364,38.2239,9741.8978,2859.4233,7727.178845000002
+B,batch,30,5,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,11754.3422625,9313.5804,8815.853844057661,2093.2562,37147.2788,9313.5804,34914.38438
+B,batch,30,5,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,14919.911170833333,12711.91135,9568.722682083166,2156.4498,40799.9642,12711.91135,37228.469175
+B,batch,30,5,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,3349.8870133333335,3047.3237,1231.4362479994156,1450.4692,5523.7586,3047.3237,5523.7586
+B,batch,30,5,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,14919.911170833333,12711.91135,9568.722682083166,2156.4498,40799.9642,12711.91135,37228.469175
+B,batch,30,5,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,5.675550833333333,6.02665,5.631750659279949,-1.7472,47.335,6.02665,13.338750000000005
+B,batch,30,5,transaction_gas_used,gas,"transaction,clustered within run",3,15,6135178.733333333,7384607.0,1969538.7428780107,2639838.0,7635474.0,7384607.0,7635440.4
+B,batch,30,5,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,15,22436.0,27076.0,7315.492757546431,9444.0,28004.0,27076.0,28004.0
+B,batch,30,5,transaction_event_bytes,bytes,"transaction,clustered within run",3,15,9408.0,11328.0,3027.100451398523,4032.0,11712.0,11328.0,11712.0
+B,batch,30,5,transaction_actual_batch_size,records,"transaction,clustered within run",3,15,24.0,29.0,7.883074092183654,10.0,30.0,29.0,30.0
+B,batch,30,5,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,15,3147.81794,3028.4026,1245.4644027845234,1450.4692,5523.7586,3028.4026,5360.29887
+B,batch,30,5,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,7.6276769444444446,5.6901,3.825591075389068,4.1761,29.3593,5.6901,13.963750000000001
+B,batch,30,5,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,252.2887888888889,200.165,92.3280813715528,135.3725,490.9964,200.165,408.50863499999997
+B,batch,30,5,proof_bytes,sibling bytes,"proof,clustered within run",3,360,157.15555555555557,160.0,9.119340140218767,128.0,160.0,160.0,160.0
+B,batch,30,5,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,339.8666666666667,346.0,19.66357717734672,277.0,346.0,346.0,346.0
+B,batch,30,5,tree_and_all_proofs_generation_ms,ms,"batch,clustered within run",3,15,3.3961266666666665,2.9335,1.6493069594168794,1.3067,6.4688,2.9335,6.191949999999999
+B,individual,1,5,total_gas,gas,"experimental run,paired repetition;shared host/ledger",3,3,36756212,36756768,994.3600957399689,36755064,36756804,36756768.0,36756800.4
+B,individual,1,5,gas_per_accepted_record,gas/record,"experimental run,paired repetition;shared host/ledger",3,3,306301.76666666666,306306.4,8.286334131169662,306292.2,306306.7,306306.4,306306.67000000004
+B,individual,1,5,records_per_second,record/s,"experimental run,paired repetition;shared host/ledger",3,3,0.33324637014538605,0.33317417723199855,0.00015464089516784303,0.3331410277675937,0.33342390543656586,0.33317417723199855,0.33339893261610914
+B,individual,1,5,transactions_per_second,transaction/s,"experimental run,paired repetition;shared host/ledger",3,3,0.33324637014538605,0.33317417723199855,0.00015464089516784303,0.3331410277675937,0.33342390543656586,0.33317417723199855,0.33339893261610914
+B,individual,1,5,elapsed_s,s,"experimental run,paired repetition;shared host/ledger",3,3,360.09399643333336,360.17197070000003,0.16705691562162095,359.9022087,360.2078099,360.17197070000003,360.20422598
+B,individual,1,5,failure_rate,fraction,"experimental run,paired repetition;shared host/ledger",3,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,individual,1,5,validator_bgn_data_delta_kib,"KiB physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,11250.666666666666,72,19365.482832434966,68,33612,72.0,30257.999999999996
+B,individual,1,5,database_delta_bytes,"bytes physical allocation,includes warmup","experimental run,paired repetition;shared host/ledger",3,3,3858432,3915776,106496.0,3735552,3923968,3915776.0,3923148.8
+B,individual,1,5,end_to_end_ms,ms,"record,clustered within run;not independent repetitions",3,360,169657.71920666666,169690.18300000002,97126.5009102934,2915.8004,336398.2946,169690.18300000002,319582.976375
+B,individual,1,5,batch_waiting_ms,ms,"record,clustered within run;not independent repetitions",3,360,0.1624327777777778,0.12325,0.07587005885527287,0.0821,0.5323,0.12325,0.30360000000000004
+B,individual,1,5,staging_and_admission_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,166829.98506055557,166862.5589,97129.31491336305,124.1783,333459.41390000004,166862.5589,316896.06223000004
+B,individual,1,5,total_pre_anchor_wait_ms,ms,"record,clustered within run;not independent repetitions",3,360,166830.14749333332,166862.71039999998,97129.31860320114,124.3078,333459.5212,166862.71039999998,316896.19354500005
+B,individual,1,5,confirmation_latency_ms,ms,"record,clustered within run;not independent repetitions",3,360,2827.5582744444446,2801.5975,134.05891235714583,2471.6446,3075.9338,2801.5975,2998.563965
+B,individual,1,5,arrival_to_flush_ms,ms,"record,clustered within run;not independent repetitions",3,360,166830.14749333332,166862.71039999998,97129.31860320114,124.3078,333459.5212,166862.71039999998,316896.19354500005
+B,individual,1,5,arrival_lateness_ms,ms,"record,clustered within run;not independent repetitions",3,360,6.7539325,7.5073,3.6061154681393135,-1.1211,20.8622,7.5073,12.097705000000001
+B,individual,1,5,transaction_gas_used,gas,"transaction,clustered within run",3,360,306301.76666666666,306304.0,12.675113246899494,306244.0,306316.0,306304.0,306316.0
+B,individual,1,5,transaction_calldata_bytes,bytes,"transaction,clustered within run",3,360,932.0,932.0,0.0,932.0,932.0,932.0,932.0
+B,individual,1,5,transaction_event_bytes,bytes,"transaction,clustered within run",3,360,352.0,352.0,0.0,352.0,352.0,352.0,352.0
+B,individual,1,5,transaction_actual_batch_size,records,"transaction,clustered within run",3,360,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+B,individual,1,5,transaction_confirmation_latency_ms,ms,"transaction,clustered within run",3,360,2827.5582744444446,2801.5975,134.05891235714583,2471.6446,3075.9338,2801.5975,2998.563965
+B,individual,1,5,typescript_verification_ms,ms offline,"proof,clustered within run",3,360,6.590861111111111,6.122450000000001,2.5020476227604935,3.6715,13.7386,6.122450000000001,10.4917
+B,individual,1,5,python_online_verification_ns,ms online RPC,"proof,clustered within run",3,360,224.58484583333333,182.4384,83.16872536519972,131.3982,473.01279999999997,182.4384,364.473825
+B,individual,1,5,proof_bytes,sibling bytes,"proof,clustered within run",3,360,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B,individual,1,5,proof_json_bytes,JSON bytes,"proof,clustered within run",3,360,2.0,2.0,0.0,2.0,2.0,2.0,2.0
+B,batch,10,1,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,120,1767.800985,1823.0383,236.8458951579767,1291.8204,2952.368,1823.0383,2109.18617
+B,batch,30,1,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,120,1759.058435,1847.4991,292.5127424232961,976.7162,3068.0223,1847.4991,2166.72387
+B,individual,1,1,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,360,2338.538198333333,2410.3956,134.92366493741628,2079.9298,2512.6536,2410.3956,2468.535375
+B,batch,10,10,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,36,2409.5045444444445,2801.4046,790.1696774205647,382.3789,3361.4169,2801.4046,3117.362575
+B,batch,30,10,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,15,1397.5012933333333,1332.6519,777.0645833336538,371.3728,2947.8909,1332.6519,2886.90256
+B,individual,1,10,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,360,2227.0072505555554,2251.2806,210.08895754089133,1650.4871,2501.2412,2251.2806,2467.331945
+B,batch,10,5,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,36,982.8228083333333,387.8551,786.7214790579629,350.6643,3073.2207,387.8551,2220.192325
+B,batch,30,5,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,15,2039.6322866666667,2085.999,850.312878394174,688.195,3488.8432,2085.999,3410.45055
+B,individual,1,5,backend_broadcast_to_receipt_recording_ms,ms,"transaction,clustered within run;backend monotonic boundary",3,360,2217.2532930555553,2166.16475,214.94939752100683,1650.2531,2484.204,2166.16475,2467.91197

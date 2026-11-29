@@ -1,0 +1,154 @@
+[
+  {
+    "path": "versions/historical/backend/src/app.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "080371e15edf7589fd19f21f617459045be5439f63fe556e731977f82a1d7c5c",
+    "afterSHA256": "080371e15edf7589fd19f21f617459045be5439f63fe556e731977f82a1d7c5c"
+  },
+  {
+    "path": "versions/historical/backend/src/application-api.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "13a31d9e182dc85c46f3e10071960335ec48d31a7f3c322abc5c5e5676279b21",
+    "afterSHA256": "78aa5a5a1f9ef05179cafb5c4669e516f451bb5725b3106e55b25828da63c5ec"
+  },
+  {
+    "path": "versions/historical/backend/src/batch-worker.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "20a841354dc592b9660c396e80074eb3ce1426c23f8f790eb6d7c3120ce9bd8c",
+    "afterSHA256": "a5b9d8fe417f1e17a5b6b639662ab838b6cfc2814d5a229556d31ef6c477d3aa"
+  },
+  {
+    "path": "versions/historical/backend/src/chain.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "e1f6b8ec94acdf680c82c533f4d4c8cadbb824f6ea509e39ccd39fca3373baac",
+    "afterSHA256": "96be74a719a5c0c9b307b48797b962f072e5bbb0871fc4089b88609f294c0fe4"
+  },
+  {
+    "path": "versions/historical/backend/src/frontend-contract.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "7fa68638e13ad1ee61645e8e2acfd81a81ecb4faf6c9fda816729928ee0dc1e4",
+    "afterSHA256": "7fa68638e13ad1ee61645e8e2acfd81a81ecb4faf6c9fda816729928ee0dc1e4"
+  },
+  {
+    "path": "versions/historical/backend/src/frontend-read.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "5077e5cbe0d36d33256ce5094bf4333e9b666ee2c1a38e7bb5570014ce36f63b",
+    "afterSHA256": "712f988a211df2ed6ee98b63db9844b98083541074aaa8897c69e2eb34977039"
+  },
+  {
+    "path": "versions/historical/backend/src/openapi.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "f4f2561dcf743f3b5e90ddc87be529db475c10a2cd9aea20c2a2f460c59899ba",
+    "afterSHA256": "f4f2561dcf743f3b5e90ddc87be529db475c10a2cd9aea20c2a2f460c59899ba"
+  },
+  {
+    "path": "versions/historical/backend/src/repositories.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "5dc8a79d2ae832b13ca6ecd0b6c80d059dc61182537c8ca60fc448c877aac4fc",
+    "afterSHA256": "9b6b4ba93f774eca0f5b11abdd82bcee644db849e9e75dca03da46fd0d387776"
+  },
+  {
+    "path": "versions/historical/backend/src/research-archive.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "afterSHA256": "f34406aacde6a11fd1dd754d53a8901277edb96a9def32acd74171ad41471a15"
+  },
+  {
+    "path": "versions/historical/backend/src/routes.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "82820523ce5960024b2e69ec9b13449aae622141c1b5f6dfd22cf4b54e584ec0",
+    "afterSHA256": "63ece875f1ccf18141afd8dccb1c9bfbe0f878d21e37c0306f683ee0dc15e703"
+  },
+  {
+    "path": "versions/historical/backend/src/rpc-auth.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "bccdd72a7c3f88ca5a6d7f7239f6b8a8eed72d20e359a1c13b5ecdee633f7886",
+    "afterSHA256": "c6da38afcb1ae3fe860ef7b7cd53ff25f15c5edaa852e9ecfdf2463d3864f209"
+  },
+  {
+    "path": "versions/historical/backend/src/security.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "96fc5468ba7a54c861cb3c7b13a54eacbb43143ba5af070f5fca3a1e5bd71f75",
+    "afterSHA256": "b7e8cbef14d15a353c8b73dfa0b3f5e3ed5111320ea103c3b0ab4ba96674ba55"
+  },
+  {
+    "path": "versions/historical/backend/src/server.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "6ae1f55fc2f8afc294160cba3054b591e880f3d30e1b3ea1eac44711e8b7ac3b",
+    "afterSHA256": "6ae1f55fc2f8afc294160cba3054b591e880f3d30e1b3ea1eac44711e8b7ac3b"
+  },
+  {
+    "path": "versions/historical/backend/src/storage.ts",
+    "reason": "Historical application packaging with Phase12A read-only archive; not substituted for frozen main source",
+    "beforeSHA256": "10dff5e171a81c25cf7aaf313e2c3cc459ce125d498f84e22001fb752f7c2c26",
+    "afterSHA256": "bf09167bea370c6701aae5d2b9651139b6dec5bdfb77427eeffbaf84124e6c9a"
+  },
+  {
+    "path": "versions/historical/backend/src/server.ts",
+    "reason": "Resolve generated node identities via explicit environment, no private-workspace dependency",
+    "beforeSHA256": "6ae1f55fc2f8afc294160cba3054b591e880f3d30e1b3ea1eac44711e8b7ac3b",
+    "afterSHA256": "6ae1f55fc2f8afc294160cba3054b591e880f3d30e1b3ea1eac44711e8b7ac3b"
+  },
+  {
+    "path": "versions/historical/backend/src/application-api.ts",
+    "reason": "Configurable RPC base per isolated publication network",
+    "beforeSHA256": "78aa5a5a1f9ef05179cafb5c4669e516f451bb5725b3106e55b25828da63c5ec",
+    "afterSHA256": "bc016e68b65c615935e513c559a7ccc95d34f19a62a6c7ff0bd96fcdd1a7c4c2"
+  },
+  {
+    "path": "versions/historical/frontend/vite.config.ts",
+    "reason": "Publication ports and explicit private-file denial; same-origin authentication retained",
+    "beforeSHA256": "ed2acd22803a3acbe45bc14cd6874c2a3b26c67b676c68d3849faa5e4daa6a8c",
+    "afterSHA256": "367fb2e5b8a31850ce84fef17619cf26239d159398bb73de9833ab646697d561"
+  },
+  {
+    "path": "versions/historical/backend/src/openapi.ts",
+    "reason": "OpenAPI points to publication API",
+    "beforeSHA256": "f4f2561dcf743f3b5e90ddc87be529db475c10a2cd9aea20c2a2f460c59899ba",
+    "afterSHA256": "c0a3a9956108e08c9e0be2d6807f615dba5a7becb12e362a8b9b4a6fb3360924"
+  },
+  {
+    "path": "versions/demo/backend/src/server.ts",
+    "reason": "Resolve generated node identities via explicit environment, no private-workspace dependency",
+    "beforeSHA256": "e958f2d3c59e948f4e9fa4b02f3b4307ab40981f799282c4bd18d22178d3256e",
+    "afterSHA256": "06e532d296d2c4544b111f0afe28fb9851a310d58523590f8b75109358ca6361"
+  },
+  {
+    "path": "versions/demo/backend/src/application-api.ts",
+    "reason": "Configurable RPC base per isolated publication network",
+    "beforeSHA256": "7b43035ae610c47d4c3566d6a1dada24ebdaaaa85720802fdbd6c8a8f05f2317",
+    "afterSHA256": "a1576a8e0abb6b6e5a02d07266116e728d2220e7ba811939c28087459fc6411b"
+  },
+  {
+    "path": "versions/demo/backend/src/demo-proposals.ts",
+    "reason": "Observer endpoint and identities resolved from isolated runtime",
+    "beforeSHA256": "fbc744b3ce7d2458011d34179ca3c773ee8135dcd5547b4c696e79833e2a6ab6",
+    "afterSHA256": "4899a45462cc94689b920fe48dd20187fe4ce5a3d5c41bfaa32e056549516467"
+  },
+  {
+    "path": "versions/demo/frontend/vite.config.ts",
+    "reason": "Publication ports and explicit private-file denial; same-origin authentication retained",
+    "beforeSHA256": "3b559d3b300076cf65b807b61a0a6657f1f73b03ab9d764433c27024dcfd2674",
+    "afterSHA256": "7c3a20d3fabeb5ea8b3189f3010a518c7646f3448fbcbd14b9ba2968441d3944"
+  },
+  {
+    "path": "versions/demo/backend/src/openapi.ts",
+    "reason": "OpenAPI points to publication API",
+    "beforeSHA256": "7907aa715700bc8ee67e8b5981ba732f239fe26db830f7e077fe621ffc62d830",
+    "afterSHA256": "b11cf7d185adbcf1b75895b9eb3bb02f4d87b8fa1649a5a12b3f0f75b1f97a1c"
+  },
+  {
+    "path": "scripts/bootstrap.cjs",
+    "reason": "Retain original pinned PostgreSQL image digest",
+    "beforeSHA256": "c5eefe18ceac27a2c132611f48cfbf22877bb9bb86f0d1debbe136c67d17e153",
+    "afterSHA256": "4e045b889bc769a30b57c60293d2ffad269d84d127c7cca79c0174392215d808"
+  },
+  {
+    "path": "versions/historical/test/anchoring.test.cjs",
+    "reason": "Relocate unchanged golden vectors into the publication repository; security assertions unchanged"
+  },
+  {
+    "path": "versions/demo/test/anchoring.test.cjs",
+    "reason": "Relocate unchanged golden vectors into the publication repository; security assertions unchanged"
+  }
+]

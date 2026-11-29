@@ -1,0 +1,35 @@
+{
+  "config": {
+    "chainId": 20261126,
+    "berlinBlock": 0,
+    "londonBlock": 0,
+    "zeroBaseFee": true,
+    "qbft": {
+      "blockperiodseconds": 3,
+      "epochlength": 30000,
+      "requesttimeoutseconds": 6
+    }
+  },
+  "nonce": "0x0",
+  "timestamp": "0x0",
+  "extraData": "0xf87aa00000000000000000000000000000000000000000000000000000000000000000f854941beba8c2aad2566684fcb3da49c5282a66e60b1b9436ed46196517022e75114a0c59f57b6910577bd394189a300b5db45ba14f0dd52d83930ab0caa07a8094be3a65181b66ab098a709cf92fe3a8c540809bd3c080c0",
+  "gasLimit": "0x1c9c380",
+  "difficulty": "0x1",
+  "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "baseFeePerGas": "0x0",
+  "alloc": {
+    "f58b4cdac7b109ac844bbf371fc419a10d8283b2": {
+      "balance": "0x3635c9adc5dea00000"
+    },
+    "2b078b427ecef1cfdaf8c6f412525e1db2f740bf": {
+      "balance": "0x3635c9adc5dea00000"
+    },
+    "bcb465ae20a2686de0fb51bb3bcc5c4161702c34": {
+      "balance": "0x3635c9adc5dea00000"
+    },
+    "c9f2c0370e37f2f3bac1666fc4d1aa7600de6b0c": {
+      "balance": "0x3635c9adc5dea00000"
+    }
+  }
+}

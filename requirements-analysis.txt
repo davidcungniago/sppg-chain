@@ -1,0 +1,12 @@
+# Observed installed versions;no installation performed
+matplotlib==3.10.8
+numpy==2.2.6
+pillow==12.3.0
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.61.1
+kiwisolver==1.4.9
+packaging==24.2
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+six==1.17.0

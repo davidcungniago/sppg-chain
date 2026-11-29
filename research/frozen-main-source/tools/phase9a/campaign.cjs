@@ -1,0 +1,15 @@
+/* Stage9A validation only. Main comparative experiments require protocol review. */
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const R=path.resolve(__dirname,'../../../phase-9-report/stage-9a'),engine=require('./engine.cjs');
+const plan={version:'stage9a-calibration-v1',registeredUtc:new Date().toISOString(),mainExperiment:false,records:12,warmup:2,rates:[.1,.2],batchSizes:[1,10,30],maximumWaitSeconds:2,transport:'actual loopback HTTP',criteria:{allRecordsAccepted:true,unexpectedReverts:0,maxBacklog:2,lateVsEarlyMeanStagingToleranceMs:3000,p95ArrivalLatenessFractionOfPeriod:.1},selectionRule:'Highest candidate rate passing every strategy;otherwise no common steady-state rate. Calibration is small feasibility evidence,not significance or capacity.',order:[{rate:.1,batchSize:1},{rate:.1,batchSize:10},{rate:.1,batchSize:30},{rate:.2,batchSize:30},{rate:.2,batchSize:10},{rate:.2,batchSize:1}],reliability:{records:960,warmup:20,preparedCount:1020,batchSize:1,rate:960/5400,validationDurationSeconds:5400,scope:'Bounded active-workload reliability validation,not main experiment or comparative effect estimate'},failurePolicy:'Preserve errors;no automatic transaction replay. Reconcile prepared hashes before any restart;use new namespace for interrupted measurement and repeat matched rate group if affected.'};
+const file=path.join(R,'calibration-protocol.json');
+if(!fs.existsSync(file)){fs.writeFileSync(file,JSON.stringify(plan,null,2));fs.writeFileSync(file+'.sha256',crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')+'  calibration-protocol.json\n');}
+const frozen=JSON.parse(fs.readFileSync(file));
+async function main(){
+ const attempt=Number(process.argv[3]||1);if(!Number.isInteger(attempt)||attempt<1||attempt>4)throw Error('Attempt limit exceeded');
+ const mode=process.argv[2]||'calibration';if(mode!=='calibration'&&mode!=='reliability')throw Error('Only Stage9A validation authorized');
+ const configs=mode==='calibration'?frozen.order.map((x,i)=>({id:'s9a-c'+String(i+1).padStart(2,'0')+'-'+(x.batchSize===1?'individual':'b'+x.batchSize),purpose:'calibration',group:'calibration',rep:1,records:12,warmup:2,preparedCount:14,...x,strategy:x.batchSize===1?'individual':'batch'})):[{id:'s9a-reliability-r'+attempt,purpose:'reliability',group:'reliability',rep:1,strategy:'individual',...frozen.reliability}];
+ for(const c of configs){console.log(new Date().toISOString()+' START '+c.id);await engine.run(c);}
+ console.log(new Date().toISOString()+' STAGE9A '+mode+' FINISHED');
+}
+main().catch(e=>{const failure={timestamp:new Date().toISOString(),stage:'9A',code:e.code||'VALIDATION_FAILURE',name:e.name,details:e.details||null,assertion:e.code==='ERR_ASSERTION'?String(e.message).slice(0,180):null,mainExperiment:false,recovery:'No automatic retry;reconcile journal hashes before resuming'};fs.appendFileSync(path.join(R,'evidence/campaign-failures.jsonl'),JSON.stringify(failure)+'\n');console.error(JSON.stringify(failure));process.exitCode=1;}).finally(()=>engine.shutdown());

@@ -1,0 +1,11 @@
+const fs=require('fs'),E=require('ethers'),t=require('./demo-integration.cjs');
+const H=E.id,hash=(types,values)=>E.keccak256(E.AbiCoder.defaultAbiCoder().encode(types,values));
+(async()=>{try{const {sppg:S,vendor:V,school:D}=t.manifest.entities,r=t.contracts.InstitutionRegistry,c=t.contracts.EvidenceAnchoring,p=t.contracts.ProjectProposal;
+for(const [id,kind]of [[S,1],[V,2],[D,3]])if(!(await r.entities(id)).active){const request=await t.approvals('InstitutionRegistry','REGISTER',id,hash(['bytes32','uint8'],[id,kind]),'registration '+kind);await t.send('sppg','InstitutionRegistry','activateEntity',[id,kind,request],'activate '+kind);}
+if((await c.budgets(S)).allocated===0n){const request=await t.approvals('EvidenceAnchoring','BUDGET',S,hash(['bytes32','uint256'],[S,1000000]),'allocate');await t.send('sppg','EvidenceAnchoring','allocateBudget',[S,1000000,request],'allocate execute');}
+const payment=t.contracts.PaymentAuthorization;
+if(!t.state.transactions['payment bind']){const request=await t.approvals('EvidenceAnchoring','GOVERN',H('PAYMENT_BINDING'),hash(['address'],[payment.target]),'payment binding');const tx=await c.connect(t.wallets[0]).bindPayment(payment.target,request);const receipt=await tx.wait();t.state.transactions['payment bind']=receipt.hash;fs.writeFileSync('../../.runtime/acceptance/test-results/integration-progress.json',JSON.stringify(t.state,null,2));}
+const id=H('publication-acceptance-proposal');if((await p.proposals(id)).status===0n)await t.send('sppg','ProjectProposal','createProposal',[id,S,H('synthetic proposal'),S,2500,String(await p.nextRevision(S)),Number((await t.provider.getBlock('latest')).timestamp)+86400],'proposal create');
+if((await p.proposals(id)).status===1n){const request=await t.approvals('ProjectProposal','PROJECT_PROPOSAL',id,await p.payload(id),'proposal');await t.send('sppg','ProjectProposal','executeProposal',[id,request],'proposal execute');}
+await t.run();const archive=await t.api('research','/ui/research-archive');if(archive.totals.validRuns!==45)throw Error('Archive mismatch');console.log('Full clean-install workflows, registration, proposal, archive PASS');
+}catch(e){console.error(e.message);process.exitCode=1;}finally{t.provider.destroy();}})();

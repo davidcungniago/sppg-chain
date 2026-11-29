@@ -1,0 +1,401 @@
+[
+  {
+    "namespace": "main-proposed-r1-A-b1-attempt2",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": false,
+    "failure_present": false,
+    "user_interruption_present": true
+  },
+  {
+    "namespace": "main-proposed-r1-A-b1-attempt3",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-A-b10-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-A-b10-attempt2",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-A-b10-attempt3",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-A-b30-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": false,
+    "failure_present": true,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-A-b30-attempt2",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-A-b30-attempt3",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-B-overload-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-B-overload-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-B-overload-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-B-steady-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-B-steady-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r1-B-steady-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-A-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-A-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-A-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-B-overload-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-B-overload-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-B-overload-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-B-steady-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-B-steady-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r2-B-steady-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-A-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-A-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-A-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-overload-b1-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-overload-b1-attempt2",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-overload-b10-attempt2",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-overload-b30-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": false,
+    "failure_present": true,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-overload-b30-attempt2",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-steady-b1-attempt3",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-steady-b10-attempt2",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": false,
+    "failure_present": true,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-steady-b10-attempt3",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-steady-b30-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": false,
+    "failure_present": true,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-steady-b30-attempt2",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r3-B-steady-b30-attempt3",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-A-b1-attempt2",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-A-b10-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": false,
+    "failure_present": true,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-A-b10-attempt2",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-A-b30-attempt1",
+    "disposition": "RETAINED_EXCLUDED",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-A-b30-attempt2",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-B-overload-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-B-overload-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-B-overload-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-B-steady-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-B-steady-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r4-B-steady-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-A-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-A-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-A-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-B-overload-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-B-overload-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-B-overload-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-B-steady-b1-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-B-steady-b10-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  },
+  {
+    "namespace": "main-proposed-r5-B-steady-b30-attempt1",
+    "disposition": "VALID_PRIMARY",
+    "result_present": true,
+    "failure_present": false,
+    "user_interruption_present": false
+  }
+]

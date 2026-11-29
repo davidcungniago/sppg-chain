@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('assert/strict'),{account}=require('./accounting.cjs');
+test('checkpoint recovery cannot double count a completedattempt operationaltime',()=>{const s={activeSeconds:0};assert(account(s,'attempt1',100,'observed'));const restored=JSON.parse(JSON.stringify(s));assert.equal(account(restored,'attempt1',110,'resumed'),false);assert.equal(restored.activeSeconds,100);assert(account(restored,'attempt2',120,'observed'));assert.equal(restored.activeSeconds,220);});
+test('invalid timing cannot silently alter operationalbudget',()=>{const s={activeSeconds:0};assert.throws(()=>account(s,'x',NaN,'invalid'));assert.throws(()=>account(s,'x',-1,'invalid'));assert.equal(s.activeSeconds,0);});

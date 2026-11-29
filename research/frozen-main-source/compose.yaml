@@ -1,0 +1,142 @@
+name: sppg-chain
+services:
+  validator-bgn:
+    image: hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554
+    restart: "no"
+    init: true
+    healthcheck:
+      disable: true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+    environment:
+      JAVA_OPTS: "-Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1 -Xlog:gc*:file=/var/lib/besu/gc.log:time,uptime,level,tags:filecount=3,filesize=2M"
+      MALLOC_ARENA_MAX: "2"
+    command: ["--genesis-file=/config/genesis.json","--data-path=/var/lib/besu","--node-private-key-file=/run/keys/node.key","--sync-mode=FULL","--data-storage-format=FOREST","--discovery-enabled=false","--static-nodes-file=/config/static-nodes.json","--permissions-nodes-config-file-enabled=true","--permissions-accounts-config-file-enabled=true","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--host-allowlist=localhost,127.0.0.1","--rpc-http-api=ETH,NET,WEB3,QBFT","--rpc-http-authentication-enabled=true","--rpc-http-authentication-jwt-public-key-file=/config/rpc-public.pem","--rpc-http-cors-origins=http://localhost:5173","--rpc-ws-enabled=false","--graphql-http-enabled=false","--metrics-enabled=false","--min-gas-price=0","--remote-connections-limit-enabled=false","--logging=INFO","--p2p-host=172.29.88.11","--nat-method=DOCKER"]
+    ports:
+      - "127.0.0.1:18545:8545"
+    volumes:
+      - ./network/genesis.json:/config/genesis.json:ro
+      - ./network/rpc-public.pem:/config/rpc-public.pem:ro
+      - ./network/bgn/static-nodes.json:/config/static-nodes.json:ro
+      - ./network/bgn/permissions_config.toml:/var/lib/besu/permissions_config.toml:rw
+      - ./.secrets/bgn/node.key:/run/keys/node.key:ro
+      - data-bgn:/var/lib/besu
+    networks:
+      consensus:
+        ipv4_address: 172.29.88.11
+      rpc: {}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  validator-pemda:
+    image: hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554
+    restart: "no"
+    init: true
+    healthcheck:
+      disable: true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+    environment:
+      JAVA_OPTS: "-Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1 -Xlog:gc*:file=/var/lib/besu/gc.log:time,uptime,level,tags:filecount=3,filesize=2M"
+      MALLOC_ARENA_MAX: "2"
+    command: ["--genesis-file=/config/genesis.json","--data-path=/var/lib/besu","--node-private-key-file=/run/keys/node.key","--sync-mode=FULL","--data-storage-format=FOREST","--discovery-enabled=false","--static-nodes-file=/config/static-nodes.json","--permissions-nodes-config-file-enabled=true","--permissions-accounts-config-file-enabled=true","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--host-allowlist=localhost,127.0.0.1","--rpc-http-api=ETH,NET,WEB3,QBFT","--rpc-http-authentication-enabled=true","--rpc-http-authentication-jwt-public-key-file=/config/rpc-public.pem","--rpc-http-cors-origins=http://localhost:5173","--rpc-ws-enabled=false","--graphql-http-enabled=false","--metrics-enabled=false","--min-gas-price=0","--remote-connections-limit-enabled=false","--logging=INFO","--p2p-host=172.29.88.12","--nat-method=DOCKER"]
+    ports:
+      - "127.0.0.1:18546:8545"
+    volumes:
+      - ./network/genesis.json:/config/genesis.json:ro
+      - ./network/rpc-public.pem:/config/rpc-public.pem:ro
+      - ./network/pemda/static-nodes.json:/config/static-nodes.json:ro
+      - ./network/pemda/permissions_config.toml:/var/lib/besu/permissions_config.toml:rw
+      - ./.secrets/pemda/node.key:/run/keys/node.key:ro
+      - data-pemda:/var/lib/besu
+    networks:
+      consensus:
+        ipv4_address: 172.29.88.12
+      rpc: {}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  validator-inspektorat:
+    image: hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554
+    restart: "no"
+    init: true
+    healthcheck:
+      disable: true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+    environment:
+      JAVA_OPTS: "-Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1 -Xlog:gc*:file=/var/lib/besu/gc.log:time,uptime,level,tags:filecount=3,filesize=2M"
+      MALLOC_ARENA_MAX: "2"
+    command: ["--genesis-file=/config/genesis.json","--data-path=/var/lib/besu","--node-private-key-file=/run/keys/node.key","--sync-mode=FULL","--data-storage-format=FOREST","--discovery-enabled=false","--static-nodes-file=/config/static-nodes.json","--permissions-nodes-config-file-enabled=true","--permissions-accounts-config-file-enabled=true","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--host-allowlist=localhost,127.0.0.1","--rpc-http-api=ETH,NET,WEB3,QBFT","--rpc-http-authentication-enabled=true","--rpc-http-authentication-jwt-public-key-file=/config/rpc-public.pem","--rpc-http-cors-origins=http://localhost:5173","--rpc-ws-enabled=false","--graphql-http-enabled=false","--metrics-enabled=false","--min-gas-price=0","--remote-connections-limit-enabled=false","--logging=INFO","--p2p-host=172.29.88.13","--nat-method=DOCKER"]
+    ports:
+      - "127.0.0.1:18547:8545"
+    volumes:
+      - ./network/genesis.json:/config/genesis.json:ro
+      - ./network/rpc-public.pem:/config/rpc-public.pem:ro
+      - ./network/inspektorat/static-nodes.json:/config/static-nodes.json:ro
+      - ./network/inspektorat/permissions_config.toml:/var/lib/besu/permissions_config.toml:rw
+      - ./.secrets/inspektorat/node.key:/run/keys/node.key:ro
+      - data-inspektorat:/var/lib/besu
+    networks:
+      consensus:
+        ipv4_address: 172.29.88.13
+      rpc: {}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  validator-kemendikdasmen:
+    image: hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554
+    restart: "no"
+    init: true
+    healthcheck:
+      disable: true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+    environment:
+      JAVA_OPTS: "-Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1 -Xlog:gc*:file=/var/lib/besu/gc.log:time,uptime,level,tags:filecount=3,filesize=2M"
+      MALLOC_ARENA_MAX: "2"
+    command: ["--genesis-file=/config/genesis.json","--data-path=/var/lib/besu","--node-private-key-file=/run/keys/node.key","--sync-mode=FULL","--data-storage-format=FOREST","--discovery-enabled=false","--static-nodes-file=/config/static-nodes.json","--permissions-nodes-config-file-enabled=true","--permissions-accounts-config-file-enabled=true","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--host-allowlist=localhost,127.0.0.1","--rpc-http-api=ETH,NET,WEB3,QBFT","--rpc-http-authentication-enabled=true","--rpc-http-authentication-jwt-public-key-file=/config/rpc-public.pem","--rpc-http-cors-origins=http://localhost:5173","--rpc-ws-enabled=false","--graphql-http-enabled=false","--metrics-enabled=false","--min-gas-price=0","--remote-connections-limit-enabled=false","--logging=INFO","--p2p-host=172.29.88.14","--nat-method=DOCKER"]
+    ports:
+      - "127.0.0.1:18548:8545"
+    volumes:
+      - ./network/genesis.json:/config/genesis.json:ro
+      - ./network/rpc-public.pem:/config/rpc-public.pem:ro
+      - ./network/kemendikdasmen/static-nodes.json:/config/static-nodes.json:ro
+      - ./network/kemendikdasmen/permissions_config.toml:/var/lib/besu/permissions_config.toml:rw
+      - ./.secrets/kemendikdasmen/node.key:/run/keys/node.key:ro
+      - data-kemendikdasmen:/var/lib/besu
+    networks:
+      consensus:
+        ipv4_address: 172.29.88.14
+      rpc: {}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+networks:
+  rpc: {}
+  consensus:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.88.0/24
+volumes:
+  data-bgn: {}
+  data-pemda: {}
+  data-inspektorat: {}
+  data-kemendikdasmen: {}

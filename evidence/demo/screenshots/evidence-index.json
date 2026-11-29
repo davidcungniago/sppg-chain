@@ -1,0 +1,156 @@
+{
+  "version": "final-demo-12a1",
+  "screenshots": [
+    {
+      "file": "01-proposal-creation.png",
+      "caption": "Versi demonstrasi final: pengajuan proposal sintetis baru.",
+      "timestamp": "2026-11-29T16:25:14.366Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "02-approval-bgn.png",
+      "caption": "Versi demonstrasi final: sesi independen bgn menyetujui payload proposal yang sama.",
+      "timestamp": "2026-11-29T16:25:25.317Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "02-approval-pemda.png",
+      "caption": "Versi demonstrasi final: sesi independen pemda menyetujui payload proposal yang sama.",
+      "timestamp": "2026-11-29T16:25:28.170Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "02-approval-inspektorat.png",
+      "caption": "Versi demonstrasi final: sesi independen inspektorat menyetujui payload proposal yang sama.",
+      "timestamp": "2026-11-29T16:25:31.005Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "03-approved-proposal.png",
+      "caption": "Versi demonstrasi final: proposal telah dieksekusi setelah tiga persetujuan; bukan pembayaran atau benchmark.",
+      "timestamp": "2026-11-29T16:25:35.171Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "04-four-validators-and-observer.png",
+      "caption": "Versi demonstrasi final: empat validator dan satu observer non-voting, endpoint baca saja.",
+      "timestamp": "2026-11-29T16:27:55.138Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "05-read-only-auditor.png",
+      "caption": "Versi demonstrasi final: auditor dapat membaca proposal; tanpa tindakan mutasi.",
+      "timestamp": "2026-11-29T16:25:36.233Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "06-auditor-no-dispute-authority.png",
+      "caption": "Versi demonstrasi final: auditor tidak memiliki form sengketa; penolakan API langsung tercatat terpisah.",
+      "timestamp": "2026-11-29T16:25:36.431Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "07-public-aggregate.png",
+      "caption": "Versi demonstrasi final: agregat sintetis allowlist tanpa identitas vendor atau dokumen.",
+      "timestamp": "2026-11-29T16:25:36.752Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "08-proposal-responsive-1280.png",
+      "caption": "Versi demonstrasi final pada lebar 1280 px setelah koreksi overflow digest.",
+      "timestamp": "2026-11-29T16:27:55.698Z",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "08-proposal-responsive-768.png",
+      "caption": "Versi demonstrasi final pada lebar 768 px setelah koreksi overflow digest.",
+      "timestamp": "2026-11-29T16:27:55.795Z",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "09-rejected-unauthorized-route.png",
+      "caption": "Versi demonstrasi final: auditor ditolak mengakses tindakan penerimaan sekolah; API juga menolak mutasi.",
+      "timestamp": "2026-11-29T16:27:55.267Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "08-proposal-responsive-1440.png",
+      "caption": "Versi demonstrasi final pada lebar 1440 px setelah koreksi overflow digest.",
+      "timestamp": "2026-11-29T16:27:55.568Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    },
+    {
+      "file": "08-proposal-responsive-390.png",
+      "caption": "Versi demonstrasi final pada lebar 390 px setelah koreksi overflow digest.",
+      "timestamp": "2026-11-29T16:27:55.885Z",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "proposal": "0x93475481d15f50911f670d0d7ba64cc1dab265b0fb5598ad0c211c9f44940e3a"
+    }
+  ],
+  "failedScreenshotsPreserved": true,
+  "visualReview": {
+    "widths": [
+      1440,
+      1280,
+      768,
+      390
+    ],
+    "networkLoadingCaptureReplacedWithResolvedData": true,
+    "mobileHashOverflowCorrected": true
+  }
+}

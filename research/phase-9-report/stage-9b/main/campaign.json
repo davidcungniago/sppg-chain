@@ -1,0 +1,766 @@
+{
+  "mode": "main",
+  "status": "COLLECTION_COMPLETE",
+  "startedAt": "2026-11-28T04:37:24.677Z",
+  "activeSeconds": 47615.687997095105,
+  "results": {},
+  "groups": [
+    {
+      "key": "1:A",
+      "pairedBlock": 1,
+      "group": "A",
+      "attempt": 3,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r1-A-b10",
+        "main-proposed-r1-A-b30",
+        "main-proposed-r1-A-b1"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "INVALID",
+          "reason": {
+            "code": "CHILD_FAILED",
+            "runId": "main-proposed-r1-A-b30-attempt1",
+            "requiresReview": true
+          },
+          "completedResults": {
+            "main-proposed-r1-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt1"
+          },
+          "timestamp": "2026-11-28T04:57:57.816Z"
+        },
+        {
+          "attempt": 2,
+          "status": "INVALID_USER_REQUESTED_INTERRUPTION",
+          "reason": {
+            "code": "USER_REQUESTED_PAUSE_DURING_MEASUREMENT",
+            "runId": "main-proposed-r1-A-b1-attempt2",
+            "notResourceFailure": true,
+            "requestTimestamp": "2026-11-28T06:27:49.7465391Z"
+          },
+          "completedResults": {
+            "main-proposed-r1-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt2",
+            "main-proposed-r1-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt2"
+          },
+          "interruptedRun": "main-proposed-r1-A-b1-attempt2",
+          "timestamp": "2026-11-28T08:08:59.583818+00:00"
+        }
+      ],
+      "active": null,
+      "results": {
+        "main-proposed-r1-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b10-attempt3",
+        "main-proposed-r1-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b30-attempt3",
+        "main-proposed-r1-A-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-A-b1-attempt3"
+      },
+      "recoveryDecisions": [
+        {
+          "protocolSHA256": "e1521d16c217de8413f5b44091853cde574165ac3669325582fbe837129937f8",
+          "pairedGroup": "1:A",
+          "previousAttempt": 1,
+          "timestamp": "2026-11-28T05:02:01.726062+00:00",
+          "cause": "Guarded transient cgroup pressure following validator restart;file-backed memory prominent;full native attribution incomplete;no OOM",
+          "evidencePaths": [
+            "evidence/pressure-incident-1-native-extract.json",
+            "recovery/incident-1/failure.json",
+            "main/runs/main-proposed-r1-A-b30-attempt1/recovery-reconciliation-1795841877792.json"
+          ],
+          "correctiveActions": [
+            "Stopnewsubmissions viaunchangedguard;retainfailedfixture andfirstcompletedcomparison",
+            "Reconcile28failed-fixturehashesonfourRPC;allmined,nopending,norebroadcast",
+            "Quiescentpause andnormalGC;currentoriginalresourceguardpasses;noOS/JVM/cap/securitychanges",
+            "RepeatallthreeGroupAblock1methodsusingfreshattempt2namespaces andstandardrollingreset"
+          ],
+          "configurationChanged": false,
+          "reliabilityAssumptionsChanged": false,
+          "limits": "Known512MiBheadroomrisk;onecontrolledretry;repeatfailurewilltriggerfurtherdiagnosis/review;max3retries",
+          "resourceClassification": "cgroup sustainedpressure;notconfirmedOOM;notWSL3GBexhaustion"
+        },
+        {
+          "timestamp": "2026-11-28T08:52:20.320Z",
+          "reason": "Resume after explicit user shutdown; verified historical prefix and nonces; fresh matched group",
+          "priorResultsRetained": true,
+          "configurationChanged": false
+        }
+      ],
+      "validAttempt": 3
+    },
+    {
+      "key": "1:B-steady",
+      "pairedBlock": 1,
+      "group": "B-steady",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r1-B-steady-b1",
+        "main-proposed-r1-B-steady-b10",
+        "main-proposed-r1-B-steady-b30"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r1-B-steady-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b1-attempt1",
+        "main-proposed-r1-B-steady-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b10-attempt1",
+        "main-proposed-r1-B-steady-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-steady-b30-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "1:B-overload",
+      "pairedBlock": 1,
+      "group": "B-overload",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r1-B-overload-b30",
+        "main-proposed-r1-B-overload-b1",
+        "main-proposed-r1-B-overload-b10"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r1-B-overload-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b30-attempt1",
+        "main-proposed-r1-B-overload-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b1-attempt1",
+        "main-proposed-r1-B-overload-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r1-B-overload-b10-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "2:B-overload",
+      "pairedBlock": 2,
+      "group": "B-overload",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r2-B-overload-b30",
+        "main-proposed-r2-B-overload-b10",
+        "main-proposed-r2-B-overload-b1"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r2-B-overload-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b30-attempt1",
+        "main-proposed-r2-B-overload-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b10-attempt1",
+        "main-proposed-r2-B-overload-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-overload-b1-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "2:B-steady",
+      "pairedBlock": 2,
+      "group": "B-steady",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r2-B-steady-b30",
+        "main-proposed-r2-B-steady-b1",
+        "main-proposed-r2-B-steady-b10"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r2-B-steady-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b30-attempt1",
+        "main-proposed-r2-B-steady-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b1-attempt1",
+        "main-proposed-r2-B-steady-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-B-steady-b10-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "2:A",
+      "pairedBlock": 2,
+      "group": "A",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r2-A-b1",
+        "main-proposed-r2-A-b10",
+        "main-proposed-r2-A-b30"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r2-A-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b1-attempt1",
+        "main-proposed-r2-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b10-attempt1",
+        "main-proposed-r2-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r2-A-b30-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "3:A",
+      "pairedBlock": 3,
+      "group": "A",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r3-A-b30",
+        "main-proposed-r3-A-b1",
+        "main-proposed-r3-A-b10"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r3-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b30-attempt1",
+        "main-proposed-r3-A-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b1-attempt1",
+        "main-proposed-r3-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-A-b10-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "3:B-steady",
+      "pairedBlock": 3,
+      "group": "B-steady",
+      "attempt": 3,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r3-B-steady-b30",
+        "main-proposed-r3-B-steady-b10",
+        "main-proposed-r3-B-steady-b1"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "INVALID",
+          "reason": {
+            "code": "CHILD_FAILED",
+            "runId": "main-proposed-r3-B-steady-b30-attempt1",
+            "requiresReview": true
+          },
+          "completedResults": {},
+          "timestamp": "2026-11-28T14:50:33.207Z"
+        },
+        {
+          "attempt": 2,
+          "status": "INVALID",
+          "reason": {
+            "code": "CHILD_FAILED",
+            "runId": "main-proposed-r3-B-steady-b10-attempt2",
+            "requiresReview": true
+          },
+          "completedResults": {
+            "main-proposed-r3-B-steady-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt2"
+          },
+          "timestamp": "2026-11-28T18:06:18.965Z"
+        }
+      ],
+      "active": null,
+      "results": {
+        "main-proposed-r3-B-steady-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b30-attempt3",
+        "main-proposed-r3-B-steady-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b10-attempt3",
+        "main-proposed-r3-B-steady-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-steady-b1-attempt3"
+      },
+      "recoveryDecisions": [
+        {
+          "protocolSHA256": "7b572a309cfc71e3c060e481a1158a33df201717ce4ac99fd55d9baca56468b9",
+          "pairedGroup": "3:B-steady",
+          "previousAttempt": 1,
+          "timestamp": "2026-11-28T17:55:30.403Z",
+          "cause": "Sustained cgroup pressure triggered frozen guard; previous failure evidence retained; OOM not confirmed",
+          "evidencePaths": [
+            "main/runs/main-proposed-r3-B-steady-b30-attempt1/failure.json",
+            "main/runs/main-proposed-r3-B-steady-b30-attempt1/recovery-reconciliation-1795888515479.json",
+            "evidence/resume-nov29-readiness.json"
+          ],
+          "correctiveActions": [
+            "Restart only existing project services after host restart; preserve volumes",
+            "Verify frozen readiness and reconcile all23 hashes across four RPC without rebroadcast",
+            "Repeat matched group with fresh namespaces and unchanged guards"
+          ],
+          "configurationChanged": false,
+          "reliabilityAssumptionsChanged": false
+        },
+        {
+          "protocolSHA256": "7b572a309cfc71e3c060e481a1158a33df201717ce4ac99fd55d9baca56468b9",
+          "pairedGroup": "3:B-steady",
+          "previousAttempt": 2,
+          "timestamp": "2026-11-29T04:35:42.129Z",
+          "cause": "Repeat sustained cgroup pressure; file-backed and anonymous memory both substantial; OOM counters zero; attribution incomplete",
+          "evidencePaths": [
+            "main/runs/main-proposed-r3-B-steady-b10-attempt2/failure.json",
+            "main/runs/main-proposed-r3-B-steady-b10-attempt2/recovery-reconciliation-1795926910618.json",
+            "evidence/retry3-pressure-diagnosis.json",
+            "evidence/retry3-readiness.json"
+          ],
+          "correctiveActions": [
+            "Preserved both failed attempts and invalid matched group",
+            "Restarted only project services after host restart; preserved volumes",
+            "Reconciled54 hashes across four RPC; no rebroadcast",
+            "Revalidated frozen readiness and repeat matched group under unchanged resource guard"
+          ],
+          "configurationChanged": false,
+          "reliabilityAssumptionsChanged": false,
+          "remainingRisk": "Prior same guard recurred; pause and review if failure repeats"
+        }
+      ],
+      "validAttempt": 3
+    },
+    {
+      "key": "3:B-overload",
+      "pairedBlock": 3,
+      "group": "B-overload",
+      "attempt": 2,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r3-B-overload-b1",
+        "main-proposed-r3-B-overload-b30",
+        "main-proposed-r3-B-overload-b10"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "INVALID",
+          "reason": {
+            "code": "CHILD_FAILED",
+            "runId": "main-proposed-r3-B-overload-b30-attempt1",
+            "requiresReview": true
+          },
+          "completedResults": {
+            "main-proposed-r3-B-overload-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt1"
+          },
+          "timestamp": "2026-11-29T05:06:37.069Z"
+        }
+      ],
+      "active": null,
+      "results": {
+        "main-proposed-r3-B-overload-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b1-attempt2",
+        "main-proposed-r3-B-overload-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b30-attempt2",
+        "main-proposed-r3-B-overload-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r3-B-overload-b10-attempt2"
+      },
+      "recoveryDecisions": [
+        {
+          "protocolSHA256": "7b572a309cfc71e3c060e481a1158a33df201717ce4ac99fd55d9baca56468b9",
+          "pairedGroup": "3:B-overload",
+          "previousAttempt": 1,
+          "timestamp": "2026-11-29T05:11:59.309Z",
+          "cause": "Sustained cgroup pressure on Kemendikdasmen; anon and file-backed memory substantial; OOM counters zero; cause recurring and attribution incomplete",
+          "evidencePaths": [
+            "main/runs/main-proposed-r3-B-overload-b30-attempt1/failure.json",
+            "main/runs/main-proposed-r3-B-overload-b30-attempt1/recovery-reconciliation-1795929090140.json",
+            "evidence/overload-pressure-diagnosis.json",
+            "evidence/overload-recovery-readiness.json"
+          ],
+          "correctiveActions": [
+            "Preserved failed attempt and earlier completed group member",
+            "Reconciled24 hashes across four RPC without rebroadcast",
+            "Revalidated resources and perform standard rolling reset; repeat complete matched group"
+          ],
+          "configurationChanged": false,
+          "reliabilityAssumptionsChanged": false,
+          "remainingRisk": "Repeated pressure incidents across groups; no permanent root-cause fix demonstrated; pause if guard triggers again"
+        }
+      ],
+      "validAttempt": 2
+    },
+    {
+      "key": "4:B-overload",
+      "pairedBlock": 4,
+      "group": "B-overload",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r4-B-overload-b10",
+        "main-proposed-r4-B-overload-b30",
+        "main-proposed-r4-B-overload-b1"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r4-B-overload-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b10-attempt1",
+        "main-proposed-r4-B-overload-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b30-attempt1",
+        "main-proposed-r4-B-overload-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-overload-b1-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "4:B-steady",
+      "pairedBlock": 4,
+      "group": "B-steady",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r4-B-steady-b1",
+        "main-proposed-r4-B-steady-b30",
+        "main-proposed-r4-B-steady-b10"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r4-B-steady-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b1-attempt1",
+        "main-proposed-r4-B-steady-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b30-attempt1",
+        "main-proposed-r4-B-steady-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-B-steady-b10-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "4:A",
+      "pairedBlock": 4,
+      "group": "A",
+      "attempt": 2,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r4-A-b30",
+        "main-proposed-r4-A-b10",
+        "main-proposed-r4-A-b1"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "INVALID",
+          "reason": {
+            "code": "CHILD_FAILED",
+            "runId": "main-proposed-r4-A-b10-attempt1",
+            "requiresReview": true
+          },
+          "completedResults": {
+            "main-proposed-r4-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt1"
+          },
+          "timestamp": "2026-11-29T06:23:46.060Z"
+        }
+      ],
+      "active": null,
+      "results": {
+        "main-proposed-r4-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b30-attempt2",
+        "main-proposed-r4-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b10-attempt2",
+        "main-proposed-r4-A-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r4-A-b1-attempt2"
+      },
+      "recoveryDecisions": [
+        {
+          "protocolSHA256": "7b572a309cfc71e3c060e481a1158a33df201717ce4ac99fd55d9baca56468b9",
+          "pairedGroup": "4:A",
+          "previousAttempt": 1,
+          "timestamp": "2026-11-29T06:25:18.384Z",
+          "cause": "Recurring sustained cgroup pressure; anonymous and file-backed memory substantial; oom counters zero; native attribution incomplete",
+          "evidencePaths": [
+            "main/runs/main-proposed-r4-A-b10-attempt1/failure.json",
+            "main/runs/main-proposed-r4-A-b10-attempt1/recovery-reconciliation-1795933490597.json",
+            "evidence/group4a-pressure-diagnosis.json",
+            "evidence/group4a-recovery-readiness.json"
+          ],
+          "correctiveActions": [
+            "Preserved failed attempt and earlier completed member",
+            "Reconciled27 hashes on four RPC without rebroadcast",
+            "Revalidated original guards and repeat matched group with fresh namespaces"
+          ],
+          "configurationChanged": false,
+          "reliabilityAssumptionsChanged": false,
+          "remainingRisk": "Recurring across groups; no permanent root-cause fix demonstrated; pause if guard triggers again"
+        }
+      ],
+      "validAttempt": 2
+    },
+    {
+      "key": "5:A",
+      "pairedBlock": 5,
+      "group": "A",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r5-A-b1",
+        "main-proposed-r5-A-b30",
+        "main-proposed-r5-A-b10"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r5-A-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b1-attempt1",
+        "main-proposed-r5-A-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b30-attempt1",
+        "main-proposed-r5-A-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-A-b10-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "5:B-steady",
+      "pairedBlock": 5,
+      "group": "B-steady",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r5-B-steady-b10",
+        "main-proposed-r5-B-steady-b30",
+        "main-proposed-r5-B-steady-b1"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r5-B-steady-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b10-attempt1",
+        "main-proposed-r5-B-steady-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b30-attempt1",
+        "main-proposed-r5-B-steady-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-steady-b1-attempt1"
+      },
+      "validAttempt": 1
+    },
+    {
+      "key": "5:B-overload",
+      "pairedBlock": 5,
+      "group": "B-overload",
+      "attempt": 1,
+      "status": "VALID",
+      "members": [
+        "main-proposed-r5-B-overload-b1",
+        "main-proposed-r5-B-overload-b10",
+        "main-proposed-r5-B-overload-b30"
+      ],
+      "attempts": [],
+      "active": null,
+      "results": {
+        "main-proposed-r5-B-overload-b1": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b1-attempt1",
+        "main-proposed-r5-B-overload-b10": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b10-attempt1",
+        "main-proposed-r5-B-overload-b30": "workspace/phase-9-report/stage-9b/main/runs/main-proposed-r5-B-overload-b30-attempt1"
+      },
+      "validAttempt": 1
+    }
+  ],
+  "updatedAt": "2026-11-29T10:17:12.594Z",
+  "attemptTimings": {
+    "main-proposed-r1-A-b10-attempt1": {
+      "seconds": 1037.676,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-A-b30-attempt1": {
+      "seconds": 195.341,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-A-b10-attempt2": {
+      "seconds": 1386.11,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-A-b30-attempt2": {
+      "seconds": 1242.944,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "budget-review-interrupted-preconfiguration-reset": {
+      "seconds": 141.2514579296112,
+      "boundary": "Interruptedresetonly;noindividualfixture ormeasurement;preservedbeforebudgetreview"
+    },
+    "main-proposed-r1-A-b1-attempt2": {
+      "seconds": 1409.9695391654968,
+      "boundary": "Userrequestedinterruption;partialreset/fixture/warmup/measurement;notvalidcompletedrun"
+    },
+    "main-proposed-r1-A-b10-attempt3": {
+      "seconds": 1020.068,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-A-b30-attempt3": {
+      "seconds": 818.167,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-A-b1-attempt3": {
+      "seconds": 3812.579,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-B-steady-b1-attempt1": {
+      "seconds": 435.577,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-B-steady-b10-attempt1": {
+      "seconds": 433.536,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-B-steady-b30-attempt1": {
+      "seconds": 436.799,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-B-overload-b30-attempt1": {
+      "seconds": 284.605,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-B-overload-b1-attempt1": {
+      "seconds": 364.606,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r1-B-overload-b10-attempt1": {
+      "seconds": 285.045,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-B-overload-b30-attempt1": {
+      "seconds": 269.721,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-B-overload-b10-attempt1": {
+      "seconds": 272.513,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-B-overload-b1-attempt1": {
+      "seconds": 356.109,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-B-steady-b30-attempt1": {
+      "seconds": 434.458,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-B-steady-b1-attempt1": {
+      "seconds": 434.54,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-B-steady-b10-attempt1": {
+      "seconds": 430.629,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-A-b1-attempt1": {
+      "seconds": 3804.918,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-A-b10-attempt1": {
+      "seconds": 1004.628,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r2-A-b30-attempt1": {
+      "seconds": 800.107,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-A-b30-attempt1": {
+      "seconds": 794.534,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-A-b1-attempt1": {
+      "seconds": 3805.137,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-A-b10-attempt1": {
+      "seconds": 1001.3,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-steady-b30-attempt1": {
+      "seconds": 191.258,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-steady-b30-attempt2": {
+      "seconds": 431.492,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-steady-b10-attempt2": {
+      "seconds": 209.889,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-steady-b30-attempt3": {
+      "seconds": 429.477,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-steady-b10-attempt3": {
+      "seconds": 437.039,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-steady-b1-attempt3": {
+      "seconds": 437.495,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-overload-b1-attempt1": {
+      "seconds": 357.067,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-overload-b30-attempt1": {
+      "seconds": 192.237,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-overload-b1-attempt2": {
+      "seconds": 355.877,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-overload-b30-attempt2": {
+      "seconds": 303.896,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r3-B-overload-b10-attempt2": {
+      "seconds": 273.955,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-B-overload-b10-attempt1": {
+      "seconds": 272.652,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-B-overload-b30-attempt1": {
+      "seconds": 307.407,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-B-overload-b1-attempt1": {
+      "seconds": 373.695,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-B-steady-b1-attempt1": {
+      "seconds": 453.44,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-B-steady-b30-attempt1": {
+      "seconds": 454.836,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-B-steady-b10-attempt1": {
+      "seconds": 450.554,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-A-b30-attempt1": {
+      "seconds": 851.901,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-A-b10-attempt1": {
+      "seconds": 206.682,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-A-b30-attempt2": {
+      "seconds": 821.036,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-A-b10-attempt2": {
+      "seconds": 1027.962,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r4-A-b1-attempt2": {
+      "seconds": 3904.084,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-A-b1-attempt1": {
+      "seconds": 3934.507,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-A-b30-attempt1": {
+      "seconds": 905.792,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-A-b10-attempt1": {
+      "seconds": 1037.282,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-B-steady-b10-attempt1": {
+      "seconds": 439.859,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-B-steady-b30-attempt1": {
+      "seconds": 438.753,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-B-steady-b1-attempt1": {
+      "seconds": 440.406,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-B-overload-b1-attempt1": {
+      "seconds": 372.644,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-B-overload-b10-attempt1": {
+      "seconds": 292.45,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    },
+    "main-proposed-r5-B-overload-b30-attempt1": {
+      "seconds": 297.196,
+      "boundary": "Observed reset,setup,measurement,verification andpostreadiness;manualdowntime excluded"
+    }
+  },
+  "failure": null,
+  "pendingReview": {
+    "reason": "Observedmedianprojection13.60h exceeds13.02h threshold",
+    "candidate": "budget-review/proposed-budget-only-protocol-v1.1.json",
+    "requestedTotalHours": 18,
+    "approved": true,
+    "individualFixtureStarted": false,
+    "decisionEvidence": "budget-review/user-approval.json"
+  },
+  "operationalBudgetHours": 18,
+  "executionProtocolSHA256": "7b572a309cfc71e3c060e481a1158a33df201717ce4ac99fd55d9baca56468b9",
+  "userPause": {
+    "requestedAt": "2026-11-28T06:27:49.7465391Z",
+    "reason": "Laptopshutdown",
+    "requestText": "oke pause dulu untuk sekarang saya ingin shutdown",
+    "reconciledPreparedHashes": 2333,
+    "pendingTransactions": 0,
+    "requiresFreshMatchedGroup": true,
+    "nextAttemptAfterReadiness": 3
+  }
+}

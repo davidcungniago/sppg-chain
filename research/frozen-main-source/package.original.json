@@ -1,0 +1,38 @@
+{
+  "name": "sppg-chain-network-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simulated institutional business core and validated evidence anchoring laboratory",
+  "scripts": {
+    "configure": "node tools/configure.cjs",
+    "verify:phase2": "node tools/verify-phase2.cjs",
+    "compile": "node node_modules/hardhat/internal/cli/cli.js compile",
+    "test": "node node_modules/hardhat/internal/cli/cli.js test",
+    "coverage": "node node_modules/hardhat/internal/cli/cli.js coverage",
+    "integrate:phase3": "node tools/phase3-integration.cjs",
+    "build:verifier": "node node_modules/typescript/bin/tsc",
+    "vectors": "node tools/golden-vectors.cjs",
+    "integrate:phase4": "node tools/phase4-integration.cjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.17.0",
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
+    "@nomicfoundation/hardhat-ethers": "3.1.3",
+    "@types/pg": "8.15.6",
+    "chai": "4.5.0",
+    "fast-check": "4.3.0",
+    "hardhat": "2.30.0",
+    "solc": "0.8.28",
+    "solidity-coverage": "0.8.17",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "tmp": "0.2.7",
+    "serialize-javascript": "7.1.3"
+  }
+}

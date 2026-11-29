@@ -1,0 +1,38 @@
+[
+  {
+    "figure": "01_group_a_gas",
+    "caption": "Group A; n=5 run independen per strategi. Titik menunjukkan run,bar mean. Gas/record memakai total gas dibagi record diterima. Throughput adalah workload serial; bukan kapasitas jaringan maksimum."
+  },
+  {
+    "figure": "03_serial_throughput",
+    "caption": "Group A; n=5 run independen per strategi. Titik menunjukkan run,bar mean. Gas/record memakai total gas dibagi record diterima. Throughput adalah workload serial; bukan kapasitas jaringan maksimum."
+  },
+  {
+    "figure": "02_paired_gas_effects",
+    "caption": "Lima pairedblock independen; persentase100*(batch/individual−1). Nilai negatif berarti gas lebih rendah; tidak menyatakan penghematan finansial."
+  },
+  {
+    "figure": "04_group_b_gas",
+    "caption": "Group B; lima garis mewakili lima pairedblock,30recordterukur/run. HTTPloopback evidencepipeline setelah prasyarat bisnis. Setiap panel memakai data aktual; actualbatch tidak diasumsikan sama dengan target. Skala Y otomatis per panel, dimulai0."
+  },
+  {
+    "figure": "05_group_b_p95",
+    "caption": "Group B; lima garis mewakili lima pairedblock,30recordterukur/run. HTTPloopback evidencepipeline setelah prasyarat bisnis. Setiap panel memakai data aktual; actualbatch tidak diasumsikan sama dengan target. Skala Y otomatis per panel, dimulai0."
+  },
+  {
+    "figure": "06_actual_batch",
+    "caption": "Group B; lima garis mewakili lima pairedblock,30recordterukur/run. HTTPloopback evidencepipeline setelah prasyarat bisnis. Setiap panel memakai data aktual; actualbatch tidak diasumsikan sama dengan target. Skala Y otomatis per panel, dimulai0."
+  },
+  {
+    "figure": "07_proof_overhead",
+    "caption": "Group A;n=5 runmean. Proofpayload=32byte*siblingcount;tidak mencakup bundle lengkap. Konstruksi mencakup tree dan semua proof per transaksi; tidak dihitung ulang perrecord. Python mencakup kriptografi+RPC; startup proses dikecualikan."
+  },
+  {
+    "figure": "08_resources",
+    "caption": "45runvalid;samplewindow mencakup warm-up hingga akhirverifikasi,setupdikecualikan. Native sampling lebih jarang; peak adalah maksimum sampel memory.current,bukan lifetime memory.peak. Garis512MiB adalah cap; seluruh rawsample dan missingness dilaporkan."
+  },
+  {
+    "figure": "09_validity_flow",
+    "caption": "Alur bookkeeping:jumlah namespace tidak sama dengan jumlah validrun; kegagalan satu anggota membatalkan matchedgroup. Invalidgroupattempt dan runnamespace adalah unitberbeda; datafailed tidakdihapus."
+  }
+]

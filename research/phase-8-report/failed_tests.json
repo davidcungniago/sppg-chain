@@ -1,0 +1,98 @@
+{
+  "environmentChecks": [
+    {
+      "status": "failed-before-experiments",
+      "reason": "Initial pagefile inactive and Docker unavailable",
+      "evidence": "evidence/environment-readiness-2026-11-27T02-29-51Z.json"
+    },
+    {
+      "status": "recovered",
+      "reason": "User activated pagefile;actual revalidation passed",
+      "evidence": "evidence/environment-readiness.json"
+    }
+  ],
+  "failedExperimentalRuns": [
+    {
+      "runId": "pilot1-A-r1-a0-individual1",
+      "classification": "invalid-preserved-resource-contention",
+      "evidence": "runs/pilot1-A-r1-a0-individual1/invalid-run.json",
+      "transactionsSuccessful": true,
+      "excludedFromComparativeStatistics": true
+    },
+    {
+      "runId": "pilot1-correctness-135",
+      "classification": "fixture-generator-defect-mined-revert",
+      "transactionHash": "0xea4be930fecf6704f440c313cba236b5944d2bb543bc18b7a99da94c141c3e23",
+      "correction": "Full EIP712 receipt digest;new correctness namespace135-v2",
+      "evidence": "runs/pilot1-correctness-135/journal.json"
+    },
+    {
+      "runId": "pilot1-B-r3-a5-individual1",
+      "classification": "unexpected-API503-during-receipt-tracking-root-cause-unverified",
+      "lastTransactionMinedSuccessfully": true,
+      "fourRpcReceiptsIdentical": true,
+      "preservedMeasuredRecords": 57,
+      "onchainAnchoredRecordsIncludingWarmup": 78,
+      "relatedGroupRerun": "All3 B-r3-a5 strategies fresh -v2;old batch30 retained but excluded",
+      "newOOMConfirmed": false,
+      "evidence": "evidence/resume-20261127T1527Z/interrupted-reconciliation.json"
+    }
+  ],
+  "note": "Initial readiness failure and later preserved application/transport/resource attempts;see10_failures_and_limitations.md",
+  "evidence": "evidence/environment-readiness.json",
+  "resumeOrchestration": {
+    "staleCollectorGuard": "Prevented pilot start before fresh baseline;no new experiment executed",
+    "fixedBy": "Waited for actual fresh sample before launching single host driver",
+    "rpcSecond401": "During prerequisites before measured phase;all confirmed prerequisites retained",
+    "unbroadcastReceiptRecovery": "Hash-identical tx restored only after4RPC absence and unconsumed nonce verified",
+    "clockProbeInvalidUnits": "Preserved as invalid;corrected GNU date interval cannot prove skew"
+  },
+  "confirmedContainerOOMIncidents": 1,
+  "resourceRetries": 2,
+  "resourceIncidents": [
+    {
+      "id": "P8-RESOURCE-001",
+      "cause": "Owned report-helper memory contention;container OOM not confirmed",
+      "evidence": "evidence/report-helper-resource-incident.json",
+      "attempts": [
+        {
+          "attemptId": "P8-RESOURCE-001-retry1",
+          "timestamp": "2026-11-27T03:07:11.495Z",
+          "status": "success",
+          "baselineEvidence": "runs/pilot1-A-r1-a0-individual1-v2/pre-execution-baseline.json",
+          "recovery": "Stopped only owned report helper;fresh equivalent fixture;invalid first run retained",
+          "configurationDifferences": "No JVM/WSL/container-limit changes",
+          "resultEvidence": "runs/pilot1-A-r1-a0-individual1-v2/result.json"
+        }
+      ]
+    },
+    {
+      "id": "P8-RESOURCE-002",
+      "cause": "Confirmed BGN memory-cgroup OOM;exact native/offheap component unproven",
+      "evidence": "evidence/oom-bgn-20261127T0700Z",
+      "maximumControlledRetries": 3,
+      "attempts": [
+        {
+          "attemptId": "P8-RESOURCE-002-retry1",
+          "timestamp": "2026-11-27T07:10:21.817Z",
+          "availableRamBeforeExecutionEvidence": "runs/pilot1-B-r2-a10-batch10/pre-execution-baseline.json",
+          "failureHostAvailableBytes": 5185105920,
+          "failureCommittedBytes": 15851347968,
+          "failureCommitLimitBytes": 24040976384,
+          "containerLimitBytes": 536870912,
+          "jvmHeapMiB": 256,
+          "wslLimit": "3GB unchanged",
+          "kernelKilledAnonRssKiB": 516444,
+          "kernelKilledFileRssKiB": 11100,
+          "peakResourceConsumption": "Kernel kill RSS is an observation,not an absolute peak;full samples retained",
+          "status": "success",
+          "testParameters": "Same pilot1-B-r2-a10-batch10 fixture;120 measured+20 warmup;arrival10/s,target10,wait2s",
+          "failedPhase": "prerequisites;no measured transaction started",
+          "recovery": "Preserve Docker state/kernel/JVM logs;start BGN;rolling restart other3 project validators;verify4RPC consistency;reconcile mined procurement request;resume unfinished fixture",
+          "configurationDifferences": "Caps,JVM,genesis,consensus unchanged;cache/process age reset documented",
+          "resultEvidence": "runs/pilot1-B-r2-a10-batch10/result.json"
+        }
+      ]
+    }
+  ]
+}

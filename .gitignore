@@ -1,0 +1,16 @@
+node_modules/
+.runtime/
+.venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.secrets/
+versions/*/backend/build/
+versions/*/frontend/dist/
+versions/*/dist/
+versions/*/cache/
+versions/*/artifacts/
+**/__pycache__/
+!research/frozen-main-source/network/rpc-public.pem

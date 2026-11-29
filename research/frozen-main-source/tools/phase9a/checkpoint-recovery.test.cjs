@@ -1,0 +1,2 @@
+const {test}=require('node:test'),assert=require('assert/strict'),{requireSafePrefix}=require('./recover-index-checkpoint.cjs');
+test('cursor recovery refuses changed prefix,business suffix,and unresolved pending state',()=>{const p={number:100,hash:'known'};assert.doesNotThrow(()=>requireSafePrefix(p,Array(4).fill('known'),[2,99],0));assert.throws(()=>requireSafePrefix(p,['wrong','known','known','known'],[2],0));assert.throws(()=>requireSafePrefix(p,Array(4).fill('known'),[101],0));assert.throws(()=>requireSafePrefix(p,Array(4).fill('known'),[2],1));});

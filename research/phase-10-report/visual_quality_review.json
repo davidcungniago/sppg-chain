@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "figuresInspected": 9,
+  "method": "Contact sheet plus full-resolution proof and validity-flow figures",
+  "exports": [
+    "PNG350dpi",
+    "SVG"
+  ],
+  "corrections": [
+    "Explicitly distinguish12excludednamespacesfrom6invalidgroupattempts",
+    "Labelallfourvalidatorsinresourcelegend"
+  ],
+  "limitations": "Runpoints may overlap when gas effects are nearlyidentical;individualvalues inCSV"
+}

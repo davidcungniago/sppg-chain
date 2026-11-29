@@ -1,0 +1,122 @@
+{
+  "version": "demo-12a1",
+  "chainId": 20261201,
+  "startBlock": 15,
+  "deployments": [
+    {
+      "name": "InstitutionRegistry",
+      "address": "0x0D12c3d746c0667C456C1f47a0C6b942006Da880",
+      "bytecode_keccak256": "0xb9d039aaab1d2c0eaec717701a14677d927abf0e57aa93b6d0a21473fd17c470",
+      "transactionHash": "0x71abad5fdb8f1179c81b33ce37995d41c1714d66079bb07665391dadab455c98",
+      "transaction_hash": "0x71abad5fdb8f1179c81b33ce37995d41c1714d66079bb07665391dadab455c98"
+    },
+    {
+      "name": "ApprovalWorkflow",
+      "address": "0x1049a0aCdadD16869f0eBFF86dDE8C275A80b71F",
+      "bytecode_keccak256": "0xd595feb155913116984143f28e3138b972d43f9a3e2c837961695f14d6b5348e",
+      "transactionHash": "0x25b7ae573d1228b9c6b82b1deb47f6b8204a7b657881cd734b91cd5bbcafd3bc",
+      "transaction_hash": "0x25b7ae573d1228b9c6b82b1deb47f6b8204a7b657881cd734b91cd5bbcafd3bc"
+    },
+    {
+      "name": "EvidenceAnchoring",
+      "address": "0xB9f23A0b5726A4Dab99409e24A5911AC62998Ee6",
+      "bytecode_keccak256": "0x87cf84dc86f699565ba8feb1b7c79e347b637e00c0b90154149f67c7aed56527",
+      "transactionHash": "0xaf6bfa9a07ff83af031ac9100c960a486f9ce832be42d72d5da8571d47d20cef",
+      "transaction_hash": "0xaf6bfa9a07ff83af031ac9100c960a486f9ce832be42d72d5da8571d47d20cef"
+    },
+    {
+      "name": "PaymentAuthorization",
+      "address": "0xE59805fD668cC970fb068DABBb8a457610Bb9081",
+      "bytecode_keccak256": "0x547afabcbb5c121a6275efe08ce67da35fe034f864bb340daf73ac58a33652b5",
+      "transactionHash": "0x206c3acda3e6858c9e77233a198e62227831e94c6805fedb62cf7efeb5edcb3a",
+      "transaction_hash": "0x206c3acda3e6858c9e77233a198e62227831e94c6805fedb62cf7efeb5edcb3a"
+    },
+    {
+      "name": "ProjectProposal",
+      "address": "0x3E38D2081f79AF051832A5CE4D2eF24faEE60Dd9",
+      "bytecode_keccak256": "0x8c0ac26e117358bbedf2f97f2e6927affc4a9b1a145e0f50e2ff20fbb447e336",
+      "transactionHash": "0x24849c198f2d127dbc7b51d6a6e4a25db961a546d0aea5de7924c3799848a17b",
+      "transaction_hash": "0x24849c198f2d127dbc7b51d6a6e4a25db961a546d0aea5de7924c3799848a17b"
+    }
+  ],
+  "accounts": [
+    {
+      "who": "0x50D1385C5fE36b93C589A7B5c239B93000E57503",
+      "institution": 0,
+      "scope": "0xaff5e038c4874c902c136326e42fdaab85c991fe6a095eecadbf8fdfbd84a373",
+      "roles": 70
+    },
+    {
+      "who": "0xF957806F9C38abD302b96D68449016e7B638beC7",
+      "institution": 1,
+      "scope": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "roles": 1
+    },
+    {
+      "who": "0x341E9AABb492ed91D8377593c0ba897E68Db7799",
+      "institution": 2,
+      "scope": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "roles": 1
+    },
+    {
+      "who": "0xBC5559b1e6804b04615D1aa2245d85BAd3afDA16",
+      "institution": 3,
+      "scope": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "roles": 1
+    },
+    {
+      "who": "0x0f08CBE54Fb90e5a6c11e2845871b199BF68Bc54",
+      "institution": 4,
+      "scope": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "roles": 1
+    },
+    {
+      "who": "0xC2D648C1369ed8Ad49CcA2324ECb012D915600c8",
+      "institution": 0,
+      "scope": "0xb9852c58f484e7527ea4fa1ee8ff9b4dcc03df8a874b7f90c91a1d322696d98c",
+      "roles": 8
+    },
+    {
+      "who": "0x0Ce60e4F8C221972efCF620D67F9A25e5E2DaD18",
+      "institution": 0,
+      "scope": "0x3ac73bf62ccda0a18339d74e7d38d07292c38c396ebef8814237663ec6be4b38",
+      "roles": 16
+    },
+    {
+      "who": "0xAb755d84b2B8cAA00e097363A4Ea74a0B329aa48",
+      "institution": 0,
+      "scope": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "roles": 32
+    },
+    {
+      "who": "0x272Ba975d9d70081A867096b322545E7dabca968",
+      "institution": 0,
+      "scope": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "roles": 128
+    }
+  ],
+  "entities": {
+    "sppg": "0xaff5e038c4874c902c136326e42fdaab85c991fe6a095eecadbf8fdfbd84a373",
+    "vendor": "0xb9852c58f484e7527ea4fa1ee8ff9b4dcc03df8a874b7f90c91a1d322696d98c",
+    "school": "0x3ac73bf62ccda0a18339d74e7d38d07292c38c396ebef8814237663ec6be4b38"
+  },
+  "historicalBenchmark": false,
+  "databaseSchema": "demo_12a1",
+  "documentRoot": "demo-storage",
+  "frontendUrl": "http://127.0.0.1:5183",
+  "backendUrl": "http://127.0.0.1:3115",
+  "genesisSHA256": "1632b5add790da5b409dc146904863d98509e028166825b725263eff5da7e34c",
+  "consensusConfigurationChanged": false,
+  "isolatedChainIdChanged": true,
+  "validatorCount": 4,
+  "observerCount": 1,
+  "observerVoting": false,
+  "observerDirectHostRPC": false,
+  "readOnlyGatewayPort": 19549,
+  "wslMemoryGiB": 3,
+  "validatorMemoryMiB": 512,
+  "jvmMaximumHeapMiB": 256,
+  "historicalValidatorsPaused": true,
+  "historicalBackendPaused": true,
+  "historicalVolumesDeleted": false
+}
