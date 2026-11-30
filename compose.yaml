@@ -1,0 +1,39 @@
+name: sppg-public-demo
+include:
+  - path: .runtime/demo/compose.json
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    image: sppg-chain-demo-local
+    init: true
+    restart: "no"
+    mem_limit: 256m
+    volumes:
+      - ./.runtime/demo:/runtime
+    networks: [rpc, consensus]
+    depends_on: [postgres, bgn, pemda, inspektorat, kemendikdasmen, gateway]
+    ports:
+      - "127.0.0.1:3215:3215"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3215/health/ready',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  frontend:
+    image: sppg-chain-demo-local
+    init: true
+    restart: unless-stopped
+    mem_limit: 192m
+    working_dir: /app/versions/demo/frontend
+    environment:
+      SPPG_CONTAINER: "true"
+    command: ["node", "node_modules/vite/bin/vite.js"]
+    networks: [rpc]
+    ports:
+      - "127.0.0.1:5283:5283"
+    depends_on:
+      backend:
+        condition: service_healthy

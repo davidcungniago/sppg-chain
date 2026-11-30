@@ -20,6 +20,18 @@ Stack: Solidity0.8.28/London, OpenZeppelin5.0.2, Besu26.11.2, TypeScript/Fastify
 
 Hasil:45run,15paired comparison groups,15.750measured records,750warm-up,6.310measured transactions,16.500packages tercatat independently verified. GroupA990record/run: gas/record306300.51individual,264003.80batch10,254514.16batch30; penurunan13.81%/16.91%. Pada0.2record/s singletonbatch menambah gas~32.41%; overloadteruji mengurangi P95 pipeline~89.9%. Exact sign-flip n5 tidak menetapkan signifikansi5%; throughput serial bukan kapasitas maksimum dan gas bukan penghematan uang.
 
+### Menjalankan demo dengan Docker Compose
+
+Untuk runtime demo yang sudah diinisialisasi dan memiliki deployment, jalankan dari direktori ini:
+
+```powershell
+docker compose up -d
+```
+
+Buka http://127.0.0.1:5283. Backend menunggu database dan RPC; startup awal dapat memerlukan beberapa menit. Periksa status dengan `docker compose ps` dan log dengan `docker compose logs --tail 100 backend`. Hentikan tanpa menghapus data dengan `docker compose stop`. Jangan gunakan `docker compose down -v` karena menghapus volume.
+
+Compose memakai `.runtime/demo` dan volume `sppg-public-demo` yang sudah ada. Pada instalasi baru, ikuti langkah inisialisasi, migrasi, deployment, dan seed di bawah sekali saja; jangan ulangi `network:init` atau `deploy` pada runtime yang sudah memiliki data. Compose ini adalah demo lokal dan mengaktifkan lab relay, bukan konfigurasi produksi. Setelah mengubah source, jalankan `docker compose up -d --build`. Docker Desktop dan WSL2 harus siap; port 5283, 3215, 26435, dan 21545?21549 harus tersedia.
+
 Prasyarat: Node22, npm11, Python3.12, Docker Desktop Linux/Compose, WSL2 3GB dan pagefile Windows aktif. Host uji adalah satu laptop; simpan resource baseline sebelum menjalankan jaringan. Hindari dua jaringan sekaligus.
 
 ```powershell
