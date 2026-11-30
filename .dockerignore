@@ -1,0 +1,17 @@
+.git
+.runtime
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/build
+**/cache
+**/artifacts
+evidence
+third-party
+research
+versions/historical
+provenance
+*.key
+*.pem

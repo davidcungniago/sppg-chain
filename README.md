@@ -37,6 +37,17 @@ npm run backend:demo -- --lab-relay
 
 Terminal lain: `npm run frontend:demo`. URL frontend5283/backend3215. `network:init` menghasilkan RSAJWT, identitas node/aplikasi, database password dan konfigurasi lokal di `.runtime/demo`. Kredensial akun ada di `.runtime/demo/secrets/users-new-*.json`; jangan commit. Wallet aplikasi harus cocok dengan sesi; backend tidak menandatangani sebagai institusi. Flag lab-relay hanya mengirim signature asli.
 
+### Docker untuk aplikasi demo
+
+Docker Desktop dengan Linux containers diperlukan. Jaringan Besu dan PostgreSQL tetap dibuat oleh launcher di atas; `compose.yaml` di root menambahkan API dan frontend ke jaringan internal demo yang sama. Jalankan `npm ci`, `npm ci --prefix versions/demo/frontend`, `npm run build:demo`, lalu `npm run network:init -- --variant=demo`, `npm run network:up -- --variant=demo`, `npm run db:init -- --variant=demo`, `npm run deploy -- --variant=demo`, dan `npm run seed -- --variant=demo --lab-fixtures` **sekali** untuk runtime baru. Setelah deployment tersedia:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Buka `http://127.0.0.1:5283`; API tersedia di `http://127.0.0.1:3215`. `docker compose logs backend` membantu memeriksa startup. Aplikasi membaca secret dari `.runtime/demo` melalui bind mount lokal; folder ini tetap diabaikan Git. Hentikan aplikasi dengan `docker compose down`, lalu jaringan dengan `npm run network:stop -- --variant=demo`. `down` tidak menghapus volume jaringan. Jika `.runtime/demo` sudah dibuat sebelum setup Docker ini, buat runtime baru hanya jika data lama memang tidak diperlukan; konfigurasi Besu lama tidak memuat nama host container pada allowlist RPC.
+
 Alur: register SPPG/vendor/sekolah → tiga approval BGN/Pemda/Inspektorat → activate → budget dan payment binding governance → proposal → procurement → distribution → school QR+signature → evidence → individual/batch → payment → audit. Script acceptance di `versions/demo/tools/acceptance.cjs` menjalankan fixture sintetis melalui API dan kontrak; bukan benchmark. UI memerlukan wallet EVM yang diimpor lokal dengan identitas sintetis. Research Lab memakai snapshot Phase10 read-only, hanya roleRESEARCH; hasil arsip berbeda dari monitor live.
 
 ```powershell

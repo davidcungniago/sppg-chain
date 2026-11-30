@@ -1,0 +1,35 @@
+name: sppg-demo-app
+
+services:
+  backend:
+    build: .
+    image: sppg-chain-demo:local
+    command: ["node", "scripts/project.cjs", "backend:demo", "--lab-relay"]
+    environment:
+      SPPG_DOCKER_APP: "1"
+    ports:
+      - "127.0.0.1:3215:3215"
+    volumes:
+      - ./.runtime/demo:/app/.runtime/demo
+    networks:
+      - demo_rpc
+    restart: "no"
+
+  frontend:
+    image: sppg-chain-demo:local
+    command: ["node", "scripts/project.cjs", "frontend:demo"]
+    environment:
+      SPPG_DOCKER_APP: "1"
+      SPPG_FRONTEND_PORT: "5283"
+    ports:
+      - "127.0.0.1:5283:5283"
+    depends_on:
+      - backend
+    networks:
+      - demo_rpc
+    restart: "no"
+
+networks:
+  demo_rpc:
+    external: true
+    name: sppg-public-demo_rpc
