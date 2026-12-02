@@ -10,7 +10,12 @@
 **/artifacts
 evidence
 third-party
-research
+research/*
+!research/frozen-main-source
+research/frozen-main-source/*
+!research/frozen-main-source/network
+research/frozen-main-source/network/*
+!research/frozen-main-source/network/genesis.json
 versions/historical
 provenance
 *.key

@@ -39,14 +39,14 @@ Terminal lain: `npm run frontend:demo`. URL frontend5283/backend3215. `network:i
 
 ### Docker untuk aplikasi demo
 
-Docker Desktop dengan Linux containers diperlukan. Jaringan Besu dan PostgreSQL tetap dibuat oleh launcher di atas; `compose.yaml` di root menambahkan API dan frontend ke jaringan internal demo yang sama. Jalankan `npm ci`, `npm ci --prefix versions/demo/frontend`, `npm run build:demo`, lalu `npm run network:init -- --variant=demo`, `npm run network:up -- --variant=demo`, `npm run db:init -- --variant=demo`, `npm run deploy -- --variant=demo`, dan `npm run seed -- --variant=demo --lab-fixtures` **sekali** untuk runtime baru. Setelah deployment tersedia:
+Docker Desktop dengan Linux containers diperlukan. Dari root repository, satu perintah berikut membangun image, membuat jaringan Besu + PostgreSQL, menyiapkan identitas dan database, melakukan deployment kontrak, menanam akun sintetis, lalu menjalankan API dan frontend. Jalankan dari runtime demo baru tanpa jaringan Besu lain yang memakai port yang sama:
 
 ```powershell
 docker compose up --build -d
 docker compose ps
 ```
 
-Buka `http://127.0.0.1:5283`; API tersedia di `http://127.0.0.1:3215`. `docker compose logs backend` membantu memeriksa startup. Aplikasi membaca secret dari `.runtime/demo` melalui bind mount lokal; folder ini tetap diabaikan Git. Hentikan aplikasi dengan `docker compose down`, lalu jaringan dengan `npm run network:stop -- --variant=demo`. `down` tidak menghapus volume jaringan. Jika `.runtime/demo` sudah dibuat sebelum setup Docker ini, buat runtime baru hanya jika data lama memang tidak diperlukan; konfigurasi Besu lama tidak memuat nama host container pada allowlist RPC.
+Buka `http://127.0.0.1:5283`; API tersedia di `http://127.0.0.1:3215`. Startup pertama dapat memerlukan beberapa menit untuk mengunduh image dan deployment. Kredensial login sintetis ditulis ke `.runtime/demo/secrets/users-new-*.json`; jangan commit. `docker compose ps` dan `docker compose logs prepare backend` membantu memeriksa startup. Hentikan seluruh stack dengan `docker compose down`; volume dan identitas lokal tetap tersimpan untuk restart berikutnya. Jika sudah pernah memakai launcher `npm run network:up` pada host, hentikan jaringan lama sebelum menjalankan stack Compose ini agar port tidak bentrok.
 
 Alur: register SPPG/vendor/sekolah → tiga approval BGN/Pemda/Inspektorat → activate → budget dan payment binding governance → proposal → procurement → distribution → school QR+signature → evidence → individual/batch → payment → audit. Script acceptance di `versions/demo/tools/acceptance.cjs` menjalankan fixture sintetis melalui API dan kontrak; bukan benchmark. UI memerlukan wallet EVM yang diimpor lokal dengan identitas sintetis. Research Lab memakai snapshot Phase10 read-only, hanya roleRESEARCH; hasil arsip berbeda dari monitor live.
 
