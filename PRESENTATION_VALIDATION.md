@@ -67,3 +67,156 @@ Dua kegagalan selector tes dipertahankan: formulir sengketa disangka formulir di
 Perintah tes, bukan startup aplikasi: PowerShell `$env:SPPG_ENABLE_SYNTHETIC_DEMO='1'; node scripts/presentation-e2e.cjs`. Jangan menaruh key atau adapter tes dalam bundle produksi. Verifikasi ulang hasil yang sudah selesai memakai `node scripts/presentation-e2e-verify.cjs`, tanpa transaksi bisnis baru.
 
 Batasan yang tetap berlaku: wallet extension umum belum diuji; adapter pengujian mendukung eth_signTransaction dan eth_signTypedData_v4. Website tidak meminta private key. Bukti foto tetap belum didukung; teks sintetis dipakai dalam pengujian ini. Jadi alur inti presentasi telah tervalidasi, sementara dukungan foto dan pengujian wallet pilihan presenter belum boleh diklaim selesai.
+
+
+## Role home and sidebar refinement
+
+Sidebar memakai logo dari pemilik dengan ukuran224px pada desktop, latar hangat yang menyatu, identitas peran, dan navigasi sesuai izin. Seluruh akun nonpublik membuka ringkasan masing-masing setelah login; publik membuka agregat anonim. Tautan URLlangsung publik keoverview internal menampilkan aksesditolak, bukan loading tanpa akhir.
+
+RoleOverview memakai workspaceAPI untuk jumlah pengadaan, distribusi, receipt, evidence, sengketa dan persetujuan. Approval yang menunggu tindakan difilter berdasarkan institusi yang required, belum voted, stateopen dan expiry; suara dihitung perinstitusi, bukan jumlahakun. Researchhome membaca total dari snapshotAPI; publichome hanya memakai field allowlist publicsummary. Angka0 pada antrean kosong tidak diisi data palsu.
+
+Hasil aktual:45pemeriksaan rolehome untuk11akun lulus; ukuran1440/1280/768/390px diperiksa dan screenshot disimpan di `.runtime/presentation/role-homes`. Regresi browser terpisah69pemeriksaan lulus setelah menyesuaikan landinginstitusi keoverview sambil mempertahankan pemeriksaan pusatpersetujuan. Tidak ada transaksi bisnis baru, deploy, perubahan permissionbackend/kontrak atau mainbenchmark pada perbaikan tampilan ini.597artefak penelitian tetap cocok, dan patternscan tidak menemukan secret pada file publikasi yang diperiksa.
+
+Checklist sisa pekerjaan ada di `PRESENTATION_CHECKLIST.md`. Review UI belum berarti dukungan foto atau wallet extension presenter telah selesai.
+
+## Penyelesaian foto dan formulir presentasi (3 Desember 2026)
+
+Perubahan hanya pada versi demonstrasi dan adapter Docker publikasi. Kontrak, schema evidence v2, consensus, dependencies dan baseline penelitian tidak diubah. Dokumentasi alur diperbarui di `PRESENTATION_FLOW.md`.
+
+| Suite / pemeriksaan | Hasil aktual | Bukti lokal |
+| --- | --- | --- |
+| Kontrak demonstrasi | 143 PASS | `.runtime/presentation/photo/contract-regression.log` |
+| Backend smoke | 18 PASS, dua versi; bukan substitusi integrasi | `backend-smoke.log` |
+| Decoder dokumen | 11 PASS; JPEG positif juga lulus pada fixture browser | `decoder-tests.json`, `browser-e2e/state.json` |
+| API regression | 31 PASS | `api-regression.log` |
+| Browser regression setelah perbaikan status | 69 PASS | `browser-regression-final.log` |
+| Keamanan API foto | 14 PASS | `api-security-checks.json` |
+| Browser foto, integritas dan responsive | 10 PASS | `browser-photo-checks.json` |
+| Session race | PASS: stale401 tidak mengakhiri sesi baru | `session-regression.log` |
+| Alur frontend foto baru | 46 transaksi sukses; JPEG individual dan batch 2 PNG sampai settlement | `browser-e2e/state.json` |
+| Receipt lima endpoint | 230 perbandingan konsisten | `browser-e2e/five-node-receipts.json` |
+| Verifier Python melalui observer | 3 proof PASS | `browser-e2e/verification-summary.json` |
+| Preservasi penelitian | 597 berkas cocok; checksum protocol terverifikasi | `research-preservation.log` |
+
+Lokasi bukti pada tabel selain baris pertama relatif terhadap `.runtime/presentation/photo`. Hitungan suite tidak dijumlahkan menjadi klaim jumlah eksperimen independen. Semua transaksi di atas merupakan fixture demonstrasi baru, terpisah dari eksperimen historis. Adapter wallet pengujian terisolasi pada host; private key tidak dimasukkan ke browser atau frontend produksi.
+
+### Perubahan yang diverifikasi
+
+- PNG/JPEG disimpan off-chain; SHA-256 dihitung dari byte asli, bukan string base64. Pengiriman teks lama tetap kompatibel.
+- Maksimum 1 MiB; PNG non-interlaced 8-bit grayscale/RGB/RGBA, maksimum 4 megapiksel dan sisi 4096 piksel. JPEG diperiksa struktur marker dan dimensinya. Ini bukan pemindaian malware atau pembuktian kebenaran foto.
+- Dokumen hanya diakses pemilik yang berwenang atau auditor; unduhan attachment dan nosniff. Publik/vendor lain tidak mendapat foto. Berkas berubah/hilang dan document binding salah ditolak.
+- Pemilih approval mencocokkan payload lengkap, action, target, proposer, status dan expiry. Tiga signature institusi dan validasi kontrak tetap wajib.
+- Migrasi 011 hanya memperluas allowlist media type database demo, berjalan otomatis sebelum backend readiness. Advisory lock dan transaksi per migrasi mencegah penerapan paralel/parsial; startup ulang melewati migrasi yang sudah tercatat.
+- Status pemeriksaan tidak lagi tertinggal pada "Memproses" setelah selesai. Screenshot aktual diperbarui pada 1440,1280,768,390 piksel; tidak ada overflow horizontal pada pemeriksaan otomatis. Review visual desktop/laptop/mobile dilakukan pada foto dan proof.
+
+### Kegagalan dan koreksi yang dipertahankan
+
+1. Selector pengujian memilih field request pada formulir lain: selector diperbaiki; approval yang sudah terkonfirmasi direkonsiliasi.
+2. Selector tombol distribusi ambigu setelah upload/preview ditambahkan: target tombol submit dibuat eksplisit.
+3. Upload foto ditolak constraint PostgreSQL `23514` yang masih text-only: tambah migrasi demo 011, backup database lokal dalam direktori secrets yang dikecualikan, lalu lanjutkan fixture yang sama. Tidak ada transaksi bisnis terkonfirmasi dikirim ulang.
+4. Startup RPC belum siap sempat menghasilkan ECONNREFUSED; retry startup yang sudah dibatasi memulihkan readiness. Ini tidak diklasifikasikan sebagai OOM.
+5. Review screenshot menemukan banner "Memproses" tidak dibersihkan pada pemeriksaan lokal: diperbaiki, 10 pemeriksaan foto dan 69 regresi browser diulang setelah perubahan. Tidak ada pengulangan workflow blockchain.
+
+Log percobaan awal dan recovery disimpan, bukan dihapus. Berkas sintetis yang sengaja dirusak/dipindahkan untuk negative test selalu dipulihkan melalui finally. Bukti screenshot sebelum capture akhir disimpan di `prior-captures`.
+
+### Resource dan batas kesiapan
+
+WSL tetap 3GB; Docker melaporkan memori efektif 3.049.136.128 byte. Batas validator 512 MiB dan heap 256 MiB tidak dinaikkan. Build dilakukan dengan menghentikan hanya proyek Compose ini, mempertahankan volumenya, lalu menjalankan `docker compose up -d`. Sampel Windows committed memory, commit limit, pagefile dan cgroup tersimpan dalam berkas resource dan cgroup. Counter OOM/OOM-kill yang diperiksa pada container saat validasi akhir nol; ini bukan klaim tidak pernah ada OOM pada seluruh riwayat proyek. Sampel paging bukan pengukuran benchmark.
+
+Wallet presenter yang sebenarnya, kamera fisik dan gladi bersih manusia belum diverifikasi. Adaptasi akademik QBFT/EIP-712, lisensi/ownership dan izin publikasi tetap gate terpisah. Keberhasilan pengujian laboratorium tidak menyatakan production readiness.
+
+### Menjalankan ulang pemeriksaan yang aman
+
+`node scripts/presentation-document-tests.cjs`, `node scripts/presentation-photo-api-checks.cjs`, `node scripts/presentation-photo-ui-checks.cjs`, dan `node scripts/presentation-browser-checks.cjs`. Jalankan sequential dengan satu context browser, perhatikan batas login 20/menit. Untuk rekonsiliasi foto tanpa transaksi baru, set `SPPG_DOCUMENT_MODE=photo` lalu jalankan `node scripts/presentation-e2e-verify.cjs`. Jangan mengulang runner E2E pada fixture berstatus passed. Startup aplikasi tetap `docker compose up -d` dan akses `http://127.0.0.1:5283`.
+
+## Kesiapan pemindai QR dan preflight presentasi
+
+- `Camera.tsx`: stream kamera dilepas pada close, navigasi, kegagalan preview dan permintaan izin yang selesai setelah cancel; hasil deteksi yang datang terlambat diabaikan. Pembacaan di satu sesi diproses berurutan. QR non-token tidak mengganti input manual. Scan hanya mengisi review, tanpa consume token/signature/submit transaksi otomatis.
+- 14 pemeriksaan kamera PASS dengan stream/detector sintetis dan satu context browser. Hasil ini tidak memverifikasi kamera fisik maupun akurasi decoding optik. Screenshot diperiksa pada empat ukuran layar, termasuk fallback mobile 390px.
+- Preflight read-only PASS: 11 pemeriksaan terhadap layanan aktual, lima sesi/peran, dua proof distribusi yang sudah settled, validator/observer, arsip dan agregat publik. Nol transaksi blockchain baru.
+- Regresi browser yang relevan setelah perubahan kamera: 69 PASS. Kontrak dan backend business validation tidak diubah; suite kontrak sebelumnya tidak diulang tanpa alasan.
+- Percobaan awal browser dimulai sebelum frontend selesai startup dan gagal koneksi. Bukti dipertahankan dalam `camera-tests-first.log`; runner ditambah readiness gate sebelum membuka browser, kemudian lulus. Startup Docker yang tertunda tidak diklasifikasikan sebagai OOM.
+
+Bukti baru ada di `.runtime/presentation/rehearsal`: `camera-checks.json`, `camera-tests-ready.log`, `preflight.json`, `browser-regression.log`, `camera-fallback-*.png`. Panduan perangkat dan wallet: `PRESENTATION_REHEARSAL.md`. Identitas wallet presenter dan pengujian hardware tetap pending.
+
+## Integrasi MetaMask dan wallet gateway demo
+
+Target wallet presenter kini MetaMask. Jalur lama signed-raw tetap tersedia bagi provider kompatibel lainnya; jika MetaMask gagal, aplikasi tidak beralih diam-diam ke metode lain atau meminta nonce baru. `eth_sendTransaction` memakai intent yang dipersiapkan/diperiksa backend, lalu signed raw transaction dari wallet diterima melalui gateway lokal terbatas. Jalur EIP-712 institusi/sekolah tetap memakai signature wallet masing-masing.
+
+Source utama: `versions/demo/frontend/src/wallet.ts`, `Presentation.tsx`, `TransactionRetry.tsx`, `versions/demo/backend/src/wallet-bridge.ts`, migrasi demo `012_wallet_intents.sql`, dan entrypoint `scripts/docker-demo.cjs`. Tidak ada perubahan kontrak, validator membership, consensus, batas resource, dependency lockfile, schema evidence v2, atau protokol penelitian historis.
+
+| Pemeriksaan aktual | Hasil | Bukti di `.runtime/presentation/metamask` |
+| --- | --- | --- |
+| Gateway security terhadap API/PostgreSQL/Besu aktual | 27 PASS; tidak mengirim transaksi blockchain pada skenario negatif | `gateway-security-final.log`, `gateway-security-checks.json` |
+| Browser protokol MetaMask, proposal dan tiga approval | 6 transaksi sukses; 3 typed signatures terpisah; tidak memanggil eth_signTransaction | `browser-state.json`, `browser-recovery.log` |
+| Guard akhir setelah hardening atomik | 2 transaksi sukses; 4 panggilan raw RPC konkuren menghasilkan 2 hash unik | `final-guard-state.json`, `final-guard-recovery.log` |
+| Receipt lima endpoint, canonical prefix dan deployed bytecode | 8 transaksi, 40 perbandingan receipt konsisten, 5 kontrak cocok | `receipt-verification.json`, `five-node-receipts.json` |
+| Backend smoke | 18 PASS; dua versi, termasuk kegagalan dependency terisolasi | `backend-smoke.log` |
+| API regression | 31 PASS | `api-regression.log` |
+| Browser regression dengan pacing login | 69 PASS | `browser-regression-paced.log` |
+| Wallet panel empat viewport dan extension tidak tersedia | PASS pada 1440,1280,768,390px | `wallet-visual-results.json`, `wallet-visual-loaded.log` |
+| Artefak penelitian | 597 checksum cocok dan protocol checksum terverifikasi | `research-preservation.log` |
+| Credential transport dalam log backend | Tidak ditemukan credential gateway aktif pada log yang diperiksa | `receipt-verification.json` |
+
+Hitungan antar-suite tidak dijumlahkan menjadi jumlah observasi penelitian. Enam transaksi frontend dilakukan sebelum penambahan guard atomik akhir; dua smoke transaksi dan seluruh pemeriksaan keamanan/regresi berikutnya memvalidasi build akhir. Semua receipt tetap direkonsiliasi pada build akhir. Pengujian protokol menggunakan adapter signer host: **bukan uji extension MetaMask yang terpasang manusia**. Dua workflow anchoring/payment yang sudah selesai pada fixture sebelumnya tidak diulang.
+
+### Security boundary dan recovery
+
+- Capability transport dibuat pada runtime dalam direktori secrets yang dikecualikan Git, hanya dikirim sebagai konfigurasi jaringan kepada akun tulis terautentikasi. Ia tidak memuat kunci JWT/validator/institusi dan tidak cukup untuk membuat transaksi bisnis.
+- Intent mengikat owner/session family, sender, chain, target, calldata, value, nonce dan batas gas; penerimaan berlaku lima menit. Signature akun dan izin chain diperiksa lagi. Claim memeriksa status/expiry/sesi secara atomik; cancel tidak menerima signature yang sudah diklaim.
+- Metode admin/debug/personal, eth_sendTransaction pada RPC server, eth_getLogs, akun tak terdaftar dan transaksi tak terkait ditolak. Ada batas ukuran body/batch dan rate; origin browser dibatasi pada loopback aplikasi dan extension, bukan wildcard internet.
+- Raw transaction disimpan sebelum broadcast melalui layanan transaksi yang sudah ada. UI menyimpan hanya user ID, intent ID dan hash pada sessionStorage. Respons hilang dipulihkan dengan reload dan pemeriksaan intent tanpa signature baru.
+- Renewal sesi mempertahankan timestamp keluarga sesi dengan presisi database; logout dan expiry menolak intent belum diklaim. In-flight transaction yang sudah diterima harus direkonsiliasi, bukan diasumsikan batal karena logout.
+- Tidak ada private key institusi baru di backend. Relayer signature EIP-712 tetap memerlukan signature institusi yang sesuai; signer wallet tidak diganti oleh password atau credential transport.
+
+### Percobaan gagal yang dipertahankan
+
+1. Browser test pada skenario respons sengaja hilang membaca flag test terlalu cepat. Transaksi sudah berhasil: receipt dan hash direkonsiliasi dahulu, lalu runner diperbaiki agar menunggu kondisi yang disengaja. Tidak ada pengulangan transaksi tersebut.
+2. Rebuild guard sempat gagal karena quoting SQL pada TypeScript. Ini adalah kesalahan sintaks/exit 2, bukan OOM. Quoting diperbaiki; compiler dan build akhir lulus. Bukti build gagal tetap disimpan.
+3. Smoke cancellation awal memakai argumen ABI yang kurang. Backend menolak payload sebelum broadcast; createProposal yang sudah sukses dipertahankan. Reason bytes32 ditambahkan dan hanya cancellation yang dilanjutkan.
+4. Regresi browser sesudah beberapa suite autentikasi mencapai limit login, didukung HTTP429 pada log. Limit produksi tidak diubah; pacing 6,5 detik antar-login ditambahkan dan suite diulang secara sequential. Log dan checkpoint parsial dipertahankan.
+5. Capture wallet awal terjadi saat workspace masih loading. Screenshot awal dipertahankan; capture akhir menunggu role overview dimuat.
+
+### Operasional dan batas klaim
+
+Startup tetap `docker compose up -d`; migrasi demo 012 otomatis. Endpoint web tetap `http://127.0.0.1:5283`; tidak ada port RPC publik baru atau penghapusan volume. WSL tetap 3GB, validator cap 512MiB dan heap 256MiB. Sampel Windows memory/pagefile serta cgroup disimpan; OOM counters yang diperiksa pada container validasi akhir nol. Ini bukan klaim pengujian stabilitas produksi atau atribusi lengkap native memory.
+
+Panduan perangkat: `METAMASK_DEMO_GUIDE.md`. Import akun aplikasi sintetis dan persetujuan popup dilakukan secara pribadi pada extension resmi. URL RPC mengandung credential transport dan tidak boleh dipublikasikan/discreen-share. Extension asli, kamera fisik, gladi penuh manusia dan persetujuan akademik tetap belum terverifikasi. Jangan menyebut hasil ini production-ready atau bagian dari benchmark historis.
+
+## Pemindai QR lintas browser (3 Desember 2026)
+
+Pemeriksaan browser yang tersedia menunjukkan `mediaDevices.getUserMedia` tersedia tetapi `BarcodeDetector` tidak tersedia. Itu adalah browser otomasi terpisah, bukan pembuktian konfigurasi seluruh browser pribadi pemilik. Pemilik juga mengonfirmasi MetaMask belum terpasang. Tidak ada runtime Windows `node_repl` yang tersedia untuk otomasi desktop pada sesi ini; inspeksi browser menggunakan koneksi Playwright terpisah, tanpa mengakses profil pribadi atau meminta izin kamera fisik.
+
+Kekurangan teknis pemindai ditangani dengan `versions/demo/frontend/src/qr-reader.ts`: bila detector native tidak tersedia/tidak mendukung QR, decoder lokal jsqr@1.4.0 dimuat saat kamera diminta. Decoder menerima frame canvas pada perangkat; tidak mengirim piksel/video ke backend. Sisi frame maksimum 800 piksel, area maksimum 480.000 piksel; pemindaian tetap sequential dengan jeda dan release stream yang sudah diuji. Masukan token manual tetap tersedia bila kamera/izin tidak tersedia. Scan tidak memberi otorisasi konfirmasi.
+
+| Suite / bukti baru | Hasil aktual |
+| --- | --- |
+| Decoder piksel QR dari encoder terpisah | 6 PASS: empat rotasi, konten non-receipt, frame kosong |
+| Stream video canvas dengan decoder asli, bukan hasil detector mock | 12 PASS: empat rotasi, frame 1600x1200, batas 480.000 piksel, URL ditolak sebagai receipt, frame kosong, lazy loading, release stream, review responsive, nol business submission, lisensi terlayani |
+| Regresi lifecycle kamera | 14 PASS; dua pemeriksaan detector tidak tersedia kini menguji fallback lokal, bukan memaksa manual |
+| Regresi browser | 69 PASS setelah perubahan decoder; setelah koreksi teks bantuan saja, final Docker build kembali lulus 12 pemeriksaan video |
+| Preflight layanan/bukti lama | 11 PASS, nol transaksi blockchain baru |
+| Preservasi penelitian | 597 checksum cocok, protocol checksum terverifikasi |
+| Grafik modul build | 0 modul paket Node ws dalam bundle browser; jsqr dimuat pada chunk terpisah sekitar 130,72 kB / gzip 47,46 kB pada build instrumentasi |
+
+Raw evidence di `.runtime/presentation/qr-portability`: `pixel-checks.json`, `video-decoder-checks.json`, `video-decoder-summary.json`, `camera-regression.log`, `browser-regression.log`, `video-checks-final-build.log`, `preflight.log`, `research-preservation.log`, `bundle-dependency-review.json`, serta screenshot empat viewport. Semua QR test berisi data sintetis dan **bukan backend grant valid**; screenshot review tidak boleh disebut receipt sekolah yang sah. Test stream/pixel tidak membuktikan kamera fisik presenter telah diuji. Tidak ada pengulangan transaksi lama maupun benchmark historis.
+
+### Dependency dan attribution
+
+Hanya jsqr@1.4.0 ditambahkan pada dependency graph frontend demo; versi dan integrity seluruh package lama dipertahankan. Root lockfile, frontend historis dan dependency penelitian tidak dimodifikasi. Direktori install diperiksa sebagai direktori nyata, bukan junction workspace. Dependency dipin berikut integrity, dan install memakai ignore-scripts. Source resmi: https://github.com/cozmo/jsQR, gitHead paket 49a9633931fb8030ac2fc9cecc121d6e5a19f9a3. Lisensi yang diperiksa adalah **Apache-2.0**, bukan MIT. LICENSE asli dipertahankan di third-party dan aset browser; tidak ada NOTICE terpisah pada paket terpasang. Ini tidak memilih lisensi proyek.
+
+Audit npm melaporkan **dua node dependency high** (ethers dan ws), merujuk pada **satu advisory** GHSA-37g9-w4hg-h9qr. Audit terhadap lockfile sebelum penambahan jsqr menunjukkan temuan yang sama. ws@8.21.0 berasal dari ethers@6.17.0; jsqr tidak memperkenalkan advisory tersebut. Advisory upstream menjelaskan DoS automatic pong pada koneksi Node WebSocket; patch upstream 8.23.0. Pada bundle browser yang diinspeksi, paket Node ws tidak disertakan; ethers memakai mapping browser. Backend demo dikonfigurasi untuk HTTP JSON-RPC, bukan WebSocket. Ini adalah batas paparan konfigurasi sekarang, bukan klaim paket bebas kerentanan. Sebelum mengaktifkan jalur Node WebSocket, dependency harus ditangani melalui patch terisolasi dan regresi tersendiri. Tidak dijalankan audit fix force atau downgrade ethers, dan dependency baseline historis tidak diubah. Raw audit sebelum/sesudah serta JSON normalisasi dipertahankan. Referensi: https://github.com/advisories/GHSA-37g9-w4hg-h9qr.
+
+### Yang masih memerlukan presenter
+
+MetaMask belum terpasang menurut konfirmasi pemilik; install extension resmi, import akun sintetis secara pribadi, dan gladi extension asli tetap pending. Kamera fisik dan persetujuan akademik juga tetap pending. Startup tetap `docker compose up -d` dan web port 5283; WSL tetap 3GB. Guide `PRESENTATION_REHEARSAL.md` diperbarui agar tidak lagi menyatakan BarcodeDetector native sebagai syarat mutlak.
+
+## Dashboard warm surface refinement
+
+Permintaan pemilik: kartu ringkasan, tabel dan area kosong memiliki isi visual serta tidak berupa bidang putih polos. Implementasi menambahkan `MetricCards.tsx` untuk empat kartu metrik dengan ikon semantik, motif dekoratif dan latar clay/honey/sage/slate yang lembut. RoleOverview dan ringkasan publik memakai komponen yang sama; nilai tetap diambil dari perhitungan/API yang sudah ada.
+
+Tabel memakai header krem, baris berselang dan hover yang konsisten. Panel, budget legend dan input memakai permukaan hangat. Antrean approval kosong memiliki emblem serta diagram netral BGN/Pemda/Inspektorat berlabel aturan registrasi/proposal. Diagram itu adalah ilustrasi kebijakan, bukan status persetujuan request tertentu. Tidak ada angka, persentase pertumbuhan, tren atau aktivitas fiktif yang ditambahkan.
+
+Validasi aktual: 45 pemeriksaan role-home pada 11 akun PASS, termasuk nilai metrik versus API dan penolakan akses internal oleh publik. Capture tersedia pada 1920,1440,1280,768,390px di `.runtime/presentation/warm-dashboard/role-homes`. Setelah penggelapan dua label kecil, build akhir divalidasi pada BGN/SPPG/publik di empat viewport (12 capture). Nilai metrik tidak berubah saat viewport berganti; rasio kontras empat pasangan label kartu yang diperiksa 5,51 / 4,85 / 5,39 / 5,79. Ini bukan klaim audit aksesibilitas lengkap. Review visual memeriksa empty state BGN, tabel berisi SPPG dan angka publik pada desktop/mobile.
+
+Bukti: `role-home-checks.log`, `final-visual.log`, `final/visual-review.json` dan screenshot dalam direktori warm-dashboard. Tidak ada transaksi bisnis baru atau perubahan validasi backend/kontrak pada iterasi desain ini. Source backend yang sudah berubah pada tahap sebelumnya tetap dipertahankan. Build dilakukan dengan stop hanya proyek Compose ini, mempertahankan volume, lalu up kembali; startup tetap `docker compose up -d` dan URL http://127.0.0.1:5283. MetaMask asli ditunda sesuai arahan pemilik.

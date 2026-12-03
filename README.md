@@ -73,3 +73,17 @@ Struktur: `versions/{historical,demo}` aplikasi; `research` pilot/main/analysis 
 Shutdown: `npm run network:stop -- --variant=demo`; tidak menghapus volume. Restart dengan network:up, periksa ready lalu lanjutkan journal. Jangan ulang deploy bila manifest ada. Jika Docker belum siap: `docker info`; periksa engineLinux/WSL sebelum retry. RPC memerlukan JWT; periksa chainID dan bytecode. PostgreSQL perlu siap sebelum migration; kegagalan transaksi migration harus ditinjau sebelum retry. Konflik port: cari proses pemilik, jangan hentikan proyek lain. Pada tekanan memori simpan log dan jeda hanya project sendiri; tidak menaikkan WSL/heap secara otomatis.
 
 Lihat SECURITY.md, LIMITATIONS.md, THIRD_PARTY_NOTICES.md dan CONTRIBUTORS.md. AF3 PBFT→QBFT dan EIP-712 approval merupakan adaptasi akademik pending. Tidak ada realIoT, dana nyata atau klaim fullAF3/productionready. Integritas kriptografi tidak membuktikan kejadian fisik. Pengembangan kode dan dokumentasi dibantu AI; anggota wajib memeriksa dan melakukan kontribusi autentik sendiri. Lisensi proyek belum ditetapkan pemilik; publikasi belum diotorisasi.
+
+## Dokumen foto pada demonstrasi presentasi
+
+Versi demo menerima TXT UTF8 serta foto PNG/JPEG sintetis (maksimum 1 MiB). Gunakan berkas yang sama saat membuat distribusi dan saat mengunggah evidence. Verifikasi proof mendukung byte berkas asli. PNG dibatasi 8-bit non-interlaced grayscale/RGB/RGBA dan maksimum 4 megapiksel; JPEG memakai validasi struktur dan dimensi. Validasi bukan pemindaian malware. Jangan gunakan foto anak atau data pribadi.
+
+Backend Docker menerapkan migrasi pending pada schema demo secara otomatis sebelum readiness. Startup tetap `docker compose up -d`; data historis dan kontrak tidak dimigrasi. Panduan lengkap: [PRESENTATION_FLOW.md](PRESENTATION_FLOW.md), status pengujian: [PRESENTATION_VALIDATION.md](PRESENTATION_VALIDATION.md).
+
+## Integrasi MetaMask (versi demo)
+
+Buka panel **Wallet transaksi** untuk menyiapkan jaringan dan memeriksa alamat akun. Transaksi MetaMask memakai gateway loopback ber-capability dan intent payload yang diotorisasi, bukan RPC Besu terbuka. Private key institusi tetap pada wallet. Panduan import akun sintetis, jaringan, pemulihan dan batas pengujiannya tersedia di [METAMASK_DEMO_GUIDE.md](METAMASK_DEMO_GUIDE.md). Startup tetap `docker compose up -d`; schema demo menerapkan migrasi 012 secara otomatis. Historical research tidak menggunakan jalur ini.
+
+## Pemindaian QR
+
+Browser tanpa BarcodeDetector native kini menggunakan decoder lokal ketika kamera dibuka. Piksel tidak diunggah; hasil scan tetap harus melalui identitas sekolah, nonce/expiry, tanda tangan dan validasi backend. Bila kamera tidak dapat digunakan, input token manual tetap tersedia. Lisensi decoder Apache-2.0 disertakan pada source dan aset browser; lihat THIRD_PARTY_NOTICES.md. Pengujian kamera fisik tetap bagian gladi presenter.

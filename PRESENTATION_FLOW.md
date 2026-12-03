@@ -1,4 +1,4 @@
-﻿# Alur Presentasi SPPG-Chain
+# Alur Presentasi SPPG-Chain
 
 Semua data, saldo, institusi, dan dokumen adalah simulasi akademik. Versi demo ini terpisah dari baseline eksperimen empat validator. Jangan menjalankan benchmark atau menghapus volume untuk presentasi.
 
@@ -44,4 +44,13 @@ Login sebagai research untuk membuka arsip Phase 10: 45 run, 15 kelompok perband
 
 ## Kondisi yang belum selesai
 
-Panduan ini menjelaskan urutan kerja; laporan pengujian transaksi baru tersedia pada bagian Continuation di PRESENTATION_VALIDATION.md. Password pendek sudah diterapkan pada runtime demo laptop ini; instalasi baru perlu menjalankan reset secara eksplisit. Foto sintetis belum didukung; input bukti saat ini teks UTF-8. Persetujuan akademik adaptasi PBFT ke QBFT dan model approval EIP-712 tetap perlu ditindaklanjuti.
+Panduan ini menjelaskan urutan kerja; laporan pengujian transaksi baru tersedia pada bagian Continuation di PRESENTATION_VALIDATION.md. Password pendek sudah diterapkan pada runtime demo laptop ini; instalasi baru perlu menjalankan reset secara eksplisit. Dokumen sekarang mendukung TXT UTF8 serta PNG/JPEG sintetis maksimum 1 MiB. Pilih berkas yang sama pada distribusi dan evidence; digest dihitung dari byte asli. PNG dibatasi 8-bit non-interlaced grayscale/RGB/RGBA, maksimum 4 megapiksel dan sisi 4096 piksel. Foto tidak membuktikan pengiriman fisik. Persetujuan akademik adaptasi PBFT ke QBFT dan model approval EIP-712 tetap perlu ditindaklanjuti.
+
+
+## Pemilihan approval dan bukti foto
+
+Pada eksekusi registrasi, pengadaan, dan pembayaran, isi field bisnis dahulu lalu klik **Pilih persetujuan yang cocok**. Aplikasi mencocokkan target kontrak, action, proposer, subject, payload, kelengkapan approval, status dan expiry; hasil tetap divalidasi kontrak saat eksekusi. Jika tidak ada kecocokan, ajukan request dan gunakan tiga akun institusi secara independen. ID manual tetap tersedia untuk audit.
+
+Untuk foto, gunakan gambar sintetis tanpa data pribadi. File diperiksa ukuran dan strukturnya pada backend, disimpan off-chain dengan nama digest SHA-256, dan diunduh sebagai attachment melalui akses terautentikasi. Validasi struktur bukan pemindaian malware menyeluruh. Verifikasi independen mendukung file binary yang sama; jangan mengubah gambar setelah digest distribusi dibuat.
+
+Saat `docker compose up -d`, entrypoint backend menerapkan migrasi pending hanya pada database demo, dengan lock dan transaksi per migrasi. Data dan volume tetap dipertahankan. Jangan menjalankan `down -v`.

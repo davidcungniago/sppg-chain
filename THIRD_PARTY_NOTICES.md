@@ -244,3 +244,7 @@ Preserve copyright and license with copies or substantial portions; inspect noti
 
 
 Besu dan Node-RED: Apache-2.0; PostgreSQL: PostgreSQL License. Image dirujuk melalui digest dan tidak dibundel. Votaris merupakan referensi teknis, bukan template domain yang disalin. Dependency development web3-utils berlisensi LGPL-3.0: review distribusi/bundling bila menyertakan kodenya; saat ini hanya manifest.
+
+## jsqr@1.4.0 (demonstration frontend addition)
+
+SPDX: Apache-2.0. Direct dependency only in the final demonstration frontend. Upstream: https://github.com/cozmo/jsQR, published gitHead 49a9633931fb8030ac2fc9cecc121d6e5a19f9a3. Package integrity is pinned in the frontend lockfile. Unmodified LICENSE is preserved at `third-party/licenses/jsqr_1.4.0/LICENSE` and accompanies the browser build at `/licenses/jsqr-LICENSE.txt`. The installed package contains no separate NOTICE file. Its generic license appendix is preserved as supplied; no copyright holder/date is invented. Retain applicable upstream notices when redistributing the package or browser bundle. This does not select a license for SPPG-Chain or alter the historical dependency baseline.

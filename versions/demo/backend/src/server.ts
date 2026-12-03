@@ -21,7 +21,7 @@ db.on('error',(error:any)=>console.error(JSON.stringify({level:'error',event:'DA
 const chain=new ChainService(db,provider,process.cwd(),process.env.SPPG_MANIFEST||(()=>{throw Error('SPPG_MANIFEST required; use repository launcher');})(),process.env.SPPG_RELAYER_ADDRESS);
 if(process.env.SPPG_RELAYER_PRIVATE_KEY){chain.relayerWallet=new Wallet(process.env.SPPG_RELAYER_PRIVATE_KEY);if(chain.relayerWallet.address.toLowerCase()!==chain.relayer.toLowerCase())throw Error('Relayer wallet mismatch');}
 chain.experimentId=process.env.SPPG_EXPERIMENT_ID||undefined;
-const app=createApp(db,process.env.SPPG_DOCUMENT_ROOT||'backend/data/documents',chain);
+const app=createApp(db,process.env.SPPG_DOCUMENT_ROOT||'backend/data/documents',chain,{walletRpcCapability:process.env.SPPG_WALLET_RPC_CAPABILITY});
 let timer:NodeJS.Timeout;let busy=false;
 async function stop(){clearInterval(timer);await app.close();await db.end();provider.destroy();}
 process.once('SIGINT',()=>void stop());process.once('SIGTERM',()=>void stop());
