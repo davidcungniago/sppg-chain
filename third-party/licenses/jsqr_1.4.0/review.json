@@ -1,0 +1,17 @@
+{
+  "package": "jsqr",
+  "version": "1.4.0",
+  "directDependency": true,
+  "scope": "demo frontend only",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/cozmo/jsQR",
+  "publishedGitHead": "49a9633931fb8030ac2fc9cecc121d6e5a19f9a3",
+  "integrity": "sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==",
+  "licenseSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+  "separateNoticeInInstalledPackage": false,
+  "upstreamFilesModified": false,
+  "copyrightTreatment": "Original generic license appendix retained; no named holder or year invented",
+  "browserCopy": "versions/demo/frontend/public/licenses/jsqr-LICENSE.txt",
+  "projectLicenseSelected": false,
+  "status": "DEPENDENCY_LICENSE_COPY_AND_ATTRIBUTION_PRESERVED"
+}

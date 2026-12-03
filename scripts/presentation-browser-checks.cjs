@@ -20,13 +20,15 @@ await page.getByLabel('Tampilkan kata sandi').click();assert.equal(await page.lo
 
 await page.setViewportSize({width:1440,height:900});
 
+const loginInterval=6500;let lastLogin=0;
 for(const [username,u]of Object.entries(users)){
+const remaining=loginInterval-(Date.now()-lastLogin);if(remaining>0)await page.waitForTimeout(remaining);lastLogin=Date.now();
 
-await page.getByLabel('Nama pengguna',{exact:true}).fill(username);await page.getByLabel('Kata sandi',{exact:true}).fill(u.password);await page.getByRole('button',{name:'Masuk ke ruang kerja',exact:true}).click();await page.getByRole('button',{name:'Keluar',exact:true}).waitFor();pass(username+' browser login');
+await page.getByLabel('Nama pengguna',{exact:true}).fill(username);await page.getByLabel('Kata sandi',{exact:true}).fill(u.password);const loginResponse=page.waitForResponse(r=>r.url().endsWith('/api/auth/login')&&r.request().method()==='POST');await page.getByRole('button',{name:'Masuk ke ruang kerja',exact:true}).click();assert.equal((await loginResponse).status(),200,'browser login must pass without relaxing rate limit');await page.getByRole('button',{name:'Keluar',exact:true}).waitFor();pass(username+' browser login');
 
 if(u.role==='SPPG'){await page.getByRole('heading',{name:'Perjalanan satu distribusi'}).waitFor();pass('SPPG actual distribution journey');for(const [route,title]of [['registration','Registrasi'],['proposals','Proposal proyek'],['procurement','Pengadaan'],['distribution','Distribusi'],['receipt','Penerimaan & QR'],['evidence','Pengelolaan bukti'],['payment','Pembayaran simulasi'],['verification','Verifikasi independen']]){await page.goto('http://127.0.0.1:5283/#'+route);await page.locator('h1').filter({hasText:title}).waitFor();await page.waitForFunction(()=>!document.querySelector('.empty[aria-live]'));await page.screenshot({path:out+'/sppg-'+route+'.png',fullPage:true});pass('SPPG route '+route);}const w=await page.evaluate(async()=>{const r=await fetch('/api/ui/workspace');if(!r.ok)throw Error('workspace');return r.json()});assert(w.distributions.some(d=>d.anchoringMethod===1&&d.settled));assert(w.distributions.some(d=>d.anchoringMethod===2&&d.settled));pass('both actual anchored and settled workflows visible');await page.goto('http://127.0.0.1:5283/#overview');await page.getByText('Wallet transaksi',{exact:false}).click();await page.getByRole('button',{name:'Hubungkan dan periksa wallet'}).click();await page.getByText('Wallet belum tersedia.',{exact:false}).first().waitFor();pass('missing wallet explains authorization prerequisite');}
 
-if(['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'].includes(u.role)){await page.locator('h1').filter({hasText:'Pusat persetujuan'}).waitFor();pass(u.role+' approval landing');}
+if(['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'].includes(u.role)){await page.locator('h1').filter({hasText:'Ringkasan'}).waitFor();pass(u.role+' scoped overview landing');await page.goto('http://127.0.0.1:5283/#approvals');await page.locator('h1').filter({hasText:'Pusat persetujuan'}).waitFor();pass(u.role+' approval landing');}
 
 if(u.role==='AUDITOR'){await page.goto('http://127.0.0.1:5283/#network');await page.getByRole('heading',{name:/Node observer BPK/}).waitFor();await page.getByText(/Tidak.*observer baca-saja/).waitFor();await page.screenshot({path:out+'/network.png',fullPage:true});await page.goto('http://127.0.0.1:5283/#receipt');await page.getByRole('heading',{name:'Akses tidak diizinkan'}).waitFor();pass('auditor cannot access school workflow');}
 

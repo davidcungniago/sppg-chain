@@ -1,0 +1,23 @@
+﻿const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const out='.runtime/presentation/photo',state=JSON.parse(fs.readFileSync(out+'/browser-e2e/state.json')),users=JSON.parse(fs.readFileSync('.runtime/demo/secrets/demo-presentation-users.json')),checks=[],tokens={};
+const save=()=>fs.writeFileSync(out+'/api-security-checks.json',JSON.stringify(checks,null,2));
+async function call(role,url,body){if(role&&!tokens[role]){const r=await fetch('http://127.0.0.1:5283/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'lab.'+role,password:users['lab.'+role].password})});assert.equal(r.status,200);tokens[role]=(await r.json()).accessToken;}return fetch('http://127.0.0.1:5283/api'+url,{method:body===undefined?'GET':'POST',headers:{...(role?{Authorization:'Bearer '+tokens[role]}:{}),'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});}
+async function check(name,fn){await fn();checks.push({name,status:'PASS'});save();}
+(async()=>{assert.equal(state.status,'passed');const record=state.checks.find(x=>x.name.startsWith('frontend individual workflow')).records[0],bytes=fs.readFileSync(out+'/synthetic-meal.jpg'),id=crypto.createHash('sha256').update(bytes).digest('hex'),file='.runtime/demo/documents/'+id,upload={distributionId:record.dist,content:bytes.toString('base64'),encoding:'base64',mediaType:'image/jpeg'};
+ await check('anonymous photo access rejected',async()=>assert.equal((await call(null,'/documents/'+id)).status,401));
+ await check('public photo access rejected',async()=>assert.equal((await call('public','/documents/'+id)).status,404));
+ await check('unrelated vendor photo access rejected',async()=>assert.equal((await call('vendor','/documents/'+id)).status,404));
+ await check('auditor cannot upload',async()=>assert.equal((await call('auditor','/documents',upload)).status,403));
+ await check('invalid MIME rejected',async()=>assert.equal((await call('sppg','/documents',{...upload,mediaType:'image/svg+xml'})).status,400));
+ await check('HTML with photo MIME rejected',async()=>assert.equal((await call('sppg','/documents',{...upload,content:Buffer.from('<script>alert(1)</script>').toString('base64')})).status,400));
+ await check('noncanonical base64 rejected',async()=>assert.equal((await call('sppg','/documents',{...upload,content:upload.content+'\n'})).status,400));
+ await check('valid unrelated image fails distribution digest binding',async()=>assert.equal((await call('sppg','/documents',{...upload,content:fs.readFileSync(out+'/synthetic-meal.png').toString('base64'),mediaType:'image/png'})).status,409));
+ await check('repeated identical document upload is idempotent',async()=>{const r=await call('sppg','/documents',upload);assert.equal(r.status,200);assert.equal((await r.json()).id,id);});
+ await check('authenticated auditor receives exact binary with download boundary',async()=>{const r=await call('auditor','/documents/'+id);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/jpeg');assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert(r.headers.get('content-disposition').startsWith('attachment;'));assert.deepEqual(Buffer.from(await r.arrayBuffer()),bytes);});
+ // Temporarily alter only this newly generated synthetic file, always restore it.
+ try{fs.writeFileSync(file,Buffer.from('intentionally altered synthetic file'));await check('altered stored photo download rejected',async()=>assert.equal((await call('auditor','/documents/'+id)).status,409));await check('altered stored photo cannot produce valid proof',async()=>assert.notEqual((await call('auditor','/evidence/'+record.eid+'/proof')).status,200));}finally{fs.writeFileSync(file,bytes);}
+ const missing=file+'.test-unavailable';assert(!fs.existsSync(missing));try{fs.renameSync(file,missing);await check('missing stored photo rejected',async()=>assert.equal((await call('auditor','/documents/'+id)).status,409));}finally{if(fs.existsSync(missing))fs.renameSync(missing,file);}
+ await check('restored photo proof verifies against authentic blockchain',async()=>assert.equal((await call('auditor','/evidence/'+record.eid+'/proof')).status,200));
+ for(const [role,token]of Object.entries(tokens))await fetch('http://127.0.0.1:5283/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+token,'content-type':'application/json'},body:'{}'});
+ console.log(JSON.stringify({status:'PASS',checks:checks.length}));
+})().catch(e=>{fs.writeFileSync(out+'/api-security-failure-'+Date.now()+'.json',JSON.stringify({message:e.message}));console.error(e.message);process.exitCode=1;});
