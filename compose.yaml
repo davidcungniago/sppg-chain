@@ -30,10 +30,16 @@ services:
     working_dir: /app/versions/demo/frontend
     environment:
       SPPG_CONTAINER: "true"
-    command: ["node", "node_modules/vite/bin/vite.js"]
+    command: ["node", "/app/scripts/serve-demo.cjs"]
     networks: [rpc]
     ports:
       - "127.0.0.1:5283:5283"
     depends_on:
       backend:
         condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5283/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3

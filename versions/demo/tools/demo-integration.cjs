@@ -1,6 +1,6 @@
 const fs=require('fs'),E=require('ethers'),assert=require('assert/strict'),crypto=require('crypto');
 const {Pool}=require('pg'),{renewableRpcRequest}=require('../backend/build/rpc-auth'),v=require('../dist/src/evidence');
-const out='../../.runtime/acceptance',manifest=JSON.parse(fs.readFileSync('../../.runtime/demo/deployment-manifest.json')),keys=JSON.parse(fs.readFileSync('../../.runtime/demo/secrets/accounts.json')),users=JSON.parse(fs.readFileSync('../../.runtime/demo/secrets/users.json'));
+const out='../../.runtime/acceptance',manifest=JSON.parse(fs.readFileSync('../../.runtime/demo/deployment-manifest.json')),keys=JSON.parse(fs.readFileSync('../../.runtime/demo/secrets/accounts.json')),users=JSON.parse(fs.readFileSync(fs.existsSync('../../.runtime/demo/secrets/demo-presentation-users.json')?'../../.runtime/demo/secrets/demo-presentation-users.json':'../../.runtime/demo/secrets/users.json'));
 const provider=new E.JsonRpcProvider(renewableRpcRequest('http://127.0.0.1:21545',{signingKey:fs.readFileSync('../../.runtime/demo/secrets/rpc-private.pem','utf8')}));provider.pollingInterval=400;
 const wallets=keys.map(k=>new E.Wallet(k.privateKey,provider)),indices={sppg:0,bgn:1,pemda:2,inspektorat:3,kemendikdasmen:4,vendor:5,school:6,auditor:9,investigator:10,research:11,public:12},tokens={};
 const contracts=Object.fromEntries(manifest.deployments.map(d=>[d.name,new E.Contract(d.address,JSON.parse(fs.readFileSync(`artifacts/contracts/${d.name}.sol/${d.name}.json`)).abi,provider)]));
