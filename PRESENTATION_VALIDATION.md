@@ -52,3 +52,18 @@ Dokumen bukti saat ini berupa teks UTF8 sintetis; foto, hardwareIoT, layanan ide
 ## Reproduksi pengujian
 
 `node scripts/presentation-api-checks.cjs`, `node scripts/presentation-browser-checks.cjs`, `node scripts/presentation-session-check.cjs`, dan `node scripts/presentation-state-check.cjs --capture` / tanpa flag setelah restart. Jalankan API dan browser sequential; jangan melampaui20attempt login permenit. Browser memakai Microsoft Edge headless yang tersedia pada host; jika belum terpasang, siapkan browser Playwright yang sesuai. Password reset hanya dilakukan ketika memang diperlukan, bukan pada setiap up.
+
+
+## Continuation: transaksi baru melalui frontend
+
+Pemeriksaan lanjutan menemukan chain ID historis20261126 pada formulir evidence versi demo. Domain signature sekarang mengambil chain ID dari manifest API yang diverifikasi backend. Tidak ada perubahan kontrak, genesis, konsensus, atau historical research source.
+
+Dua workflow baru dijalankan melalui frontend hasil build di Compose dengan satu context browser dan adapter wallet sintetis yang hanya berada pada proses pengujian host. Registrasi vendor dan pengadaan baru memakai tiga persetujuan independen BGN/Pemda/Inspektorat; SPPG dan sekolah aktif yang sudah ada tetap dipakai. QR, receipt sekolah, evidence signature, individual anchoring, Merkle batch berisi2record, pembayaran, dan audit dijalankan melalui antarmuka.
+
+Hasil aktual:46transaksi berhasil,9checkpoint scenario,3record bukti. Ke46receipt dicocokkan pada5endpoint (230pemeriksaan receipt), dan3paket proof lolos Python verifier melalui RPC observer. Data dan log baru berada di `.runtime/presentation/continuation/browser-e2e`, terpisah dari penelitian45run. Ini menggantikan batasan sebelumnya bahwa pengujian browser terbaru hanya melihat hasil workflow lama.
+
+Dua kegagalan selector tes dipertahankan: formulir sengketa disangka formulir distribusi dan file-upload dianggap tombol submit. Selector diperbaiki; transaksi sukses sebelumnya diverifikasi lewat state kontrak dan tidak dikirim ulang. Kegagalan awal path module juga dicatat sebelum transaksi dijalankan. Runner tidak boleh dipakai untuk mengulang fixture yang sudah selesai; gunakan verifier. Resume interrupted fixture memerlukan pemeriksaan signed journal dan receipt terlebih dahulu serta flag `--resume-after-reconciliation`.
+
+Perintah tes, bukan startup aplikasi: PowerShell `$env:SPPG_ENABLE_SYNTHETIC_DEMO='1'; node scripts/presentation-e2e.cjs`. Jangan menaruh key atau adapter tes dalam bundle produksi. Verifikasi ulang hasil yang sudah selesai memakai `node scripts/presentation-e2e-verify.cjs`, tanpa transaksi bisnis baru.
+
+Batasan yang tetap berlaku: wallet extension umum belum diuji; adapter pengujian mendukung eth_signTransaction dan eth_signTypedData_v4. Website tidak meminta private key. Bukti foto tetap belum didukung; teks sintetis dipakai dalam pengujian ini. Jadi alur inti presentasi telah tervalidasi, sementara dukungan foto dan pengujian wallet pilihan presenter belum boleh diklaim selesai.

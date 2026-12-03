@@ -44,4 +44,4 @@ Login sebagai research untuk membuka arsip Phase 10: 45 run, 15 kelompok perband
 
 ## Kondisi yang belum selesai
 
-Panduan ini menjelaskan urutan kerja; bukan laporan bahwa seluruh alur sudah diuji ulang pada perubahan visual terbaru. Password pendek belum aktif sampai perintah reset berhasil. Foto sintetis belum didukung; input bukti saat ini teks UTF-8. Persetujuan akademik adaptasi PBFT ke QBFT dan model approval EIP-712 tetap perlu ditindaklanjuti.
+Panduan ini menjelaskan urutan kerja; laporan pengujian transaksi baru tersedia pada bagian Continuation di PRESENTATION_VALIDATION.md. Password pendek sudah diterapkan pada runtime demo laptop ini; instalasi baru perlu menjalankan reset secara eksplisit. Foto sintetis belum didukung; input bukti saat ini teks UTF-8. Persetujuan akademik adaptasi PBFT ke QBFT dan model approval EIP-712 tetap perlu ditindaklanjuti.
