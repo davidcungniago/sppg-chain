@@ -1,10 +1,14 @@
-﻿# MetaMask untuk Presentasi Lokal
+# MetaMask untuk Presentasi Lokal
 
 ## Status verifikasi
 
-Integrasi protokol sudah diuji terhadap backend, PostgreSQL dan Besu nyata melalui adapter wallet host yang memakai antarmuka MetaMask. **Extension MetaMask yang dipasang manusia belum diverifikasi langsung.** Pengujian ini tidak memasukkan private key ke browser pengujian, tidak mengganti akun institusi dengan signer terpusat, dan tidak mengulang benchmark historis.
+Integrasi protokol sudah diuji terhadap backend, PostgreSQL dan Besu nyata melalui adapter wallet host yang memakai antarmuka MetaMask. **Gladi extension bersama pemilik kini lulus untuk alur proposal dan tiga approval; lihat hasil terbaru di akhir panduan.** Pengujian ini tidak memasukkan private key ke browser pengujian, tidak mengganti akun institusi dengan signer terpusat, dan tidak mengulang benchmark historis.
 
 Hasil: 27 pemeriksaan keamanan gateway, 6 transaksi frontend pada proposal dengan tiga approval institusi, 2 transaksi smoke setelah hardening akhir, dan 40 perbandingan receipt pada lima node. Pengujian reload setelah respons wallet hilang tidak menandatangani ulang transaksi. Empat panggilan RPC duplikat pada smoke akhir menghasilkan hanya dua transaksi unik.
+
+## Panduan pertama untuk Microsoft Edge
+
+Pemilik memilih Microsoft Edge. Mulai dari [METAMASK_EDGE_FIRST_RUN.md](METAMASK_EDGE_FIRST_RUN.md). Helper lokal scripts/metamask-account.cjs memeriksa akun aplikasi dan hanya menyalin kunci jika --copy-key --local-demo diberikan secara eksplisit. Kunci tidak dicetak dan tidak dikirim lewat API.
 
 ## Persiapan presenter
 
@@ -43,3 +47,14 @@ Bukti lokal berada di `.runtime/presentation/metamask`: hasil keamanan, state br
 Alur MetaMask yang diuji baru secara khusus adalah proposal dan approval, beserta pemulihan dan submit generik. Dua alur individual/Merkle sampai payment sebelumnya lulus pada fixture frontend tersendiri. Keduanya tidak dijalankan ulang hanya untuk memperbanyak transaksi dalam tahap ini. Gladi lengkap dengan extension asli, perangkat presenter dan kamera fisik tetap diperlukan.
 
 Dokumentasi resmi yang mendasari interface: [eth_sendTransaction](https://docs.metamask.com/metamask-connect/evm/reference/json-rpc-api/eth_sendTransaction/) mengembalikan hash transaksi; [wallet_addEthereumChain](https://docs.metamask.com/metamask-connect/evm/reference/json-rpc-api/wallet_addEthereumChain/) meminta persetujuan menambah jaringan. Adapter protokol tidak membuktikan perilaku semua versi extension.
+
+
+## Hasil gladi MetaMask bersama pemilik
+
+Pemilik mengonfirmasi memakai extension MetaMask di Microsoft Edge. Alur proposal metamask-sppg-20261204-01 selesai: akun SPPG membuat proposal dan permintaan, BGN/Pemda/Inspektorat menandatangani approval masing-masing, lalu SPPG mengeksekusi proposal. Enam transaksi unik diverifikasi melalui 30 perbandingan receipt pada empat validator serta observer; status proposal 2 (Disetujui), required/voted mask 7, request state 1 (Consumed), dan proyeksi PostgreSQL cocok. SPPG mengirim tiga transaksi melalui wallet transport; tiga approval EIP-712 diteruskan backend sebagai relayer. Ini tidak berarti backend memegang kunci institusi.
+
+Eksekusi terakhir: 0x25e6f388155b9cdf59a927c09577cb650e5db5f4c934df36ea6111d63141f5b3, blok 33249. Bukti tersanitasi: .runtime/presentation/metamask-setup/owner-metamask-proposal-flow-summary.json dan laporan/receipt setiap tahap. Tidak ada transaksi bisnis yang disubmit agent pada pendampingan ini. Laporan instalasi/popup berasal dari pemilik; receipt, event, signer approval, binding payload dan state diperiksa langsung melalui RPC.
+
+Catatan pemulihan: akun yang dipilih di MetaMask juga perlu dihubungkan ke website. Memilih nama akun saja tidak menjamin akun itulah yang diberikan provider kepada website. Pemeriksaan awal Pemda dilakukan sebelum pemilik selesai menyetujui; setelah pemilik menyelesaikan, receipt terkonfirmasi dan tidak ada submit ulang. Query log inspeksi semula melewati limit RPC, lalu diperbaiki menjadi chunk maksimal 1000 blok tanpa mengubah konfigurasi jaringan. Bukti koreksi dipertahankan.
+
+Cakupan lulus adalah proposal dan tiga approval. Alur pengadaan, distribusi, receipt sekolah, individual/batch dan pembayaran belum dijalankan ulang melalui extension asli dalam sesi pendampingan ini; hasil otomatis sebelumnya tetap bukti terpisah. Kamera fisik, gladi kelompok, serta penerimaan akademik tetap pending. Benchmark penelitian tidak diulang.

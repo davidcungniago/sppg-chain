@@ -54,3 +54,8 @@ Pada eksekusi registrasi, pengadaan, dan pembayaran, isi field bisnis dahulu lal
 Untuk foto, gunakan gambar sintetis tanpa data pribadi. File diperiksa ukuran dan strukturnya pada backend, disimpan off-chain dengan nama digest SHA-256, dan diunduh sebagai attachment melalui akses terautentikasi. Validasi struktur bukan pemindaian malware menyeluruh. Verifikasi independen mendukung file binary yang sama; jangan mengubah gambar setelah digest distribusi dibuat.
 
 Saat `docker compose up -d`, entrypoint backend menerapkan migrasi pending hanya pada database demo, dengan lock dan transaksi per migrasi. Data dan volume tetap dipertahankan. Jangan menjalankan `down -v`.
+
+
+## Alur proposal tanpa field hash
+
+Lihat [PROPOSAL_AND_APPROVAL_GUIDE.md](PROPOSAL_AND_APPROVAL_GUIDE.md). Operator mengisi nama proposal, tujuan/rincian, dan anggaran; ID serta digest dibuat otomatis. Tiga institusi melihat rincian terverifikasi pada kartu persetujuan. Setelah lengkap, SPPG menekan Aktifkan proposal yang disetujui tanpa menyalin request ID. Tunggu dialog konfirmasi receipt sebelum melanjutkan.

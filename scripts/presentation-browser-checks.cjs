@@ -2,8 +2,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 
 const {chromium}=require('../versions/demo/frontend/node_modules/playwright');
 
-const out=path.resolve('.runtime/presentation'),users=JSON.parse(fs.readFileSync('.runtime/demo/secrets/demo-presentation-users.json'));let browser;
+const out=path.resolve('.runtime/presentation/regression-'+new Date().toISOString().replace(/[:.]/g,'-')),users=JSON.parse(fs.readFileSync('.runtime/demo/secrets/demo-presentation-users.json'));let browser;
 
+fs.mkdirSync(out,{recursive:true});
 const results=[];function pass(name){results.push({name,status:'PASS'});fs.writeFileSync(out+'/browser-checks.json',JSON.stringify(results,null,2));}
 
 (async()=>{browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage();page.setDefaultTimeout(20000);
@@ -12,7 +13,7 @@ try{
 
 await page.goto('http://127.0.0.1:5283/');await page.locator('.character-side').waitFor();await page.waitForTimeout(2600);assert(await page.locator('.character-side').evaluate(el=>el.complete&&el.naturalWidth>0));pass('compiled UI loads front and left-facing artwork');
 
-for(const width of [1440,1280,768,390]){await page.setViewportSize({width,height:900});await page.waitForTimeout(2600);await page.screenshot({path:out+'/login-'+width+'.png',fullPage:true});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));if(width<=768){const boxes=await page.evaluate(()=>{const a=document.querySelector('.welcome-scene').getBoundingClientRect(),b=document.querySelector('.welcome-access').getBoundingClientRect();return {sceneWidth:a.width,accessWidth:b.width,stacked:b.top>=a.bottom-1}});assert(boxes.sceneWidth>width-5&&boxes.accessWidth>width-5&&boxes.stacked);}pass('login responsive '+width);}
+for(const width of [1440,1280,768,390]){await page.setViewportSize({width,height:900});await page.waitForTimeout(2600);await page.screenshot({path:out+'/login-'+width+'.png',fullPage:true});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));if(width<=768){const boxes=await page.evaluate(()=>{const a=document.querySelector('.welcome-scene').getBoundingClientRect(),b=document.querySelector('.welcome-access').getBoundingClientRect();return {sceneWidth:a.width,accessWidth:b.width,availableWidth:document.getElementById('root').getBoundingClientRect().width,stacked:b.top>=a.bottom-1}});assert(boxes.sceneWidth>boxes.availableWidth-5&&boxes.accessWidth>boxes.availableWidth-5&&boxes.stacked);}pass('login responsive '+width);}
 
 await page.setViewportSize({width:1440,height:900});await page.getByRole('button',{name:'Jalan lagi'}).click();await page.waitForTimeout(300);assert.equal(await page.locator('.character-side').evaluate(el=>getComputedStyle(el).opacity),'1');await page.waitForTimeout(2300);assert.equal(await page.locator('.character-front').evaluate(el=>getComputedStyle(el).opacity),'1');pass('left-facing entry turns to front and replay works');
 
@@ -36,7 +37,7 @@ if(u.role==='RESEARCH'){await page.goto('http://127.0.0.1:5283/#research');await
 
 if(u.role==='PUBLIC'){await page.locator('h1').filter({hasText:'Transparansi publik'}).waitFor();assert.equal(await page.getByRole('link',{name:'Pengadaan',exact:true}).count(),0);pass('public navigation hides restricted actions');}
 
-await page.getByLabel('Buka panduan aplikasi').click();await page.getByText('Langkah berikutnya',{exact:true}).waitFor();await page.getByLabel('Tutup panduan',{exact:true}).click();pass(username+' contextual guide');await page.getByRole('button',{name:'Keluar',exact:true}).click();await page.getByRole('heading',{name:'Selamat datang kembali.'}).waitFor();pass(username+' browser logout');
+await page.getByLabel('Buka panduan aplikasi').click();await page.getByRole('region',{name:'Petunjuk halaman',exact:true}).waitFor();assert((await page.locator('.guide-popover strong').innerText()).length>6);assert((await page.locator('.guide-popover p').innerText()).length>30);await page.getByLabel('Tutup panduan',{exact:true}).click();pass(username+' contextual guide');await page.getByRole('button',{name:'Keluar',exact:true}).click();await page.getByRole('heading',{name:'Selamat datang kembali.'}).waitFor();pass(username+' browser logout');
 
 }
 

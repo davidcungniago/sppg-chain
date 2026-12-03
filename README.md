@@ -87,3 +87,6 @@ Buka panel **Wallet transaksi** untuk menyiapkan jaringan dan memeriksa alamat a
 ## Pemindaian QR
 
 Browser tanpa BarcodeDetector native kini menggunakan decoder lokal ketika kamera dibuka. Piksel tidak diunggah; hasil scan tetap harus melalui identitas sekolah, nonce/expiry, tanda tangan dan validasi backend. Bila kamera tidak dapat digunakan, input token manual tetap tersedia. Lisensi decoder Apache-2.0 disertakan pada source dan aset browser; lihat THIRD_PARTY_NOTICES.md. Pengujian kamera fisik tetap bagian gladi presenter.
+
+
+Panduan pengajuan terbaru: [Proposal dan Persetujuan](PROPOSAL_AND_APPROVAL_GUIDE.md). Nama/rincian proposal disimpan off-chain dengan digest terverifikasi; aplikasi membuat ID dan mencocokkan approval otomatis.

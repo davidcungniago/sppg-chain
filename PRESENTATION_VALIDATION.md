@@ -242,3 +242,64 @@ Tombol Tinjau & kirim batch sekarang sebelumnya langsung mengikuti tabel evidenc
 Review lintas halaman memakai 11 akun, 21 kombinasi peran/menu, dan viewport 1440/1280/768/390px. Hasil: 26 pemeriksaan PASS dan 46 screenshot aktual; hasil ini merupakan suite UI terarah yang diperluas, bukan penjumlahan dengan jumlah pemeriksaan iterasi sebelumnya. Pemeriksaan tambahan mengukur jarak tabel ke aksi berikutnya (minimal 16px) pada seluruh viewport, memastikan tombol row-actions tetap di dalam sel, dan memeriksa overflow halaman. Screenshot evidence desktop/mobile ditinjau langsung. Pada mobile tabel tetap dapat digeser horizontal untuk melihat kolom tindakan; tombol batch terpisah tetap berada di luar area gulir.
 
 Bukti: .runtime/presentation/dapur-nusantara/2026-12-03T12-10-10-593Z/browser-review.json. Log build dan baseline resource: .runtime/presentation/action-layout/. Semua hasil iterasi sebelumnya dipertahankan. Typecheck dan build Docker PASS; layanan dipulihkan dengan docker compose up -d. Tidak ada transaksi bisnis baru atau pengulangan benchmark.
+
+
+## Checklist readiness regression
+
+Preflight ulang: 11 PASS, nol transaksi blockchain baru. Regresi browser penuh: 69 PASS; bukti aktual di .runtime/presentation/regression-2026-12-03T16-17-15-472Z. Assertion pemandu kini memakai region Petunjuk halaman dan isi kontekstual, tanpa menghapus pemeriksaan peran, logout, route, wallet tidak tersedia, filter riset, atau batas static serving. Hasil terdahulu dipertahankan. Kesiapan extension MetaMask manusia, kamera fisik, gladi kelompok dan penerimaan akademik tetap belum diverifikasi.
+
+
+## Panduan pengguna awam dan penjelasan audit (2026-12-03)
+
+Pemandu dipisahkan ke Guide.tsx dengan konten per halaman dalam guide-content.ts. Tombol Panduan halaman memberi urutan langkah registrasi, proposal, persetujuan, pengadaan, distribusi, penerimaan, bukti, pembayaran, verifikasi, audit, jaringan dan riset. Panel penjelasan berada dalam alur dokumen melalui slot halaman, bukan overlay di atas formulir. Launcher mempunyai footprint tetap. Desktop menyisihkan ruang kanan; layar <=1100px memakai area pemandu bawah yang terpisah dari viewport konten bergulir. Penjelasan lengkap digulirkan ke area konten bila belum terlihat, tanpa mengubah fokus saat membuka otomatis.
+
+Audit menampilkan label Indonesia sebagai informasi utama, misalnya IndividualAnchored menjadi Bukti dicatat satu per satu. Nama teknis asli tetap tersedia. Memilih jenis aktivitas atau menekan nama aktivitas membuka penjelasan kontekstual dengan karakter di sisi kanan panel (di atas teks pada layar kecil). Pencarian mendukung nama aktivitas Indonesia maupun referensi teknis. Jumlah hasil berasal dari daftar yang dimuat, bukan klaim total seluruh ledger. Filter institusi dinonaktifkan dan direset untuk jenis aktivitas yang bukan persetujuan; alasannya ditampilkan.
+
+Karakter memakai gerakan tubuh ringan, garis percakapan dan titik animasi selama beberapa siklus, tanpa audio otomatis. Hentikan gerak dan prefers-reduced-motion tetap berlaku. Escape menutup penjelasan dari kontrol pemilih maupun panel dan mengembalikan fokus ke launcher. Teks menjelaskan bahwa satu approval belum berarti semua institusi setuju; otorisasi pembayaran belum settlement; bukti kriptografis tidak membuktikan pengiriman fisik.
+
+Hasil akhir pada build Docker terbaru: 16 pemeriksaan UX pemandu PASS; 69 regresi browser PASS; 26 pemeriksaan tema/layout PASS pada 11 akun dan 21 kombinasi peran/menu. Ketiga suite dilaporkan terpisah, bukan sebagai jumlah eksperimen independen. Empat screenshot khusus audit tersedia pada 1440/1280/768/390px dan ditinjau pada desktop/mobile; suite tema menghasilkan 46 capture tambahan. Uji pemandu mengukur posisi launcher saat buka/tutup, area dock, tidak adanya overlap panel dengan field/tombol, keterlihatan seluruh penjelasan, perubahan topik, Escape, pencarian bahasa Indonesia, animasi normal, pause, reduced-motion dan larangan akses penerimaan bagi auditor. Typecheck dan production build Docker PASS.
+
+Percobaan gagal dipertahankan dalam guide-ux dan direktori regression bertimestamp. Koreksi meliputi selector label select yang terlalu strict, menunggu pembaruan React, penanganan Escape global saat fokus masih di filter, serta pembandingan lebar responsif dengan containing block aktual setelah scrollbar-gutter dicadangkan. Screenshot diagnostik dan log build tetap tersedia. Kegagalan tersebut tidak diklasifikasikan sebagai OOM; inspeksi akhir menunjukkan OOMKilled=false pada empat validator dan observer.
+
+Tidak ada transaksi bisnis baru, perubahan backend/kontrak, dataset/protokol penelitian, dependency, ataupun batas memori. Layanan dipulihkan memakai docker compose up -d dengan volume yang sama. MetaMask asli, kamera fisik, gladi presenter dan persetujuan akademik tetap merupakan gate manual. Verifikasi ini adalah uji teknis dan visual; belum menggantikan uji kegunaan bersama pengguna awam.
+
+Bukti akhir: .runtime/presentation/guide-ux/2026-12-03T16-43-12-039Z/review.json; .runtime/presentation/regression-2026-12-03T16-44-32-458Z/browser-checks.json; .runtime/presentation/dapur-nusantara/2026-12-03T16-45-55-856Z/browser-review.json.
+
+
+## Microsoft Edge MetaMask preparation
+
+Pemilik meminta melanjutkan instalasi MetaMask dan memilih Microsoft Edge. Pemeriksaan transport aktual: 18 PASS, tujuh signer aplikasi berbeda, chain ID 20261201, gas price laboratorium nol, block height dapat dibaca, RPC administratif/submit tanpa intent/capability salah ditolak dan akun auditor/publik tidak mendapat konfigurasi wallet penulis. Tujuh private key aplikasi sintetis dicocokkan secara lokal dengan alamat backend tanpa mencetak kunci. Helper account diuji pada mode alamat-publik saja; guard copy tanpa --local-demo ditolak. Clipboard rahasia tidak disalin oleh agent. Bukti: .runtime/presentation/metamask-setup/2026-12-03T17-05-40-379Z/readiness.json.
+
+Panduan Edge pemula di METAMASK_EDGE_FIRST_RUN.md; perintah lokal node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo hanya dijalankan pemilik saat impor. Tidak ada kunci, seed phrase, token atau RPC capability di panduan/hasil. Tidak ada transaksi bisnis baru. Pemasangan extension, pembuatan wallet/password pribadi, impor melalui extension serta transaksi signature nyata tetap menunggu tindakan pemilik; hasil transport tidak ditafsirkan sebagai uji extension asli.
+
+
+## Hasil gladi MetaMask bersama pemilik
+
+Pemilik mengonfirmasi memakai extension MetaMask di Microsoft Edge. Alur proposal metamask-sppg-20261204-01 selesai: akun SPPG membuat proposal dan permintaan, BGN/Pemda/Inspektorat menandatangani approval masing-masing, lalu SPPG mengeksekusi proposal. Enam transaksi unik diverifikasi melalui 30 perbandingan receipt pada empat validator serta observer; status proposal 2 (Disetujui), required/voted mask 7, request state 1 (Consumed), dan proyeksi PostgreSQL cocok. SPPG mengirim tiga transaksi melalui wallet transport; tiga approval EIP-712 diteruskan backend sebagai relayer. Ini tidak berarti backend memegang kunci institusi.
+
+Eksekusi terakhir: 0x25e6f388155b9cdf59a927c09577cb650e5db5f4c934df36ea6111d63141f5b3, blok 33249. Bukti tersanitasi: .runtime/presentation/metamask-setup/owner-metamask-proposal-flow-summary.json dan laporan/receipt setiap tahap. Tidak ada transaksi bisnis yang disubmit agent pada pendampingan ini. Laporan instalasi/popup berasal dari pemilik; receipt, event, signer approval, binding payload dan state diperiksa langsung melalui RPC.
+
+Catatan pemulihan: akun yang dipilih di MetaMask juga perlu dihubungkan ke website. Memilih nama akun saja tidak menjamin akun itulah yang diberikan provider kepada website. Pemeriksaan awal Pemda dilakukan sebelum pemilik selesai menyetujui; setelah pemilik menyelesaikan, receipt terkonfirmasi dan tidak ada submit ulang. Query log inspeksi semula melewati limit RPC, lalu diperbaiki menjadi chunk maksimal 1000 blok tanpa mengubah konfigurasi jaringan. Bukti koreksi dipertahankan.
+
+Cakupan lulus adalah proposal dan tiga approval. Alur pengadaan, distribusi, receipt sekolah, individual/batch dan pembayaran belum dijalankan ulang melalui extension asli dalam sesi pendampingan ini; hasil otomatis sebelumnya tetap bukti terpisah. Kamera fisik, gladi kelompok, serta penerimaan akademik tetap pending. Benchmark penelitian tidak diulang.
+
+
+## Wallet onboarding, readable proposals and confirmation UX
+
+WalletStatus kini berupa panel prasyarat yang selalu terlihat, dengan ikon, status koneksi, langkah jaringan/akun/siap, alamat yang diharapkan dan tombol utama. Pembacaan eth_accounts/chainId bersifat pasif; popup tetap membutuhkan tindakan pengguna. Listener accountsChanged/chainChanged memperbarui kecocokan. Pengaturan RPC ditempatkan di bagian lanjutan. Label status diperbaiki dan grid mobile mencegah badge mempersempit teks.
+
+Dialog sukses di website dipicu hanya setelah status transaksi confirmed dan receipt status 1. Pending, revert, atau receipt yang belum tersedia tidak menghasilkan notifikasi. Dialog berisi nomor blok/referensi, tombol Selesai, dan akses ringkasan. Pengujian pertama menahan respons wallet sebelum broadcast dan memastikan tidak ada dialog sukses prematur; keenam transaksi berikutnya masing-masing menghasilkan dialog setelah receipt berhasil.
+
+Proposal baru cukup berisi nama, rincian kegiatan dan anggaran. API draft menghasilkan ID acak serta digest canonical proposal content v1 dan menyimpan metadata off-chain pada migrasi demo 013. Frontend memverifikasi digest sebelum penandatanganan. Backend memverifikasi metadata dengan digest, scope, ID dan budget on-chain sebelum menampilkannya. Payload substitution, perubahan metadata, field tambahan, scope injection, budget nol dan role tidak berwenang ditolak. Request ulang concurrent untuk author/client key yang sama menghasilkan satu proposal ID. Tidak ada endpoint pengubahan metadata.
+
+Pusat persetujuan menampilkan jenis pengajuan, nama/rincian/anggaran proposal yang terverifikasi, institusi wajib, progres, expiry dan status. Hash dan payload tetap tersedia dalam detail teknis. Eksekusi proposal memilih request yang cocok secara otomatis; tidak ada field hash manual pada alur baru. Proposal lama ditampilkan sebagai ringkasan berdasarkan anggaran/status yang tersedia dan diberi catatan bahwa deskripsi tidak tersedia; tidak ada metadata historis yang direkayasa.
+
+Banner LABORATORIUM SINTETIS dan versi demonstrasi/baseline di area operasional dihapus. Penanda Demo akademik tetap ringkas pada identitas/footer; jumlah anggaran/pembayaran tetap diberi satuan simulasi. Label form dan upload diringkas. Batas interpretasi hasil penelitian dan pemisahan arsip/live tetap dipertahankan. Nama/deskripsi dirender sebagai teks React, bukan HTML.
+
+Hasil: 17 unit integrity/notification PASS; 30 backend smoke regresi PASS; 18 pemeriksaan integrasi aktual PASS dengan enam transaksi baru di namespace terisolasi dan 30 perbandingan receipt pada lima node. Alur melalui browser: create proposal, request, approval BGN/Pemda/Inspektorat, execute. Pengujian transport memakai adapter MetaMask dengan signer sintetis hanya pada host, bukan extension pemilik. Deskripsi fixture sengaja diubah di database untuk negative test, GET proposal ditolak 503, lalu isi aslinya dipulihkan; checkpoint metadataRecoveryRequired=false. Proposal dan transaksi yang dibuat pemilik sebelumnya tidak diulang atau diubah.
+
+Regresi browser 69 dan tema/layout 26 PASS pada build fungsional. Penyempurnaan terakhir hanya teks, font dan grid mobile; typecheck/build akhir PASS, lalu review baca-saja akhir 14 pemeriksaan dan 26 capture pada SPPG/BGN/Inspektorat di 1440/1280/768/390px PASS. Review termasuk dialog desktop/mobile memakai receipt terkonfirmasi yang sudah ada sebagai render smoke, bukan transaksi baru. Screenshot wallet mobile, kartu approval dan dialog ditinjau langsung. Ini verifikasi teknis/visual, bukan uji kegunaan dengan responden awam.
+
+Sumber: proposal-content.ts, migrasi 013, Proposals.tsx, ApprovalCenter.tsx, Presentation.tsx, TransactionFeedback.tsx dan theme.css. Kontrak, konsensus, schema evidence v2, dependency dan dataset/protokol penelitian historis tidak berubah. WSL tetap 3GB; volume dipertahankan; startup docker compose up -d tetap berlaku. Tidak ada benchmark baru. Build logs dan resource baseline disimpan di .runtime/presentation/proposal-ux/. Pemeriksaan negatif yang disengaja dipisahkan dari kegagalan aplikasi; tidak ada kegagalan resource yang dikonfirmasi pada pekerjaan ini.
+
+Bukti integrasi: .runtime/presentation/proposal-ux/2026-12-03T18-07-37-923Z/integration.json. Review akhir: .runtime/presentation/proposal-ux/final-review-2026-12-03T18-20-50-219Z/review.json. Regresi: .runtime/presentation/regression-2026-12-03T18-10-01-070Z; .runtime/presentation/dapur-nusantara/2026-12-03T18-11-24-740Z.
