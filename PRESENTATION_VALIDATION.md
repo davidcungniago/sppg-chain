@@ -1,4 +1,4 @@
-﻿# Presentation Prototype Validation
+# Presentation Prototype Validation
 
 Status: versi demonstrasi lokal, bukan produksi atau klaim AF3 penuh. Branch `feat/final-presentation-prototype`.
 
@@ -220,3 +220,25 @@ Tabel memakai header krem, baris berselang dan hover yang konsisten. Panel, budg
 Validasi aktual: 45 pemeriksaan role-home pada 11 akun PASS, termasuk nilai metrik versus API dan penolakan akses internal oleh publik. Capture tersedia pada 1920,1440,1280,768,390px di `.runtime/presentation/warm-dashboard/role-homes`. Setelah penggelapan dua label kecil, build akhir divalidasi pada BGN/SPPG/publik di empat viewport (12 capture). Nilai metrik tidak berubah saat viewport berganti; rasio kontras empat pasangan label kartu yang diperiksa 5,51 / 4,85 / 5,39 / 5,79. Ini bukan klaim audit aksesibilitas lengkap. Review visual memeriksa empty state BGN, tabel berisi SPPG dan angka publik pada desktop/mobile.
 
 Bukti: `role-home-checks.log`, `final-visual.log`, `final/visual-review.json` dan screenshot dalam direktori warm-dashboard. Tidak ada transaksi bisnis baru atau perubahan validasi backend/kontrak pada iterasi desain ini. Source backend yang sudah berubah pada tahap sebelumnya tetap dipertahankan. Build dilakukan dengan stop hanya proyek Compose ini, mempertahankan volume, lalu up kembali; startup tetap `docker compose up -d` dan URL http://127.0.0.1:5283. MetaMask asli ditunda sesuai arahan pemilik.
+
+
+## Dapur Nusantara: palet, ornamen dan panduan kontekstual (2026-12-03)
+
+Tema demonstrasi memakai krem #F2E7D5, panel #FAF0DF, sidebar #E5D3B8, field #EDDFC9, terracotta #914D31 dan emas #B8893C. Permukaan putih murni diganti; panel, pembungkus tabel, field dan tombol memiliki sudut membulat. Header tabel, baris berselang dan hover tetap sederhana. Motif nampan/padi orisinal ditempatkan di judul dan tepi panel, bukan sebagai lambang resmi. Ilustrasi nampan pada empty state bersifat dekoratif dan tidak menyatakan aktivitas bisnis.
+
+Pemandu memiliki petunjuk berbeda untuk setiap menu, termasuk kebijakan tiga institusi, penerimaan/QR, prasyarat pembayaran, audit, jaringan dan batas interpretasi riset. Gerakan singkat hanya saat pergantian halaman; tombol Hentikan gerak menyimpan preferensi non-sensitif di browser. prefers-reduced-motion dihormati. Launcher mobile diperkecil setelah inspeksi visual. Grafik Research Lab memakai warna tema; angka dan snapshot penelitian tidak diubah.
+
+Hasil akhir: frontend typecheck PASS; production build dalam Docker PASS; 20 pemeriksaan browser PASS pada enam akun dan 15 kombinasi peran/menu. Pemeriksaan responsif dilakukan pada 1440,1280,768,390px; 14 screenshot akhir disimpan dan screenshot desktop/mobile ditinjau secara visual. Skrip memeriksa permukaan tanpa putih murni, radius minimal 10px pada panel/field/pembungkus tabel yang terlihat, tidak adanya overflow halaman, panduan kontekstual, reduced-motion, gerak normal, penghentian gerak dan persistensi preferensi setelah reload. Ini pemeriksaan UI terarah, bukan pengulangan seluruh suite keamanan atau audit aksesibilitas lengkap.
+
+Bukti akhir: .runtime/presentation/dapur-nusantara/2026-12-03T11-57-59-283Z/browser-review.json dan screenshot di direktori yang sama. Percobaan sebelumnya di 2026-12-03T11-55-47-529Z dipertahankan: timeout pemeriksaan reload terjadi karena skrip mengasumsikan view publik anonim tersimpan setelah refresh. Koreksi hanya pada skrip: membuka kembali view publik sesudah reload. Autentikasi aplikasi tidak diubah. Hasil awal sebelum penyesuaian launcher juga dipertahankan di direktori induk.
+
+Sumber pengujian: scripts/presentation-theme-checks.cjs. Tidak ada transaksi bisnis blockchain baru, perubahan backend/kontrak, benchmark, atau perubahan data/protokol historis. Build dilakukan dengan menghentikan hanya proyek Compose ini lalu menyalakan kembali; volume tetap dipertahankan. Startup tetap docker compose up -d dan http://127.0.0.1:5283. WSL tetap 3GB, cap validator/observer tetap 512MiB. Sampel sebelum build akhir: RAM fisik tersedia 3.55GiB; commit 18.87GiB dari 22.39GiB; pagefile 7168MiB. Catatan ini bukan pengukuran puncak resource.
+
+
+## Table and action layout correction (2026-12-03)
+
+Tombol Tinjau & kirim batch sekarang sebelumnya langsung mengikuti tabel evidence tanpa jarak. Sekarang tombol berada dalam section-actions tersendiri: jarak 20px di desktop (18px di mobile), rata kanan di desktop dan selebar area aksi pada layar <=500px. Kontrol per baris memakai gap 8px, tinggi minimal 36px, dan perataan vertikal tengah. Tombol setelah detail proof/proposal serta form berikutnya diberi jarak konsisten. Tidak ada perubahan eligibility, handler transaksi, status disabled, atau otorisasi.
+
+Review lintas halaman memakai 11 akun, 21 kombinasi peran/menu, dan viewport 1440/1280/768/390px. Hasil: 26 pemeriksaan PASS dan 46 screenshot aktual; hasil ini merupakan suite UI terarah yang diperluas, bukan penjumlahan dengan jumlah pemeriksaan iterasi sebelumnya. Pemeriksaan tambahan mengukur jarak tabel ke aksi berikutnya (minimal 16px) pada seluruh viewport, memastikan tombol row-actions tetap di dalam sel, dan memeriksa overflow halaman. Screenshot evidence desktop/mobile ditinjau langsung. Pada mobile tabel tetap dapat digeser horizontal untuk melihat kolom tindakan; tombol batch terpisah tetap berada di luar area gulir.
+
+Bukti: .runtime/presentation/dapur-nusantara/2026-12-03T12-10-10-593Z/browser-review.json. Log build dan baseline resource: .runtime/presentation/action-layout/. Semua hasil iterasi sebelumnya dipertahankan. Typecheck dan build Docker PASS; layanan dipulihkan dengan docker compose up -d. Tidak ada transaksi bisnis baru atau pengulangan benchmark.
