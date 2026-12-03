@@ -40,3 +40,14 @@ Pengujian memakai adapter protokol MetaMask pada host, bukan extension yang dipa
 ## Hasil yang belum dapat diklaim
 
 Belum ada validasi extension wallet manusia, kamera fisik presenter, gladi kelompok, atau persetujuan dosen atas adaptasi QBFT/EIP-712. Tes otomatis tidak menggantikan keempat hal ini. Perubahan ini tidak mengubah kontrak maupun penelitian historis.
+
+
+## Hasil gladi MetaMask bersama pemilik
+
+Pemilik mengonfirmasi memakai extension MetaMask di Microsoft Edge. Alur proposal metamask-sppg-20261204-01 selesai: akun SPPG membuat proposal dan permintaan, BGN/Pemda/Inspektorat menandatangani approval masing-masing, lalu SPPG mengeksekusi proposal. Enam transaksi unik diverifikasi melalui 30 perbandingan receipt pada empat validator serta observer; status proposal 2 (Disetujui), required/voted mask 7, request state 1 (Consumed), dan proyeksi PostgreSQL cocok. SPPG mengirim tiga transaksi melalui wallet transport; tiga approval EIP-712 diteruskan backend sebagai relayer. Ini tidak berarti backend memegang kunci institusi.
+
+Eksekusi terakhir: 0x25e6f388155b9cdf59a927c09577cb650e5db5f4c934df36ea6111d63141f5b3, blok 33249. Bukti tersanitasi: .runtime/presentation/metamask-setup/owner-metamask-proposal-flow-summary.json dan laporan/receipt setiap tahap. Tidak ada transaksi bisnis yang disubmit agent pada pendampingan ini. Laporan instalasi/popup berasal dari pemilik; receipt, event, signer approval, binding payload dan state diperiksa langsung melalui RPC.
+
+Catatan pemulihan: akun yang dipilih di MetaMask juga perlu dihubungkan ke website. Memilih nama akun saja tidak menjamin akun itulah yang diberikan provider kepada website. Pemeriksaan awal Pemda dilakukan sebelum pemilik selesai menyetujui; setelah pemilik menyelesaikan, receipt terkonfirmasi dan tidak ada submit ulang. Query log inspeksi semula melewati limit RPC, lalu diperbaiki menjadi chunk maksimal 1000 blok tanpa mengubah konfigurasi jaringan. Bukti koreksi dipertahankan.
+
+Cakupan lulus adalah proposal dan tiga approval. Alur pengadaan, distribusi, receipt sekolah, individual/batch dan pembayaran belum dijalankan ulang melalui extension asli dalam sesi pendampingan ini; hasil otomatis sebelumnya tetap bukti terpisah. Kamera fisik, gladi kelompok, serta penerimaan akademik tetap pending. Benchmark penelitian tidak diulang.

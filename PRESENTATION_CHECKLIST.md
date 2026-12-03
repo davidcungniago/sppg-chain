@@ -57,3 +57,42 @@ Bukti lanjutan berada di `.runtime/presentation/photo`. Pengujian ini adalah dem
 Identitas pemerintah asli, dana nyata, perangkatIoT fisik, HSM/keyvault, custodykunci institusi dan proteksi produksi penuh. Jangan mengklaim fitur tersebut tersedia atau menyebut prototipe production-ready. Publikasi dan ownership/license tetap merupakan gate terpisah dari keberhasilan teknis.
 
 Validasi rolehome terbaru:45pemeriksaan untuk11akun dan69pemeriksaan regresi browser terpisah lulus. Snapshot/screenshot berada di `.runtime/presentation/role-homes`; tidak ada pengulangan benchmark atau transaksi bisnis pada tahap tampilan ini.
+
+
+## Review checklist terbaru setelah pembaruan tema dan tombol
+
+- Tema Dapur Nusantara, sudut membulat, ornamen ringan, petunjuk per halaman, preferensi gerak, dan footer aksi tabel sudah selesai. Review layout sebelumnya: 26 pemeriksaan, 11 akun, 21 kombinasi peran/menu, empat viewport dan 46 screenshot. Suite ini terpisah dari regresi berikut.
+- Review kesiapan terbaru: 11 pemeriksaan preflight PASS, termasuk dua evidence yang sudah dibayar (individual dan batch), dokumen/proof, jaringan empat validator + observer, snapshot penelitian dan allowlist publik. Nol transaksi blockchain baru.
+- Regresi browser penuh terbaru: 69 pemeriksaan PASS. Assertion pemandu diperbarui dari judul lama menjadi region aksesibel Petunjuk halaman serta pemeriksaan isi judul/petunjuk. Bukti regresi baru memakai direktori bertimestamp sehingga tidak menimpa bukti sebelumnya.
+- Pada awal review, hanya frontend berjalan. Backend, database, gateway dan node teramati berhenti dengan exit 255 pada waktu berdekatan; OOMKilled false pada backend dan node yang diperiksa. Penyebab berhentinya tidak ditetapkan sebagai OOM. docker compose up -d memulihkan layanan tanpa menghapus volume atau mengirim ulang transaksi.
+
+Sisa gate manual tetap: (1) pasang dan uji MetaMask asli dengan akun aplikasi sintetis masing-masing institusi, (2) uji kamera fisik bila akan dipakai; input token manual tetap tersedia, (3) gladi presenter dengan perpindahan akun/wallet, (4) penerimaan dosen atas adaptasi QBFT dan model approval. Tidak ada bukti yang membolehkan menandai keempat gate ini selesai otomatis. Instalasi MetaMask tetap ditunda sesuai arahan pemilik sebelumnya.
+
+Membuka Docker Desktop saja tidak menggantikan perintah startup. Setelah Docker siap, jalankan docker compose up -d lalu periksa http://127.0.0.1:5283/api/health/ready. Jangan memulai demo penandatanganan baru sebelum wallet yang benar siap. Gunakan referensi bukti lama untuk penelusuran baca-saja dan jangan ulangi pembayaran yang sudah selesai.
+
+
+## UX pemandu dan audit terbaru
+
+- Launcher tetap pada tempatnya; area khusus kanan/bawah mencegah menutupi kontrol.
+- Panduan halaman berisi langkah sederhana; penjelasan muncul dalam layout halaman.
+- Audit memakai nama aktivitas Indonesia, nama teknis sekunder, penjelasan saat memilih/klik aktivitas, dan pencarian bahasa Indonesia.
+- Karakter menjelaskan dengan animasi ringan; pause, reduced-motion, Escape dan fokus keyboard diuji.
+- Build/typecheck PASS; suite UX 16 PASS, regresi browser 69 PASS dan tema/layout 26 PASS, dilaporkan terpisah. Tidak ada transaksi bisnis baru. Bukti dan koreksi terperinci di PRESENTATION_VALIDATION.md.
+- Uji bersama pengguna awam tetap perlu dilakukan saat gladi; gate MetaMask/perangkat/akademik tidak ditandai selesai oleh perubahan UI.
+
+
+## Pembaruan gate MetaMask pemilik
+
+- Instalasi Edge, impor/penghubungan akun SPPG/BGN/Pemda/Inspektorat, pembuatan proposal, permintaan, tiga approval dan eksekusi proposal telah didampingi. Enam transaksi unik dan 30 perbandingan receipt lima node PASS; proyeksi database cocok.
+- Gate MetaMask yang sebelumnya ditunda kini selesai untuk cakupan proposal tersebut. Gate pemeriksaan end-to-end pengadaan sampai pembayaran melalui extension asli, akun sekolah, kamera fisik, gladi kelompok dan penerimaan akademik tetap terpisah.
+- Riwayat hasil otomatis/adapter sebelumnya tidak diubah menjadi klaim hasil extension. Lihat hasil terbaru pada METAMASK_DEMO_GUIDE.md dan PRESENTATION_VALIDATION.md.
+
+
+## Wallet, proposal dan persetujuan yang mudah dibaca
+
+- Panel wallet terlihat langsung, dengan indikator akun/jaringan dan langkah pengaturan; RPC berada di pengaturan lanjutan.
+- Dialog website muncul setelah receipt terkonfirmasi, tidak hanya popup wallet.
+- Proposal baru memakai nama, rincian dan anggaran; ID/digest dibuat otomatis dan content terikat ke commitment.
+- Pusat persetujuan menampilkan isi proposal, anggaran dan progres institusi; hash berada di detail. Eksekusi memilih request tepat otomatis.
+- Banner teknis operasional diringkas; penanda demo dan satuan simulasi tetap wajar. Proposal lama tidak diberi nama/deskripsi rekaan.
+- Uji aktual enam transaksi, 30 perbandingan receipt dan negative tampering PASS. Lihat PROPOSAL_AND_APPROVAL_GUIDE.md dan PRESENTATION_VALIDATION.md.
