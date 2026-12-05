@@ -1,5 +1,7 @@
 # SPPG-Chain
 
+**Panduan pengguna:** [Langkah lengkap penggunaan website, MetaMask, seluruh peran, dan alur bisnis](PANDUAN_PENGGUNA_LENGKAP.md).
+
 Laboratorium sintetis untuk evaluasi individual anchoring dan Merkle batching pada audit distribusi MBG. Tujuan: memeriksa integritas bukti, otorisasi institusi dan trade-off gas/latensi secara reproducible. Bukan layanan pemerintah.
 
 ```mermaid
