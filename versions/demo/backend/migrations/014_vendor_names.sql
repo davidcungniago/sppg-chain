@@ -1,0 +1,2 @@
+CREATE TABLE vendor_names (vendor_id text PRIMARY KEY CHECK(vendor_id ~ '^0x[0-9a-f]{64}$'), name text NOT NULL CHECK(length(name) BETWEEN 1 AND 80), updated_by uuid NOT NULL REFERENCES users(id), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE vendor_name_history (id bigserial PRIMARY KEY, vendor_id text NOT NULL, previous_name text, new_name text NOT NULL, changed_by uuid NOT NULL REFERENCES users(id), changed_at timestamptz NOT NULL DEFAULT now());
