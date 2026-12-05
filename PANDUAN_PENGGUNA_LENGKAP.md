@@ -6,36 +6,6 @@ Panduan langkah demi langkah untuk operator SPPG, pemberi persetujuan institusi,
 
 SPPG-Chain merupakan prototipe akademik menggunakan data dan pembukuan simulasi. Tidak ada transfer uang pemerintah atau kebutuhan membeli cryptocurrency. Gunakan dokumen sintetis tanpa identitas siswa. Hasil penelitian historis dan versi demonstrasi adalah dua lingkungan yang berbeda; panduan ini memakai versi demonstrasi.
 
-## Daftar isi
-
-1. [Gambaran alur dan istilah](#1-gambaran-alur-dan-istilah)
-2. [Menyalakan dan membuka aplikasi](#2-menyalakan-dan-membuka-aplikasi)
-3. [Akun, password, dan pembagian peran](#3-akun-password-dan-pembagian-peran)
-4. [Memasang MetaMask di Microsoft Edge](#4-memasang-metamask-di-microsoft-edge)
-5. [Mengimpor akun aplikasi ke MetaMask](#5-mengimpor-akun-aplikasi-ke-metamask)
-6. [Menghubungkan jaringan dan wallet](#6-menghubungkan-jaringan-dan-wallet)
-7. [Navigasi, pemandu, dan status transaksi](#7-navigasi-pemandu-dan-status-transaksi)
-8. [Registrasi SPPG, vendor, dan sekolah](#8-registrasi-sppg-vendor-dan-sekolah)
-9. [Pusat persetujuan: langkah bersama](#9-pusat-persetujuan-langkah-bersama)
-10. [Proposal proyek](#10-proposal-proyek)
-11. [Scope akun dan anggaran: konfigurasi lanjutan](#11-scope-akun-dan-anggaran-konfigurasi-lanjutan)
-12. [Pengadaan](#12-pengadaan)
-13. [Distribusi](#13-distribusi)
-14. [Penerimaan sekolah dan QR](#14-penerimaan-sekolah-dan-qr)
-15. [Dokumen dan evidence](#15-dokumen-dan-evidence)
-16. [Individual anchoring](#16-individual-anchoring)
-17. [Merkle batching](#17-merkle-batching)
-18. [Verifikasi bukti independen](#18-verifikasi-bukti-independen)
-19. [Otorisasi dan penyelesaian pembayaran](#19-otorisasi-dan-penyelesaian-pembayaran)
-20. [Sengketa dan koreksi](#20-sengketa-dan-koreksi)
-21. [Audit trail dan observer](#21-audit-trail-dan-observer)
-22. [Monitor jaringan](#22-monitor-jaringan)
-23. [Research Lab](#23-research-lab)
-24. [Transparansi publik](#24-transparansi-publik)
-25. [Dua skenario latihan lengkap](#25-dua-skenario-latihan-lengkap)
-26. [Penanganan masalah](#26-penanganan-masalah)
-27. [Berhenti dan melanjutkan dengan aman](#27-berhenti-dan-melanjutkan-dengan-aman)
-28. [Checklist presentasi dan referensi](#28-checklist-presentasi-dan-referensi)
 
 ## 1. Gambaran alur dan istilah
 
@@ -149,663 +119,111 @@ Langkah ini hanya sekali per profil browser. Jika sudah terpasang dan wallet sud
 
 Nama menu dapat berbeda menurut versi/bahasa. Rujukan pemasangan: [panduan resmi MetaMask untuk browser](https://support.metamask.com/start/getting-started-with-metamask/). Tidak perlu membeli ETH, menghubungkan bank, atau mengisi saldo cryptocurrency untuk SPPG-Chain lokal.
 
-## 5. Mengimpor akun aplikasi ke MetaMask
 
-Wallet baru biasanya membuat akun awal seperti Account 1. Akun itu **belum tentu terdaftar sebagai operator atau institusi SPPG-Chain**. Gunakan akun aplikasi sintetis milik runtime lokal yang sesuai.
+## Panduan fitur
 
-### 5.1 Impor operator SPPG
+### Menghubungkan MetaMask
 
-1. Pastikan Compose dan web sudah siap.
-2. Buka terminal di root repository. Node.js dan dependency root harus tersedia untuk helper lokal ini.
-3. Periksa alamat publik yang benar:
+1. Di Edge, buat wallet khusus demo di MetaMask dan simpan recovery phrase secara privat.
+2. Di terminal repository, jalankan `node scripts/metamask-account.cjs --role=sppg` untuk melihat alamat publik. Lalu jalankan `node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo` dan tempel kunci hanya pada menu **Import account > Private key** di MetaMask. Bersihkan clipboard dengan `Set-Clipboard -Value ''` dan bersihkan riwayat clipboard jika aktif.
+3. Ulangi untuk `bgn`, `pemda`, `inspektorat`, dan `school` dengan mengganti nilai `--role`. Jangan bagikan private key atau recovery phrase.
+4. Login sebagai SPPG, buka **Wallet transaksi**, klik **Siapkan jaringan MetaMask**, lalu konfirmasi jaringan **SPPG Chain Demo** dengan chain ID **20261201**.
+5. Pilih akun SPPG di MetaMask, klik **Hubungkan dan periksa wallet**, dan pastikan status cocok. Saat berganti peran, logout/login, pilih akun MetaMask yang sesuai, dan beri izin koneksi akun tersebut ke situs.
+6. Baca permintaan MetaMask dan tunggu konfirmasi transaksi di website. Login aplikasi dan tanda tangan wallet adalah dua langkah berbeda. Tidak perlu membeli ETH.
 
-   ```powershell
-   node scripts/metamask-account.cjs --role=sppg
-   ```
+### Registrasi lembaga
 
-4. Untuk menyalin private key akun aplikasi demo ke clipboard Windows, jalankan secara privat:
+1. Login SPPG dan buka **Registrasi**. Gunakan lembaga aktif yang sudah tersedia jika sesuai.
+2. Untuk lembaga baru, isi identitas unik dan pilih jenis SPPG, vendor, atau sekolah. Klik **Ajukan persetujuan registrasi** dan konfirmasi wallet.
+3. Ikuti langkah **Pusat persetujuan** di bawah untuk BGN, Pemda, dan Inspektorat.
+4. Kembali sebagai SPPG, isi identitas dan jenis yang sama pada **Eksekusi setelah disetujui**, pilih persetujuan yang cocok, lalu klik **Eksekusi registrasi**.
 
-   ```powershell
-   node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo
-   ```
+### Pusat persetujuan
 
-5. Di **extension MetaMask**, buka pemilih akun/wallet. Pilih menu tambah/impor akun dan metode **Private key**. Nama menu mengikuti versi MetaMask; lihat [panduan impor resmi](https://support.metamask.com/start/use-an-existing-wallet/).
-6. Tempel hanya pada formulir impor private key milik extension. **Jangan tempel pada formulir website SPPG-Chain.**
-7. Selesaikan impor, beri label **SPPG Demo - SPPG**, lalu cocokkan alamat publik dengan hasil helper.
-8. Bersihkan clipboard:
+1. Login sebagai BGN, hubungkan wallet BGN, dan buka **Pusat persetujuan**.
+2. Cari pengajuan yang benar, buka rinciannya, periksa isi dan masa berlakunya, lalu klik **Setujui** dan tanda tangani di MetaMask.
+3. Ulangi dengan akun dan wallet Pemda, lalu Inspektorat. Gunakan request yang sama.
+4. Kembali ke SPPG untuk menjalankan tindakan yang telah disetujui. Tiga persetujuan tidak otomatis mengeksekusi tindakan.
 
-   ```powershell
-   Set-Clipboard -Value ''
-   ```
+Registrasi dan proposal memerlukan BGN, Pemda, dan Inspektorat; Kemendikdasmen tidak menggantikan salah satunya. Untuk tindakan lain, periksa institusi yang tercantum pada request.
 
-9. Jika riwayat/sinkronisasi clipboard aktif, bersihkan juga melalui **Win+V** dan pengaturan clipboard. Perintah di atas hanya membersihkan clipboard biasa.
+### Proposal proyek
 
-Helper membaca kunci akun aplikasi sintetis lokal, bukan kunci validator, dan tidak mencetak kunci. Jangan menjalankannya saat layar dibagikan. Jika helper gagal, selesaikan readiness/password/runtime terlebih dahulu; jangan menampilkan isi `.runtime/demo/secrets` untuk mencari kunci di depan penonton.
+1. Login SPPG, buka **Proposal proyek**, lalu isi nama, tujuan dan rincian, serta anggaran dalam unit simulasi.
+2. Klik **Buat proposal proyek**, konfirmasi MetaMask, lalu pilih **Ajukan tiga persetujuan institusional**.
+3. Lakukan tiga persetujuan melalui pusat persetujuan.
+4. Login kembali sebagai SPPG dan klik **Aktifkan proposal yang disetujui**. Tunggu konfirmasi dan periksa statusnya.
 
-### 5.2 Impor akun yang diperlukan berikutnya
+### Pengadaan
 
-Ulangi prosedur satu per satu dengan peran berikut; jangan hanya mengganti nama akun SPPG menjadi BGN.
+1. Login SPPG dan buka **Pengadaan**. Pastikan vendor aktif dan anggaran cukup. Gunakan **Beri nama** atau **Ubah nama** untuk menyimpan nama vendor di database; ID blockchain tetap tersedia.
+2. Isi identitas pengadaan unik, vendor, jumlah, harga per unit, dan **Digest dokumen pengadaan**. Untuk latihan, teks seperti `dokumen-latihan-001` dapat dimasukkan dan akan diubah menjadi identifier; teks ini bukan hash file yang diunggah.
+3. Biarkan ID persetujuan kosong, klik **Ajukan / eksekusi pengadaan**, dan konfirmasi wallet. Catat semua isian.
+4. Lakukan persetujuan institusi pada request pengadaan yang sama.
+5. Kembali ke SPPG, isi ulang seluruh field dengan nilai yang sama, klik **Pilih persetujuan yang cocok**, lalu **Ajukan / eksekusi pengadaan**. Periksa hasilnya di daftar pengadaan.
 
-| Peran | Perintah penyalinan lokal | Label MetaMask yang disarankan |
-|---|---|---|
-| BGN | `node scripts/metamask-account.cjs --role=bgn --copy-key --local-demo` | SPPG Demo - BGN |
-| Pemda | `node scripts/metamask-account.cjs --role=pemda --copy-key --local-demo` | SPPG Demo - PEMDA |
-| Inspektorat | `node scripts/metamask-account.cjs --role=inspektorat --copy-key --local-demo` | SPPG Demo - INSPEKTORAT |
-| Sekolah | `node scripts/metamask-account.cjs --role=school --copy-key --local-demo` | SPPG Demo - SCHOOL |
-| Investigator | `node scripts/metamask-account.cjs --role=investigator --copy-key --local-demo` | SPPG Demo - INVESTIGATOR |
-| Kemendikdasmen | `node scripts/metamask-account.cjs --role=kemendikdasmen --copy-key --local-demo` | SPPG Demo - KEMENDIKDASMEN |
+### Distribusi dan penerimaan sekolah
 
-Impor investigator/Kemendikdasmen hanya jika akan melakukan tindakan yang diizinkan. Auditor, research, public, dan vendor tidak memperoleh fungsi salin kunci dari helper ini. Akun yang sudah diimpor tidak perlu diimpor setiap login.
+1. Sebagai SPPG, buka **Distribusi** dan isi ID distribusi baru, pengadaan, sekolah tujuan, dan jumlah yang tidak melebihi sisa pengadaan.
+2. Unggah dokumen sintetis atau isi teks bukti. Simpan dokumen yang sama untuk tahap evidence. Klik **Catat distribusi melalui wallet** dan tunggu konfirmasi.
+3. Buka **Penerimaan & QR**, pilih distribusi, dan klik **Terbitkan token QR**. Token berlaku sekitar lima menit.
+4. Login sebagai sekolah tujuan dan hubungkan wallet sekolah. Buka **Penerimaan & QR**, pindai QR atau tempel token lengkap.
+5. Periksa sekolah, distribusi, dan jumlah diterima. Klik **Validasi token & tandatangani penerimaan**, tanda tangani di MetaMask, lalu tunggu konfirmasi. Token saja tidak menggantikan otorisasi sekolah.
 
-## 6. Menghubungkan jaringan dan wallet
+### Evidence dan individual anchoring
 
-### 6.1 Koneksi pertama
+1. Login SPPG, buka **Pengelolaan bukti**, dan pilih distribusi yang sudah dikonfirmasi sekolah.
+2. Isi identitas evidence baru, gunakan offset nonce `0`, dan unggah dokumen yang sama persis dengan dokumen distribusi. Isi rincian bukti.
+3. Klik **Validasi dokumen & tandatangani evidence** dan tanda tangani di MetaMask. Status tersimpan berarti belum terjangkar.
+4. Pada **Status evidence**, klik **Anchor individual**, konfirmasi MetaMask, dan tunggu status **Terjangkar**.
 
-1. Buka **http://127.0.0.1:5283** pada profil Edge yang memiliki MetaMask.
-2. Login sebagai `lab.sppg`.
-3. Temukan panel **Wallet transaksi**, dengan informasi koneksi dan alamat akun yang diharapkan.
-4. Klik **Siapkan jaringan MetaMask**.
-5. Tinjau permintaan extension. Untuk runtime demo ini, konfigurasi yang diharapkan:
+Dokumen dapat berupa TXT UTF-8, PNG, atau JPEG sintetis hingga 1 MiB; gambar maksimal 4 megapiksel dan sisi 4096 piksel. Jangan gunakan foto siswa asli.
 
-   | Parameter | Nilai |
-   |---|---|
-   | Nama jaringan | SPPG Chain Demo |
-   | Chain ID | 20261201 |
-   | Simbol | LAB |
-   | RPC | Diatur melalui aplikasi lokal, bukan URL publik acak |
+### Merkle batching
 
-6. Setujui penambahan/perpindahan jaringan di extension.
-7. Pilih **SPPG Demo - SPPG** di MetaMask.
-8. Klik **Hubungkan dan periksa wallet**. Saat sudah tersambung, tombol dapat menampilkan **Periksa koneksi wallet**.
-9. Beri izin koneksi untuk akun SPPG yang benar, bukan hanya Account 1.
-10. Pastikan panel menunjukkan kecocokan wallet, jaringan benar, dan alamat sesuai akun aplikasi sebelum mengirim tindakan bisnis.
+1. Siapkan distribusi dan evidence baru yang belum digunakan untuk individual anchoring; konfirmasi setiap distribusi oleh sekolah.
+2. Untuk batch satu record gunakan offset `0`. Untuk beberapa record dari signer yang sama, siapkan berurutan dengan offset `0`, `1`, dan seterusnya tanpa transaksi anchoring lain di antaranya. Jika nonce berubah, periksa ulang sebelum melanjutkan.
+3. Klik **Antrekan batch** sesuai urutan record, lalu **Tinjau & kirim batch sekarang**.
+4. Konfirmasi di MetaMask dan tunggu semua record berstatus **Terjangkar**. Maksimum 30 record per batch. Jika batch gagal, periksa error dan status sebelum mencoba ulang.
 
-Jika jaringan lama menyimpan RPC yang tidak berlaku, buka **Pengaturan lanjutan** dan gunakan **Salin RPC untuk MetaMask** untuk memperbarui RPC jaringan yang sama. URL ini mengandung credential transport lokal: jangan bagikan, masukkan ke Git, atau tampilkan dalam screenshot. Jangan mengubah chain ID agar wallet yang salah terlihat cocok.
+### Verifikasi independen
 
-### 6.2 Setiap kali berganti institusi
+1. Login sebagai SPPG, auditor, atau research, lalu buka **Verifikasi independen**.
+2. Tempel evidence ID lengkap dan klik **Verifikasi bukti**. Periksa metode, digest, referensi blockchain, dan hasilnya.
+3. Pilih **Ekspor paket proof** jika diperlukan. Pada **Uji paket proof atau dokumen yang diubah**, masukkan paket dan dokumen untuk menguji integritas.
 
-1. Keluar dari aplikasi.
-2. Login sebagai akun yang akan bertindak, misalnya `lab.bgn`.
-3. Pilih **SPPG Demo - BGN** di MetaMask.
-4. Hubungkan akun BGN ke situs melalui izin akun MetaMask dan tombol koneksi aplikasi.
-5. Pastikan indikator **Cocok** sebelum menyetujui.
-6. Ulangi langkah yang sama untuk Pemda, Inspektorat, sekolah, lalu kembali SPPG.
+Verifikasi menunjukkan kecocokan bukti dengan komitmen blockchain; hal itu tidak membuktikan pengiriman fisik benar terjadi.
 
-**Memilih akun di extension belum selalu memberi izin akun itu ke situs.** Jika alamat berbeda, periksa daftar akun yang terhubung ke situs di MetaMask. Jangan mengubah role/scope backend untuk menutupi kesalahan koneksi.
+### Pembayaran simulasi
 
-Persetujuan membutuhkan tanda tangan institusi masing-masing. Password login SPPG tidak dapat menggantikan signature BGN, Pemda, atau Inspektorat. Mengimpor beberapa akun pada satu browser hanya fasilitas demonstrasi satu laptop, bukan pengelolaan kunci institusi produksi.
+1. Sebagai SPPG, buka **Pembayaran simulasi**. Pastikan penerimaan sekolah valid, evidence terjangkar, tidak ada sengketa, dan anggaran cukup.
+2. Pilih distribusi dan tindakan **Ajukan / eksekusi otorisasi**. Biarkan ID approval kosong, lalu klik **Proses pembayaran simulasi**.
+3. Institusi yang diminta menyetujui request melalui pusat persetujuan. Kembali sebagai SPPG, pilih distribusi dan approval yang cocok, lalu proses otorisasi.
+4. Setelah status diotorisasi, pilih **Settlement setelah otorisasi**, proses sekali, dan tunggu status diselesaikan. Ini pembukuan simulasi, bukan transfer uang.
 
-## 7. Navigasi, pemandu, dan status transaksi
+### Sengketa dan koreksi
 
-### 7.1 Memahami halaman utama
+1. Sebagai SPPG, sekolah, atau investigator yang berwenang, buka **Distribusi > Sengketa & koreksi pengiriman**. Pilih distribusi, isi alasan, dan klik **Ajukan sengketa**.
+2. Untuk koreksi, SPPG mengisi distribusi dan dokumen koreksi, mengajukan approval, lalu mengeksekusi koreksi dengan payload dan approval yang sama setelah disetujui.
+3. Revisi memerlukan konfirmasi sekolah dan evidence baru. Auditor hanya memiliki akses baca.
 
-1. Gunakan **Ringkasan** untuk melihat tindakan dan data sesuai peran.
-2. Gunakan sidebar untuk berpindah halaman. Pada layar kecil, buka tombol navigasi terlebih dahulu.
-3. Tekan **Muat ulang** untuk meminta data terbaru jika perubahan belum muncul.
-4. Pilih **Panduan halaman** atau karakter pemandu untuk penjelasan kontekstual. Pemandu bukan tombol yang menjalankan transaksi.
-5. Tutup penjelasan jika sudah selesai. Pengaturan gerak pada pemandu dapat dipakai untuk mengurangi animasi.
-6. Gunakan ikon salin di samping ID untuk menyalin **nilai lengkap**, bukan teks pendek seperti `0x123...abc`.
+### Audit dan monitor jaringan
 
-### 7.2 Arti urutan konfirmasi
+1. Login sebagai auditor atau research dan buka **Jejak audit**. Gunakan filter dan pencarian untuk melihat aktivitas, hash transaksi, dan block.
+2. Buka **Monitor jaringan** untuk melihat empat validator, ketersediaan, tinggi block, dan konsistensi jaringan. Observer adalah node baca-saja, bukan validator kelima.
 
-| Tahap | Yang perlu dilakukan |
-|---|---|
-| Formulir siap | Periksa isian, peran, wallet, dan jaringan. |
-| Popup MetaMask | Baca permintaan signature/transaksi, lalu setujui jika benar. |
-| Signature dibuat / transaksi dikirim | Tunggu. Ini belum berarti transaksi bisnis sukses. |
-| Pending | Jangan klik berulang atau membuat request pengganti tanpa pemeriksaan. |
-| Receipt sukses | Website menampilkan **Transaksi berhasil dikonfirmasi**, hash/block, dan data terkait berubah. |
-| Rejected / reverted | Baca error; jangan menganggap popup yang ditutup sebagai keberhasilan. |
+### Research Lab dan transparansi publik
 
-Dialog sukses dapat ditutup dengan **Selesai** atau **Ke ringkasan**. Menyimpan dokumen/metadata atau antrean di database tidak selalu menampilkan dialog transaksi blockchain; baca status tindakan tersebut.
+1. Login `lab.research` dan buka **Laboratorium riset**. Pilih workload batch penuh, steady-state, atau overload untuk melihat hasil penelitian yang sudah diarsipkan.
+2. Gunakan ekspor yang tersedia bila diperlukan. Mencatat metadata tidak otomatis menjalankan benchmark. Hasil arsip berbeda dari kondisi jaringan saat ini.
+3. Dari halaman login, pilih **Buka transparansi publik** untuk melihat agregat yang diizinkan tanpa login.
 
-Jika tersedia **Periksa / kirim ulang transaksi yang sama**, pakai untuk memeriksa intent yang tertunda. Rekonsiliasi hash dan state dahulu; jangan membuat ID/nonce baru hanya karena tampilan belum berubah.
+### Mengatasi masalah dan berhenti
 
-## 8. Registrasi SPPG, vendor, dan sekolah
-
-### 8.1 Tentukan apakah perlu registrasi baru
+- Jika website terbuka tetapi data gagal dimuat, periksa `docker compose ps`, `docker compose logs --tail 80 backend`, dan `http://127.0.0.1:5283/api/health/ready`.
+- Jika wallet tidak cocok, periksa akun aplikasi, akun MetaMask, jaringan, dan izin koneksi situs. Jangan bagikan URL RPC atau private key.
+- Jika approval tidak ditemukan, periksa institusi, request, expiry, dan kesamaan semua isian. Jika QR kedaluwarsa, periksa status distribusi sebelum menerbitkan token baru.
+- Jika transaksi tertunda, periksa hash dan status sebelum mengirim ulang; jangan mengulangi pembayaran yang sudah selesai.
+- Untuk berhenti tanpa menghapus data, jalankan `docker compose stop`. Saat melanjutkan, jalankan `docker compose up -d` dan periksa status transaksi terakhir. Jangan gunakan `docker compose down -v` atau hapus volume.
 
-1. Login SPPG dan buka **Registrasi**.
-2. Periksa **Entitas terdaftar**: ID, jenis, dan status aktif.
-3. Jika entitas latihan sudah aktif, gunakan entitas itu. Jangan mendaftarkan ulang ID yang sama.
-4. Untuk entitas baru, tentukan ID unik, misalnya `vendor-latihan-20261205-01`.
-
-### 8.2 Mengajukan dan mengaktifkan entitas
-
-1. Isi **Identitas lembaga** dengan ID yang disepakati. Aplikasi mengubah label menjadi identitas digital; Anda tidak perlu menghitung hash sendiri.
-2. Pilih **Jenis registrasi**: SPPG, Vendor, atau Sekolah.
-3. Klik **Ajukan persetujuan registrasi**, konfirmasi MetaMask, dan tunggu receipt sukses.
-4. Catat ID request dan isian asli; ID hash tetap dapat dilihat untuk audit.
-5. Jalankan tiga persetujuan menurut [bagian 9](#9-pusat-persetujuan-langkah-bersama).
-6. Kembali sebagai SPPG dan hubungkan wallet SPPG.
-7. Pada **Eksekusi setelah disetujui**, isi **Identitas entitas** dan **Jenis** yang sama persis.
-8. Klik **Pilih persetujuan yang cocok** atau isi **ID request yang disetujui** dengan referensi lengkap yang benar.
-9. Klik **Eksekusi registrasi** dan konfirmasi MetaMask.
-10. Pastikan entitas muncul dengan status **Aktif**.
-
-Registrasi entitas tidak otomatis membuat login baru, mengimpor wallet, memindahkan scope akun, atau mengalokasikan anggaran. Untuk presentasi pertama, gunakan akun dan entitas fixture yang sudah cocok. Pembuatan binding/scope baru adalah konfigurasi pengelola pada bagian 11.
-
-## 9. Pusat persetujuan: langkah bersama
-
-Gunakan langkah ini setiap kali operator mengajukan registrasi, proposal, pengadaan, anggaran, koreksi, atau pembayaran. Daftar institusi yang diperlukan ditampilkan pada request. Registrasi/proposal wajib BGN, Pemda, dan Inspektorat; kebijakan tindakan lain mengikuti konfigurasi yang berlaku.
-
-### 9.1 BGN
-
-1. Keluar dari sesi operator, login `lab.bgn`, dan hubungkan wallet BGN.
-2. Buka **Pusat persetujuan**.
-3. Pada **Tampilkan**, pilih **Menunggu tindakan saya**.
-4. Cari request yang tepat melalui **Cari pengajuan**. Gunakan nama proposal, jenis tindakan, atau ID request.
-5. Periksa jenis pengajuan, status, institusi wajib, dan masa berlaku.
-6. Buka **Lihat rincian lengkap dan referensi**. Untuk pengadaan, bandingkan subject, vendor, jumlah, harga, dan payload dengan catatan operator. Jangan menyetujui request lain yang kebetulan mirip.
-7. Klik **Setujui**, tinjau data signature di MetaMask, lalu tanda tangani.
-8. Tunggu konfirmasi aplikasi. Pastikan BGN tercatat sudah menyetujui.
-
-### 9.2 Pemda dan Inspektorat
-
-1. Ulangi langkah yang sama dengan `lab.pemda` dan wallet Pemda.
-2. Kemudian ulangi dengan `lab.inspektorat` dan wallet Inspektorat.
-3. Pastikan ketiga institusi tercatat pada **request yang sama**.
-4. Kembali ke SPPG untuk **mengeksekusi tindakan bisnis**. Tiga signature lengkap belum otomatis membuat pengadaan/aktivasi/otorisasi selesai.
-
-### 9.3 Penolakan, riwayat, dan kedaluwarsa
-
-- Klik **Tolak** hanya jika memang ingin menolak request; tindakan ini juga memerlukan otorisasi wallet.
-- Gunakan **Semua permintaan dalam lingkup** untuk mencari request yang hilang dari antrean karena sudah ditandatangani, selesai, atau kedaluwarsa.
-- Dua akun dari institusi sama tidak dihitung sebagai dua institusi. Kemendikdasmen tidak dapat menggantikan approver wajib.
-- Request kedaluwarsa atau ditolak tidak dapat dipaksakan untuk eksekusi. Operator harus memeriksa state bisnis dan mengajukan request baru bila tindakan belum dijalankan.
-- Rincian proposal baru menampilkan nama/deskripsi yang diikat digest. Pengajuan lama atau jenis tindakan lain belum selalu memiliki penjelasan lengkap dalam bahasa umum; gunakan detail teknis dan catatan operator, bukan menebak isi hash.
-
-## 10. Proposal proyek
-
-### 10.1 Membuat proposal sebagai SPPG
-
-1. Login dan hubungkan wallet SPPG.
-2. Buka **Proposal proyek**.
-3. Isi contoh berikut dengan nama unik untuk latihan baru:
-
-   | Field | Contoh |
-   |---|---|
-   | Nama proposal | Distribusi makan siang latihan 05 Desember |
-   | Tujuan dan rincian kegiatan | Menyiapkan 10 porsi makanan sintetis untuk latihan penerimaan dan audit sekolah. |
-   | Anggaran yang diajukan | `20` |
-
-4. Gunakan bilangan bulat positif untuk anggaran. Ini unit simulasi, bukan Rupiah atau token wallet.
-5. Klik **Buat proposal proyek**, tinjau MetaMask, dan konfirmasi.
-6. Tunggu dialog sukses dan kartu proposal muncul. Nomor proposal dan digest dibuat otomatis; tidak perlu menjalankan script atau mengisi hash.
-7. Klik **Ajukan tiga persetujuan institusional** pada kartu yang benar.
-8. Tunggu request berhasil, lalu jalankan persetujuan BGN, Pemda, dan Inspektorat pada bagian 9.
-9. Kembali SPPG, buka proposal yang sama, lalu klik **Aktifkan proposal yang disetujui**.
-10. Konfirmasi MetaMask dan pastikan status proposal menjadi **Disetujui**.
-
-Detail ID, digest, revision, dan scope tersedia di **Detail teknis dan referensi**. Proposal lama yang belum memiliki deskripsi tersimpan tidak dapat diubah hash-nya menjadi deskripsi asli secara otomatis.
-
-**Hasil akhir tahap ini:** rencana proyek disetujui. Belum ada pengadaan, pengiriman, atau pembayaran otomatis.
-
-## 11. Scope akun dan anggaran: konfigurasi lanjutan
-
-Bagian ini untuk pengelola yang memahami binding akun. Jangan mengubah akun fixture yang sedang dipakai hanya untuk mencoba tombol.
-
-1. Login SPPG dan buka **Registrasi**.
-2. Buka **Konfigurasi scope dan anggaran simulasi ... memerlukan persetujuan institusi**.
-3. Jika akun operator/sekolah perlu memakai entitas baru, gunakan **Scope akun aplikasi**:
-   - **Alamat akun aplikasi**: alamat wallet aplikasi yang benar, bukan alamat validator.
-   - **Scope resource baru**: identitas resource aktif yang akan diikat.
-   - **Role**: operator SPPG atau sekolah sesuai kebutuhan.
-   - Kosongkan **ID approval konfigurasi** untuk mengajukan terlebih dahulu.
-4. Klik **Ajukan / eksekusi scope**, kumpulkan persetujuan yang diminta, lalu eksekusi dengan ID approval yang tepat dan payload sama.
-5. Periksa ulang sesi/scope/wallet sesudah perubahan. Jangan memberikan role sekolah ke akun operator tanpa rancangan yang jelas.
-
-Untuk anggaran:
-
-1. Periksa anggaran pada halaman pengadaan terlebih dahulu.
-2. Pada **Alokasi anggaran simulasi**, isi **Identitas SPPG untuk anggaran** dan **Jumlah unit simulasi** sesuai keputusan pengelola.
-3. Kosongkan **ID approval anggaran** untuk mengajukan, lalu klik **Ajukan / alokasikan anggaran**.
-4. Kumpulkan persetujuan sesuai request.
-5. Isi ulang payload yang sama dengan ID approval yang disetujui, lalu eksekusi.
-6. Verifikasi state anggaran sebelum membuat pengadaan. Jangan menganggap alokasi tambahan/total secara sembarang; efek akhir mengikuti kontrak dan state aktual.
-
-Pembuatan user/password baru dan kebijakan governance yang tidak tersedia sebagai formulir ramah pengguna bukan fitur signup publik. Pengelola harus mengikuti prosedur administrasi yang sudah ada, bukan berbagi satu kunci institusi.
-
-## 12. Pengadaan
-
-### 12.1 Prasyarat dan nama vendor
-
-1. Login SPPG dan pastikan wallet cocok.
-2. Buka **Pengadaan**.
-3. Periksa nilai **Anggaran / reservasi / terpakai**. Reservasi adalah anggaran yang sudah terikat kebutuhan; jangan membaca seluruh alokasi sebagai dana bebas.
-4. Pastikan vendor aktif tersedia.
-5. Di daftar pengadaan, pilih **Beri nama** atau **Ubah nama** jika vendor masih berupa ID.
-6. Isi **Nama vendor**, misalnya `Vendor Pangan Latihan`, lalu **Simpan nama**.
-7. Nama tersimpan di PostgreSQL, bukan hanya browser. Refresh atau login ulang tidak mengharuskan penamaan ulang selama database/volume yang sama dipertahankan.
-
-Nama tersebut adalah label tampilan off-chain. ID vendor tetap ditampilkan untuk audit dan tidak berubah. Menamai vendor tidak mendaftarkan atau menyetujui vendor baru. Jika muncul konflik perubahan nama, muat ulang sebelum mengedit lagi.
-
-### 12.2 Mengajukan pengadaan
-
-Catat isian di bawah agar dapat dimasukkan **sama persis** sesudah pergantian akun:
-
-| Field | Contoh latihan baru | Penjelasan |
-|---|---|---|
-| Identitas pengadaan | `pengadaan-latihan-20261205-01` | Unik; jangan gunakan ulang ID yang sudah tercatat. |
-| Vendor aktif | Vendor Pangan Latihan | Pilih vendor aktif yang benar. Nama membantu membaca; ID tetap menjadi identitas. |
-| Jumlah | `10` | Jumlah porsi/unit yang akan dapat dialokasikan ke distribusi. |
-| Harga / unit simulasi | `2` | Total kebutuhan contoh: 10 x 2 = 20 unit. |
-| Digest dokumen pengadaan | `dokumen-pengadaan-latihan-20261205-01` | Untuk latihan terkontrol, input teks ini diubah menjadi identifier oleh UI. Bukan otomatis hash file yang diunggah. |
-| ID persetujuan | Kosong | Kosong berarti mengajukan request; belum mengeksekusi pengadaan. |
-
-1. Isi formulir **Pengadaan baru**.
-2. Klik **Ajukan / eksekusi pengadaan** dengan ID persetujuan kosong.
-3. Tinjau MetaMask dan konfirmasi.
-4. Tunggu konfirmasi request dan catat ID request.
-5. Jalankan persetujuan BGN, Pemda, dan Inspektorat sesuai request pada bagian 9.
-
-**Tentang field digest:** label ini masih teknis pada versi sekarang. Untuk penggunaan dokumen yang benar-benar memiliki digest, gunakan digest yang telah diverifikasi, bukan mengklaim contoh teks di atas sebagai SHA-256 isi file. Tidak diperlukan script tambahan untuk contoh latihan ini. Field ini berbeda dari upload bukti distribusi yang menghitung SHA-256 byte dokumen.
-
-### 12.3 Mengeksekusi setelah persetujuan
-
-1. Keluar dari institusi terakhir, login SPPG, pilih wallet SPPG, dan pastikan cocok.
-2. Buka **Pengadaan** dan isi ulang **semua field bisnis yang sama** seperti saat mengajukan.
-3. Klik **Pilih persetujuan yang cocok**. Bila perlu, isi ID persetujuan secara manual dengan nilai lengkap yang telah diverifikasi.
-4. Jangan mengganti vendor, jumlah, harga, ID, atau digest setelah approval; signature terikat payload tersebut.
-5. Klik **Ajukan / eksekusi pengadaan** sekali.
-6. Konfirmasi MetaMask, tunggu receipt sukses, lalu periksa **Daftar pengadaan**.
-7. Pastikan jumlah `10`, harga `2`, vendor benar, dan **Dialokasikan** masih `0` jika belum ada distribusi.
-
-Formulir pengadaan belum otomatis memulihkan seluruh draft setelah logout. Menyimpan catatan isian masih diperlukan. Jika tombol pencocokan tidak menemukan approval, periksa kesamaan field dan expiry; jangan mengajukan ulang pengadaan yang sudah sukses.
-
-## 13. Distribusi
-
-1. Login SPPG dan buka **Distribusi**.
-2. Periksa **Jejak distribusi** untuk memastikan pengiriman ini belum tercatat.
-3. Pada **Catat pengiriman**, isi:
-
-   | Field | Contoh |
-   |---|---|
-   | Identitas distribusi | `distribusi-individual-20261205-01` |
-   | Pengadaan | Pilih pengadaan latihan yang sudah dieksekusi |
-   | Sekolah tujuan | Pilih sekolah yang cocok dengan akun `lab.school` |
-   | Jumlah dikirim | `5` |
-
-4. Pilih dokumen TXT/PNG/JPEG melalui **Unggah dokumen bukti**, atau isi **Isi dokumen bukti** dengan teks, misalnya `Bukti pengiriman latihan A: 5 porsi.`
-5. Simpan file/teks asli itu. Anda harus menggunakan **byte dokumen yang sama** pada tahap evidence.
-6. Klik **Catat distribusi melalui wallet**, konfirmasi MetaMask, dan tunggu sukses.
-7. Pastikan distribusi tercatat dan alokasi pengadaan bertambah sesuai jumlah.
-
-Jumlah distribusi tidak boleh melampaui sisa pengadaan. Untuk contoh pengadaan 10 porsi, pengiriman 5 porsi menyisakan 5 porsi. Sekolah masih dapat tampil sebagai ID pendek; cocokkan ID lengkap dengan scope sekolah, jangan memilih secara acak. Jika tidak tahu binding sekolah, minta pengelola memeriksa akun fixture dahulu.
-
-## 14. Penerimaan sekolah dan QR
-
-### 14.1 SPPG menerbitkan token
-
-1. Login SPPG dan buka **Penerimaan & QR**.
-2. Pilih distribusi yang masih tercatat dan belum dikonfirmasi.
-3. Klik **Terbitkan token QR**.
-4. QR dan **Token lengkap (masukan manual aman)** akan tersedia. Token berlaku sekitar lima menit pada konfigurasi UI saat ini.
-5. Untuk latihan satu laptop, salin token JSON lengkap sementara. Jangan menambahkan data siswa ke payload.
-
-### 14.2 Sekolah memeriksa dan menandatangani
-
-1. Keluar dari SPPG, login `lab.school`, lalu hubungkan wallet **SPPG Demo - SCHOOL**.
-2. Buka **Penerimaan & QR**.
-3. Pilih salah satu cara memasukkan token:
-   - Tempel JSON pada **Token lengkap (masukan manual aman)**; atau
-   - Gunakan **Pindai QR dengan kamera**, beri izin kamera, lalu arahkan ke QR; atau
-   - Jika diizinkan untuk distribusi sekolah sendiri, pilih distribusi dan terbitkan token baru yang sesuai.
-4. Periksa distribusi, sekolah tujuan, revision, dan masa berlaku yang ditampilkan.
-5. Isi **Jumlah diterima (kosong = jumlah tercatat)** dengan jumlah sebenarnya dalam latihan.
-6. Pilih **Keputusan sekolah**: konfirmasi atau penolakan penerimaan.
-7. Untuk jalur berhasil contoh, konfirmasi `5` porsi sesuai pengiriman.
-8. Klik **Validasi token & tandatangani penerimaan**.
-9. Periksa dan tandatangani permintaan MetaMask.
-10. Tunggu receipt sukses. Periksa status distribusi telah dikonfirmasi.
-
-Scan QR saja tidak memberikan hak konfirmasi. Akun harus sekolah tujuan dan wallet harus cocok. Token kedaluwarsa, sudah dikonsumsi, berbeda revision, atau dimodifikasi akan ditolak. Apabila tanda tangan dibatalkan setelah token dikonsumsi, periksa state terlebih dahulu; jika receipt belum tercatat, terbitkan token baru, jangan memaksa replay token lama.
-
-Jika jumlah kiriman `1000` tetapi sekolah melaporkan `700`, jangan mengubah angka menjadi cocok demi melanjutkan pembayaran. Sistem menahan kasus ketidaksesuaian untuk peninjauan; bukti dan pembayaran tidak mengikuti jalur normal.
-
-Kamera membutuhkan dukungan browser/perizinan. Cara manual merupakan alternatif yang memakai otorisasi sama. `127.0.0.1` pada ponsel menunjuk ponsel itu sendiri, bukan laptop; panduan ini tidak menyuruh mengekspos RPC atau layanan ke internet untuk scanning.
-
-## 15. Dokumen dan evidence
-
-### 15.1 Menyimpan dan menandatangani evidence
-
-1. Kembali ke akun dan wallet SPPG.
-2. Buka **Pengelolaan bukti**.
-3. Pada **Distribusi dikonfirmasi**, pilih distribusi yang sudah diterima dan belum terjangkar.
-4. Isi **Identitas evidence** baru, misalnya `evidence-individual-20261205-01`.
-5. Untuk individual, gunakan **Offset nonce untuk urutan batch** = `0`.
-6. Unggah **file asli yang sama** atau isi teks **sama persis** seperti tahap distribusi, termasuk spasi/baris baru. Jangan memilih gambar yang sudah dikompresi ulang.
-7. Isi **Rincian berkas bukti**, misalnya `Catatan latihan A, sekolah mengonfirmasi 5 porsi.`
-8. Klik **Validasi dokumen & tandatangani evidence**.
-9. Periksa signature di MetaMask dan tanda tangani.
-10. Pastikan status **Evidence tersimpan - belum terjangkar**. Lanjutkan ke bagian 16 atau 17.
-
-ID evidence, dokumen, dan distribusi tidak boleh dipakai ulang untuk mengakali batasan pembayaran/anchoring. Jangan mengedit payload JSON/tanda tangan secara manual untuk memaksa penerimaan.
-
-### 15.2 Batas berkas
-
-- Gunakan TXT UTF-8, PNG, atau JPEG sintetis berukuran **1 byte sampai 1 MiB**.
-- Gambar maksimum **4 megapiksel**, setiap sisi maksimum **4096 piksel**.
-- PNG didukung dengan batas 8-bit, non-interlaced, grayscale/RGB/RGBA.
-- File disimpan off-chain; digest dan komitmen terkait dipakai pada blockchain.
-- Mengganti ekstensi file tidak mengubah isi menjadi format yang valid.
-- Dokumen yang diubah atau hilang harus menghasilkan kegagalan integritas, bukan tampilan sukses pengganti.
-
-## 16. Individual anchoring
-
-1. Pada **Status evidence**, cari evidence yang baru disimpan.
-2. Pastikan status belum terjangkar dan ID/distribusi benar.
-3. Klik **Anchor individual** sekali.
-4. Periksa transaksi di MetaMask dan konfirmasi.
-5. Tunggu konfirmasi website, bukan hanya popup MetaMask selesai.
-6. Pastikan status berubah menjadi **Terjangkar**.
-7. Catat/salin evidence ID dan hash transaksi untuk verifikasi/audit.
-8. Lanjutkan ke pembayaran setelah semua prasyarat terpenuhi.
-
-Evidence yang sudah di-anchor tidak dapat dipindahkan lagi menjadi evidence baru pada batch. Tombol nonaktif untuk record tersebut adalah perilaku pencegahan duplikasi.
-
-## 17. Merkle batching
-
-Batch menggunakan prasyarat bisnis dan validasi yang sama dengan individual. Gunakan distribusi/evidence **berbeda** dari jalur individual.
-
-### 17.1 Latihan batch satu record
-
-1. Siapkan satu distribusi baru dan konfirmasi sekolahnya.
-2. Buat evidence baru dengan offset nonce `0`.
-3. Klik **Antrekan batch** pada evidence yang belum terjangkar.
-4. Pastikan aplikasi menyatakan evidence masuk antrean. Ini belum konfirmasi blockchain.
-5. Klik **Tinjau & kirim batch sekarang**.
-6. Periksa transaksi di MetaMask, konfirmasi, dan tunggu receipt sukses.
-7. Periksa status evidence dan paket proof yang memuat batch/root.
-
-Batch satu record valid untuk memeriksa fungsi, tetapi tidak menunjukkan penghematan gas batch penuh.
-
-### 17.2 Latihan beberapa record
-
-Antarmuka saat ini masih meminta pengaturan offset nonce; ikuti urutan berikut dengan hati-hati:
-
-1. Pastikan tidak ada evidence bertanda tangan atau antrean lama yang belum diselesaikan untuk akun yang sama. Jika ada, rekonsiliasi dahulu.
-2. Siapkan beberapa distribusi berbeda dengan receipt sekolah valid, misalnya dua distribusi masing-masing 2 dan 3 porsi dari sisa pengadaan 5 porsi.
-3. Sebelum melakukan anchoring lain, buat evidence pertama dengan offset `0`, evidence kedua dengan offset `1`, dan seterusnya.
-4. Offset disesuaikan terhadap nonce aktif saat draft dibuat. Jika ada transaksi yang mengonsumsi nonce di tengah persiapan, draft berikutnya harus ditinjau ulang; jangan berasumsi urutan lama tetap valid.
-5. Klik **Antrekan batch** mengikuti urutan evidence yang ditandatangani: `0`, `1`, dan seterusnya.
-6. Jangan melakukan individual anchoring dari signer yang sama di sela-sela persiapan batch.
-7. Klik **Tinjau & kirim batch sekarang**, periksa dan konfirmasi MetaMask.
-8. Tunggu receipt sukses dan pastikan seluruh anggota batch menjadi **Terjangkar**.
-9. Verifikasi setiap evidence secara terpisah. Anggota batch memiliki root/batch ID/transaksi yang sama, tetapi leaf dan proof dapat berbeda.
-
-Ukuran maksimum kontrak adalah **30 record**. Waktu tunggu dan target batch dikelola konfigurasi backend, bukan otomatis diubah dengan menulis angka pada halaman penelitian. Tombol kirim sekarang adalah permintaan flush manual. Jangan menganggap target batch selalu sama dengan jumlah record aktual.
-
-Jika satu record invalid, batch ditolak tanpa mengesahkan sebagian record. Baca error dan rekonsiliasi state sebelum mencoba lagi. Mempunyai banyak record bertanda tangan tidak berarti nonce-nya pasti valid; bagian ini masih merupakan area UX teknis yang membutuhkan pendampingan saat latihan pertama.
-
-## 18. Verifikasi bukti independen
-
-### 18.1 Memeriksa komitmen asli
-
-1. Login sebagai SPPG, auditor, atau research yang memiliki akses.
-2. Buka **Verifikasi independen**.
-3. Isi **Evidence ID (bytes32)** dengan ID lengkap, bukan nama latihan atau teks terpotong `0x...`.
-4. Klik **Verifikasi bukti**.
-5. Backend mengambil komitmen autentik dari blockchain dan memeriksa bukti/dokumen yang terkait.
-6. Jika berhasil, periksa **Commitment on-chain terverifikasi**, metode, schema, digest, leaf/root, batch, chain ID, alamat kontrak, dan transaksi.
-7. Buka **Proof dan record kanonis** untuk data lengkap.
-8. Klik **Ekspor paket proof** untuk menyimpan JSON verifikasi.
-
-### 18.2 Menguji dokumen atau paket yang diubah
-
-1. Simpan paket asli dan file asli terlebih dahulu. Buat salinan untuk uji; jangan ubah file evidence yang dipakai aplikasi.
-2. Buka **Uji paket proof atau dokumen yang diubah**.
-3. Gunakan **Impor paket proof JSON** atau isi **Paket proof yang diperiksa**. Batas input file paket adalah 1 MiB.
-4. Pilih dokumen asli melalui komponen dokumen, atau masukkan teks UTF-8 asli.
-5. Klik **Uji integritas paket & dokumen**. Salinan asli seharusnya cocok dengan commitment autentik.
-6. Untuk uji negatif, ubah satu karakter pada **salinan dokumen**, lalu ulangi pemeriksaan. Harapkan pesan **Verifikasi gagal**.
-7. Penggantian root, chain, kontrak, leaf, atau metadata juga tidak boleh lolos hanya karena paket mengklaim dirinya benar.
-
-Paket valid membuktikan integritas/keanggotaan terhadap komitmen yang diperiksa. Ini **tidak membuktikan makanan benar-benar dikirim secara fisik**. Python verifier dan petunjuk reproduksi teknis tersedia pada [REPRODUCIBILITY.md](REPRODUCIBILITY.md); pengguna biasa dapat memakai UI tanpa menjalankan Python.
-
-## 19. Otorisasi dan penyelesaian pembayaran
-
-### 19.1 Memeriksa kelayakan
-
-1. Login SPPG dan buka **Pembayaran simulasi**.
-2. Periksa distribusi pada **Kelayakan pembayaran simulasi**.
-3. Pastikan receipt sekolah valid, evidence terjangkar dan terikat distribusi yang benar, tidak ada sengketa, dan anggaran mencukupi.
-4. Bila status diblokir, selesaikan penyebabnya dahulu. Jangan mengganti ID evidence/distribusi untuk melewati pemeriksaan.
-
-### 19.2 Mengajukan dan mengeksekusi otorisasi
-
-1. Pada **Otorisasi & settlement**, pilih **Distribusi eligible** yang benar.
-2. Pilih **Tindakan: Ajukan / eksekusi otorisasi**.
-3. Kosongkan **ID approval (kosong untuk mengajukan)** dan klik **Proses pembayaran simulasi**.
-4. Konfirmasi request melalui wallet dan tunggu receipt.
-5. Di pusat persetujuan, institusi yang diminta meninjau dan menandatangani request pembayaran tersebut. Ikuti daftar institusi pada kebijakan/request aktif; approval proposal/pengadaan tidak menggantikannya.
-6. Kembali sebagai SPPG, pilih distribusi dan tindakan otorisasi yang sama.
-7. Klik **Pilih persetujuan yang cocok** atau masukkan ID approval pembayaran lengkap yang benar.
-8. Klik **Proses pembayaran simulasi**, konfirmasi MetaMask, dan tunggu status **Diotorisasi**.
-
-### 19.3 Melakukan settlement
-
-1. Masih sebagai SPPG, pilih distribusi yang telah diotorisasi.
-2. Ubah **Tindakan** menjadi **Settlement setelah otorisasi**.
-3. Klik **Proses pembayaran simulasi**, konfirmasi MetaMask, dan tunggu receipt sukses.
-4. Periksa status **Diselesaikan**, perubahan pembukuan, dan jejak audit.
-5. Jangan mengulangi settlement distribusi yang sama. Jika halaman terputus, periksa state/receipt sebelum mengirim apa pun.
-
-Otorisasi dan settlement adalah dua langkah terpisah. Satuan pembukuan adalah integer simulasi; tidak ada uang keluar dari MetaMask, rekening bank, atau dana pemerintah.
-
-## 20. Sengketa dan koreksi
-
-Gunakan hanya pada fixture latihan yang sengaja disiapkan untuk kasus masalah, bukan transaksi presentasi yang sudah benar.
-
-### 20.1 Menahan distribusi
-
-1. Login sebagai SPPG, sekolah, atau investigator yang berwenang pada resource terkait.
-2. Buka **Distribusi** dan **Sengketa & koreksi pengiriman**.
-3. Pada **Tahan distribusi untuk peninjauan**, pilih **Distribusi untuk ditinjau** yang belum settled.
-4. Isi **Alasan pemeriksaan** dengan alasan nyata pada latihan, misalnya jumlah diterima berbeda.
-5. Klik **Ajukan sengketa**, konfirmasi wallet, dan tunggu receipt.
-6. Pastikan distribusi ditahan dan pembayaran tidak dapat diteruskan.
-
-### 20.2 Membuka ulang dengan revisi
-
-1. Login SPPG dan buka **Buka ulang setelah persetujuan koreksi**.
-2. Pilih **Distribusi ditahan** dan isi **Dokumen koreksi** yang disepakati.
-3. Kosongkan **ID approval koreksi** lalu klik **Ajukan / eksekusi koreksi** untuk mengajukan.
-4. Kumpulkan persetujuan yang diperlukan melalui pusat persetujuan.
-5. Kembali SPPG, masukkan payload koreksi yang sama beserta ID approval lengkap, lalu eksekusi.
-6. Pada revision baru, ulangi konfirmasi sekolah dan buat evidence baru sesuai ketentuan nonce/revision.
-7. Periksa riwayat lama tetap ada. Koreksi bukan menghapus blockchain atau menimpa proof historis.
-
-Auditor baca-saja tidak boleh menjalankan sengketa. Investigator adalah aktor mutasi khusus, bukan nama lain dari observer.
-
-## 21. Audit trail dan observer
-
-1. Login `lab.auditor` atau `lab.research` sesuai kebutuhan.
-2. Buka **Jejak audit**.
-3. Gunakan filter **Jenis aktivitas** serta **Cari aktivitas atau transaksi** untuk mempersempit hasil.
-4. Bila filter institusi tersedia untuk jenis approval, pilih institusi yang relevan. Filter tidak selalu berlaku untuk semua jenis event.
-5. Klik aktivitas untuk penjelasan dan detail. Nama teknis seperti `IndividualAnchored` berarti komitmen satu evidence berhasil dicatat, bukan pembayaran otomatis.
-6. Periksa hash transaksi, block, referensi procurement/distribution/evidence, dan status rekonsiliasi yang tersedia.
-7. Salin ID lengkap jika ingin mencocokkannya dengan halaman verifikasi.
-8. Jika belum menemukan event, muat ulang dan periksa batas daftar/filter. Jumlah baris yang dimuat bukan selalu seluruh jumlah event ledger.
-
-Akun auditor hanya membaca. Node observer BPK/BPKP merupakan infrastruktur pembaca ledger yang terpisah dari akun login auditor. Observer bukan validator kelima; antarmuka observer tidak boleh menerima pengiriman transaksi/administrasi.
-
-## 22. Monitor jaringan
-
-1. Login auditor atau research.
-2. Buka **Monitor jaringan**.
-3. Periksa empat validator: BGN, Pemda, Inspektorat, dan Kemendikdasmen.
-4. Periksa ketersediaan RPC, chain ID, membership, tinggi block, konsistensi hash, dan latensi respons yang ditampilkan.
-5. Periksa observer bila ditampilkan pada versi demonstrasi: status sinkronisasi tidak membuatnya ikut voting.
-6. Muat ulang dan catat waktu pengamatan saat mengambil bukti presentasi.
-
-Node tidak tersedia belum membuktikan perilaku Byzantine. Empat container pada satu laptop bukan empat institusi fisik independen. Jangan mematikan validator untuk latihan pengguna biasa; fault injection hanya untuk pengujian pengelola yang terkontrol.
-
-## 23. Research Lab
-
-### 23.1 Membaca arsip hasil penelitian
-
-1. Login `lab.research`.
-2. Buka **Laboratorium riset**.
-3. Cari bagian arsip penelitian Phase 10. Data dimuat dari snapshot read-only yang diperiksa checksum, bukan hasil eksperimen baru saat Anda membuka halaman.
-4. Periksa ringkasan: **45 valid run**, **15 paired comparison block**, **15.750 record terukur**, **750 warm-up dikecualikan**, **6.310 transaksi anchoring terukur**, dan **16.500 paket tercatat diverifikasi independen**.
-5. Gunakan filter **Workload penelitian** untuk membandingkan:
-   - Batch penuh / Group A.
-   - Kandidat steady-state / 0,2 record per detik.
-   - Overload / 1 record per detik.
-6. Bandingkan Individual, Batch 10, dan Batch 30 dalam workload yang sama.
-7. Baca gas per record, throughput serial teramati, P50/P95 pipeline, batch aktual, dan overhead proof beserta satuannya.
-8. Gunakan **Ekspor arsip JSON** jika ingin memeriksa data arsip di luar aplikasi.
-
-### 23.2 Diagnostik live dan metadata
-
-1. Bedakan bagian **Diagnostik integrasi** dari arsip penelitian.
-2. Jika hanya ingin demonstrasi, cukup baca observasi yang sudah tersedia; jangan menyalakan benchmark baru.
-3. Jika perlu mencatat metadata kegiatan, isi **Identitas dataset** dan **Lingkup pengukuran**, lalu **Catat metadata eksperimen**.
-4. Tombol itu hanya mencatat metadata, bukan mengeksekusi eksperimen otomatis atau membuat hasil performa.
-5. Gunakan **Ekspor JSON** atau **Ekspor CSV** pada observasi diagnostik yang tersedia.
-6. Jika tidak ada observasi lengkap, terima empty state; jangan mengisi grafik dengan angka buatan.
-
-Hasil historis memakai empat validator tanpa observer. Versi demo lima node bukan konfigurasi benchmark tersebut. Throughput serial bukan kapasitas maksimum jaringan; gas bukan biaya uang nyata; lima pasangan observasi tidak menetapkan signifikansi 5% melalui exact two-sided sign-flip. Group B mengukur evidence application pipeline setelah prasyarat bisnis disiapkan, bukan seluruh registrasi sampai pembayaran atau overhead browser.
-
-## 24. Transparansi publik
-
-1. Dari login, klik **Buka transparansi publik**, atau login `lab.public`.
-2. Baca agregat yang diizinkan: alokasi anggaran, pengeluaran/remaining simulasi, jumlah distribusi, serta ringkasan status yang tersedia.
-3. Jangan menafsirkan unit simulasi sebagai anggaran resmi pemerintah.
-4. Akun publik tidak memperoleh dokumen internal, data akun, rincian otorisasi, atau akses RPC tak terbatas.
-5. Untuk kembali ke fungsi internal, keluar dari tampilan publik lalu login dengan akun berwenang.
-
-## 25. Dua skenario latihan lengkap
-
-Gunakan suffix baru untuk setiap latihan, misalnya tanggal dan nomor sesi. Contoh ID pada panduan bukan jaminan belum pernah dipakai. Catat identitas, request, dokumen, dan hash yang benar-benar dihasilkan pada sesi Anda.
-
-### 25.1 Skenario A: individual
-
-1. Operator menyalakan Compose dan memeriksa readiness.
-2. Periksa entitas/scope/anggaran fixture; lewati registrasi yang sudah aktif.
-3. Jika proposal belum tersedia untuk latihan, buat dan ajukan proposal.
-4. BGN, Pemda, dan Inspektorat menyetujui proposal secara terpisah.
-5. SPPG mengaktifkan proposal.
-6. SPPG mengajukan pengadaan 10 porsi x 2 unit, mencatat semua isian.
-7. Tiga institusi menyetujui request pengadaan.
-8. SPPG mengeksekusi pengadaan dengan payload yang sama.
-9. SPPG membuat distribusi A sebanyak 5 porsi beserta dokumen A.
-10. Sekolah tujuan mengonfirmasi 5 porsi melalui QR/token dan wallet sekolah.
-11. SPPG menyimpan evidence A dengan dokumen A yang sama dan offset 0.
-12. SPPG melakukan **Anchor individual** dan menunggu receipt.
-13. SPPG mengajukan approval pembayaran A; institusi yang diwajibkan menyetujui.
-14. SPPG mengeksekusi otorisasi lalu settlement A secara terpisah.
-15. Auditor memverifikasi evidence A dan membaca jejak audit.
-
-### 25.2 Skenario B: Merkle batch dua record
-
-1. Gunakan sisa 5 porsi pengadaan yang sama jika masih tersedia, atau pengadaan baru yang sudah mendapat approval.
-2. Buat distribusi B1 sebanyak 2 porsi dan B2 sebanyak 3 porsi, masing-masing dengan dokumen sendiri.
-3. Sekolah mengonfirmasi B1 dan B2 dengan token masing-masing.
-4. SPPG menyiapkan evidence B1 offset 0 dan B2 offset 1 tanpa anchoring lain di antaranya.
-5. Antrekan B1 lalu B2, flush batch, dan konfirmasi MetaMask.
-6. Pastikan kedua evidence terjangkar dan proof masing-masing mengarah ke batch autentik yang sama.
-7. Ajukan approval pembayaran B1 dan B2 sesuai kebijakan. Setiap distribusi memerlukan otorisasi/settlement-nya sendiri.
-8. Lakukan otorisasi dan settlement setelah approval masing-masing lengkap.
-9. Auditor memeriksa kedua paket proof dan event pembayaran.
-
-Pengadaan 10 porsi tidak boleh diklaim sebagai dua pengiriman masing-masing 10 porsi. Pembayaran seluruh distribusi contoh tidak boleh melampaui pembukuan sahnya. Skenario ini demonstrasi fungsi, bukan benchmark perbandingan performa.
-
-## 26. Penanganan masalah
-
-| Gejala | Pemeriksaan dan tindakan aman |
-|---|---|
-| Frontend bisa dibuka tetapi data tidak muncul | Halaman statis dapat hidup sementara backend gagal. Periksa `/api/health/ready`, `docker compose ps`, dan log backend. |
-| `ECONNREFUSED` pada database | Pastikan PostgreSQL proyek hidup dan migrasi/readiness selesai. Jangan menghapus volume untuk memperbaikinya. |
-| `ECONNRESET` saat chain verification | Validator/gateway mungkin belum siap atau koneksi terputus. Periksa log, tunggu recovery, lalu ulangi pemeriksaan readiness sebelum transaksi. |
-| MetaMask tidak terdeteksi | Pastikan extension aktif pada profil Edge yang membuka situs; muat ulang halaman. Browser pengujian otomatis bukan browser pribadi Anda. |
-| Alamat wallet berbeda dari akun aplikasi | Cocokkan sesi login, akun MetaMask aktif, dan izin akun situs. Klik hubungkan ulang; memilih akun tanpa izin situs belum cukup. |
-| Jaringan salah / RPC lama | Gunakan Siapkan jaringan MetaMask; periksa chain ID 20261201. Perbarui RPC dari tombol aplikasi bila perlu tanpa membagikan URL rahasianya. |
-| MetaMask meminta beli ETH untuk demo | Jangan membeli. Periksa Anda benar-benar memakai jaringan demo dan transaksi yang dimaksud. Minta pengelola memeriksa konfigurasi bila wallet tetap menolak. |
-| Popup MetaMask tidak terlihat | Buka ikon extension dan periksa permintaan tertunda. Jangan klik tombol aplikasi berkali-kali. |
-| Signature dibatalkan | Tidak dianggap sukses. Periksa apakah ada transaksi/intent yang sudah dikirim sebelum mencoba ulang. QR yang terlanjur dikonsumsi memerlukan token baru setelah state diperiksa. |
-| Persetujuan tidak ditemukan | Periksa filter pending/semua, scope, jenis tindakan, ID request, expiry, dan apakah institusi sudah menyetujui. |
-| Tidak ada persetujuan yang cocok | Field bisnis harus sama dengan request: target, action, subject, payload, proposer, scope, status, dan expiry. Jangan menyalin request proposal ke pengadaan. |
-| Entitas aktif tetapi dropdown tidak cocok | Registrasi resource tidak otomatis memindahkan scope akun. Pengelola perlu memeriksa binding operator/sekolah. |
-| Nama vendor belum tersimpan | Tunggu respons simpan sukses. Jika konflik, muat ulang. Jangan bergantung pada nama yang hanya masih ada dalam input. |
-| Pengadaan sudah disetujui tetapi belum ada di tabel | Tiga approval baru memberi izin; kembali SPPG dan eksekusi pengadaan dengan payload sama. |
-| QR kedaluwarsa / replay | Jangan menonaktifkan validasi. Periksa state distribusi; jika belum confirmed, terbitkan token baru yang sah. |
-| Distribusi tidak tersedia untuk evidence | Harus sudah dikonfirmasi sekolah, tidak disengketakan, dan belum terjangkar. Periksa scope dan receipt aktual. |
-| Dokumen ditolak | Periksa format/ukuran dan kesamaan byte dengan dokumen distribusi. Jangan mengubah file asli agar error seolah hilang. |
-| Batch gagal nonce / record invalid | Hentikan submission baru, periksa nonce aktif, antrean, record, dan receipt. Jangan mengulang batch dengan signature lama secara membabi buta. |
-| Pembayaran tidak bisa dipilih | Periksa receipt, anchoring, sengketa, settlement lama, scope, dan anggaran. Bukan masalah yang diselesaikan dengan menyembunyikan tombol. |
-| Transaksi pending setelah reload | Periksa intent/hash yang tersimpan dan state kontrak. Gunakan pemeriksaan transaksi yang sama bila tersedia; jangan langsung membuat transaksi baru. |
-| Sesi habis | Login ulang akun yang sama, hubungkan wallet yang sesuai, lalu rekonsiliasi tindakan terakhir. |
-| Port sudah dipakai | Jangan jalankan server npm dan Compose pada port sama. Identifikasi proses pemilik port; jangan mematikan layanan lain tanpa izin. |
-| Laptop lambat / alokasi Node gagal | Ukur RAM, Windows committed memory/pagefile, WSL, dan cgroup container. Pertahankan WSL 3 GB; tutup aplikasi tidak perlu secara manual. Jangan menyebut semua timeout sebagai OOM. |
-
-Pemeriksaan transport tambahan tanpa membuat transaksi bisnis:
-
-```powershell
-node scripts/metamask-readiness.cjs
-```
-
-Jika harus meminta bantuan, bagikan nama langkah, waktu, pesan error, dan hash transaksi/alamat publik yang relevan. Jangan kirim private key, seed phrase, password, token sesi, isi secrets, atau URL RPC ber-credential.
-
-## 27. Berhenti dan melanjutkan dengan aman
-
-### 27.1 Sebelum menutup laptop
-
-1. Selesaikan atau catat transaksi pending: ID request, hash transaksi, tahap terakhir, dan akun yang digunakan.
-2. Simpan catatan formulir yang belum dieksekusi tanpa private key/token rahasia.
-3. Keluar dari aplikasi dan kunci MetaMask.
-4. Hentikan hanya layanan Compose proyek ini dari root repository:
-
-   ```powershell
-   docker compose stop
-   ```
-
-5. Tunggu berhenti secara aman sebelum shutdown Windows.
-
-**Jangan gunakan `docker compose down -v`, menghapus `.runtime`, atau menghapus volume blockchain/database.** Tindakan tersebut bukan prosedur logout dan dapat menghilangkan state yang diperlukan.
-
-### 27.2 Saat melanjutkan
-
-1. Nyalakan Docker Desktop, kemudian `docker compose up -d`.
-2. Tunggu readiness, buka web, login ulang, dan buka/koneksikan wallet yang sesuai.
-3. Periksa state bisnis dan receipt terakhir sebelum membuat transaksi baru.
-4. Jika transaksi sudah sukses, lanjutkan tahap berikutnya; jangan mengulang registrasi, approval, anchoring, atau settlement.
-5. QR dan approval dapat kedaluwarsa selama laptop mati. Terbitkan/ajukan pengganti hanya jika state menunjukkan tindakan belum selesai dan pengganti memang diperlukan.
-6. Data nama vendor/proposal/evidence tersimpan pada database/storage/chain runtime, bukan bergantung pada tab browser tetap terbuka. Pemulihan tetap mensyaratkan volume dan secrets lokal dipertahankan.
-
-## 28. Checklist presentasi dan referensi
-
-### 28.1 Checklist singkat
-
-- [ ] Docker hidup dan readiness backend berhasil.
-- [ ] Browser memakai http://127.0.0.1:5283 dan profil Edge yang benar.
-- [ ] MetaMask tersedia; akun institusi yang diperlukan telah diimpor secara privat.
-- [ ] Chain ID 20261201 dan wallet cocok dengan sesi aplikasi.
-- [ ] Entitas aktif, scope sekolah/operator benar, vendor jelas, dan anggaran cukup.
-- [ ] ID baru tidak bertabrakan; isian pengadaan dan file bukti asli dicatat.
-- [ ] Tiga institusi menyetujui request yang sama, bukan request dengan referensi berbeda.
-- [ ] Operator mengeksekusi tindakan setelah approval; receipt sukses diperiksa.
-- [ ] Sekolah mengonfirmasi dengan identitas sendiri; QR tidak dipakai ulang.
-- [ ] Evidence tersimpan dibedakan dari evidence terjangkar.
-- [ ] Batch memiliki urutan nonce benar dan anggota valid.
-- [ ] Otorisasi pembayaran dibedakan dari settlement.
-- [ ] Proof diverifikasi terhadap commitment autentik; audit dapat dibaca tanpa izin mutasi.
-- [ ] Arsip penelitian dipisahkan dari diagnostik live; tidak menjalankan benchmark baru.
-- [ ] Screenshot tidak memuat secrets, QR/token yang tidak perlu, atau URL RPC rahasia.
-
-### 28.2 Rujukan implementasi dan panduan terkait
-
-Panduan ini diperiksa terhadap source versi demo berikut:
-
-- [Compose](compose.yaml), [README](README.md), dan [entrypoint proyek](scripts/project.cjs): startup dan port.
-- [Helper akun MetaMask](scripts/metamask-account.cjs) dan [readiness](scripts/metamask-readiness.cjs): impor akun sintetis lokal.
-- [App](versions/demo/frontend/src/App.tsx): navigasi, registrasi, pengadaan, distribusi, receipt, evidence, pembayaran, dan governance.
-- [Proposals](versions/demo/frontend/src/Proposals.tsx) dan [ApprovalCenter](versions/demo/frontend/src/ApprovalCenter.tsx): proposal dan persetujuan.
-- [VendorNames](versions/demo/frontend/src/VendorNames.tsx): label vendor tersimpan.
-- [DocumentInput](versions/demo/frontend/src/DocumentInput.tsx), [Verification](versions/demo/frontend/src/Verification.tsx), dan [Disputes](versions/demo/frontend/src/Disputes.tsx): dokumen, proof, sengketa.
-- [Panduan pertama MetaMask di Edge](METAMASK_EDGE_FIRST_RUN.md), [panduan proposal](PROPOSAL_AND_APPROVAL_GUIDE.md), dan [alur presentasi](PRESENTATION_FLOW.md).
-- Dokumentasi eksternal resmi: [pemasangan MetaMask](https://support.metamask.com/start/getting-started-with-metamask/), [wallet baru](https://support.metamask.com/start/creating-a-new-wallet/), [impor wallet/akun](https://support.metamask.com/start/use-an-existing-wallet/), dan [jaringan kustom](https://support.metamask.com/configure/networks/how-to-add-a-custom-network-rpc/). Menu extension dapat berubah; ikuti situs resmi, bukan tautan iklan atau berkas extension dari pihak lain.
-
-Penggunaan website tidak memerlukan script untuk setiap transaksi bisnis. Script lokal pada panduan ini hanya untuk persiapan akun MetaMask, diagnosis, dan pengelolaan layanan yang memang belum dipindahkan menjadi tindakan UI pengguna.
+Panduan MetaMask resmi: https://support.metamask.com/start/getting-started-with-metamask/. Untuk instalasi awal dan pengaturan lanjutan, lihat [README](README.md) dan [panduan MetaMask Edge](METAMASK_EDGE_FIRST_RUN.md).
