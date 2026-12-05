@@ -157,7 +157,7 @@ Registrasi dan proposal memerlukan BGN, Pemda, dan Inspektorat; Kemendikdasmen t
 ### Pengadaan
 
 1. Login SPPG dan buka **Pengadaan**. Pastikan vendor aktif dan anggaran cukup. Gunakan **Beri nama** atau **Ubah nama** untuk menyimpan nama vendor di database; ID blockchain tetap tersedia.
-2. Isi identitas pengadaan unik, vendor, jumlah, harga per unit, dan **Digest dokumen pengadaan**. Untuk latihan, teks seperti `dokumen-latihan-001` dapat dimasukkan dan akan diubah menjadi identifier; teks ini bukan hash file yang diunggah.
+2. Isi identitas pengadaan unik, vendor, jumlah, harga per unit, dan **Referensi dokumen pengadaan**. Untuk latihan, teks seperti `dokumen-latihan-001` dapat dimasukkan dan akan diubah menjadi identifier; teks ini bukan hash file yang diunggah.
 3. Biarkan ID persetujuan kosong, klik **Ajukan / eksekusi pengadaan**, dan konfirmasi wallet. Catat semua isian.
 4. Lakukan persetujuan institusi pada request pengadaan yang sama.
 5. Kembali ke SPPG, isi ulang seluruh field dengan nilai yang sama, klik **Pilih persetujuan yang cocok**, lalu **Ajukan / eksekusi pengadaan**. Periksa hasilnya di daftar pengadaan.

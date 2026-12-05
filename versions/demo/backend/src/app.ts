@@ -1,3 +1,4 @@
+import {resourceNames} from './resource-names';
 import {vendorNames} from './vendor-names';
 import {walletBridge} from './wallet-bridge';
 import {decodeDocument} from './document-upload';
@@ -45,6 +46,6 @@ export function createApp(db:Pool,documentRoot:string,chain?:ChainService,option
  app.get('/documents/:id',{preHandler:authenticate},async(req:any,reply)=>{const id=req.params.id;if(!/^[a-f0-9]{64}$/.test(id))return reply.code(400).send({error:{code:'INVALID_DIGEST'}});const r=await db.query('SELECT d.* FROM documents d WHERE d.id=$1 AND ($3=$4 OR EXISTS(SELECT 1 FROM document_bindings b WHERE b.document_id=d.id AND b.owner_id=$2))',[id,req.user.id,req.user.role,'AUDITOR']);if(!r.rowCount)return reply.code(404).send({error:{code:'NOT_FOUND'}});let bytes:Buffer;try{bytes=await readFile(path.join(root,id));}catch{return reply.code(409).send({error:{code:'DOCUMENT_UNAVAILABLE'}});}if(digest(bytes)!==id)return reply.code(409).send({error:{code:'DOCUMENT_INTEGRITY_FAILURE'}});return reply.header('Content-Disposition','attachment; filename="'+id+({'image/png':'.png','image/jpeg':'.jpg'}[r.rows[0].media_type as string]||'.txt')+'"').type(r.rows[0].media_type).send(bytes);});
  app.get('/audit/events',{preHandler:authenticate},async(req:any,reply)=>{if(req.user.role!=='AUDITOR'&&req.user.role!=='RESEARCH')return reply.code(403).send({error:{code:'ROLE_FORBIDDEN'}});return{events:(await db.query('SELECT * FROM blockchain_events ORDER BY block_number DESC,log_index DESC LIMIT 100')).rows};});
  app.get('/public/summary',async()=>{if(!chain)throw Object.assign(Error('CHAIN_UNAVAILABLE'),{statusCode:503});return publicAggregate(chain);});
- if(chain){walletBridge(app,db,chain,authenticate,options.walletRpcCapability);demoProposals(app,db,chain,authenticate);frontendRead(app,db,chain,authenticate);vendorNames(app,db,chain,authenticate);businessRoutes(app,db,chain,authenticate,root);applicationApi(app,db,chain,authenticate);}
+ if(chain){walletBridge(app,db,chain,authenticate,options.walletRpcCapability);demoProposals(app,db,chain,authenticate);frontendRead(app,db,chain,authenticate);vendorNames(app,db,chain,authenticate);resourceNames(app,db,chain,authenticate);businessRoutes(app,db,chain,authenticate,root);applicationApi(app,db,chain,authenticate);}
  return app;
 }
