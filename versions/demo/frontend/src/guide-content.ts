@@ -1,7 +1,7 @@
 export type GuideText={title:string;text:string;steps?:string[]};
 export const pageTips:Record<string,{title:string;text:string}>={
  overview:{title:'Mulai dari ruang kerja Anda',text:'Pilih pekerjaan yang menunggu tindakan Anda. Angka di ringkasan berasal dari data aplikasi yang tersedia.'},
- registration:{title:'Tiga institusi, tiga persetujuan',text:'Registrasi SPPG perlu persetujuan BGN, Pemda, dan Inspektorat. Satu institusi tidak dapat menggantikan yang lain.'},
+ registration:{title:'Persetujuan registrasi',text:'Pusat Persetujuan menampilkan institusi yang dapat meninjau registrasi SPPG dan jumlah persetujuan minimum.'},
  proposals:{title:'Periksa rencana sebelum disetujui',text:'Cocokkan SPPG, digest proposal, anggaran, dan masa berlaku sebelum memberikan tanda tangan institusi Anda.'},
  approvals:{title:'Cek dulu, baru tanda tangan',text:'Baca payload dan institusi wajib. Gunakan wallet yang sesuai dengan akun Anda; login saja belum memberi persetujuan blockchain.'},
  procurement:{title:'Siapkan kebutuhan dapur',text:'Pilih vendor aktif, isi jumlah dan harga, lalu periksa anggaran simulasi. Pengadaan harus valid sebelum distribusi dibuat.'},

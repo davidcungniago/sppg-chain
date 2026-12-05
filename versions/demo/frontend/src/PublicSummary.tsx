@@ -1,9 +1,11 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
-import {ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Download, Landmark, Layers3, RefreshCw, RotateCcw, School, CookingPot, ClipboardCheck, Truck, WalletCards} from 'lucide-react';
+import {ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Download, Landmark, Layers3, RefreshCw, RotateCcw, Sparkles, School, CookingPot, ClipboardCheck, Truck, WalletCards} from 'lucide-react';
 import {api,download,explain} from './api';
 import {Logo} from './Logo';
+import {PublicCity} from './PublicCity';
 import './public-dashboard.css';
+import './public-city.css';
 
 interface Summary {
  asOfBlock:number;
@@ -47,13 +49,10 @@ const stops=[
  {label:'Catatan pembayaran',icon:ClipboardCheck,className:'delivery-ledger'},
 ] as const;
 
-function DeliveryScene({selected,onSelect}:{selected:number;onSelect:(status:number)=>void}){
- const [replay,setReplay]=useState(0);
+function DeliveryScene({selected,onSelect,replay,onReplay}:{selected:number;onSelect:(status:number)=>void;replay:number;onReplay:()=>void}){
+ const [showEgg,setShowEgg]=useState(false);
  return <figure className="delivery-scene">
   <div className="delivery-landscape" aria-label="Tahapan perjalanan distribusi">
-   <div className="delivery-sun" aria-hidden="true"/>
-   <div className="delivery-hill hill-back" aria-hidden="true"/>
-   <div className="delivery-hill hill-front" aria-hidden="true"/>
    <div className="delivery-path" aria-hidden="true"/>
    <div className="delivery-stops">
     {stops.map(({label,icon:Icon,className},index)=>{
@@ -69,7 +68,16 @@ function DeliveryScene({selected,onSelect}:{selected:number;onSelect:(status:num
     <img className="delivery-standing" src="/images/mbg-guide.png" alt="" draggable={false}/>
    </div>
   </div>
-  <figcaption><span>Ilustrasi alur distribusi</span><button type="button" className="delivery-replay" onClick={()=>setReplay(n=>n+1)}><RotateCcw size={15}/> Putar ulang</button></figcaption>
+  <figcaption>
+   <span>Ilustrasi alur distribusi</span>
+   <div className="delivery-scene-actions">
+    <button type="button" className="delivery-secret" aria-label="Temukan kejutan kota" aria-expanded={showEgg} aria-controls="delivery-secret-message" onClick={()=>setShowEgg(open=>!open)}><Sparkles size={15}/></button>
+    <button type="button" className="delivery-replay" onClick={onReplay}><RotateCcw size={15}/> Putar ulang</button>
+   </div>
+  </figcaption>
+  <div className="delivery-secret-slot" id="delivery-secret-message" aria-live="polite">
+   {showEgg&&<div className="delivery-secret-message"><Sparkles size={16}/> Nampan sudah sampai. Ada yang mau tambah satu porsi?</div>}
+  </div>
  </figure>;
 }
 
@@ -97,6 +105,12 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
  const q=useQuery({queryKey:['public'],queryFn:()=>api<Summary>('/public/summary'),staleTime:15000});
  const data=q.data;
  const [selectedStatus,setSelectedStatus]=useState(1);
+ const [replay,setReplay]=useState(0);
+ const heading=useRef<HTMLHeadingElement>(null);
+ useEffect(()=>{
+  window.scrollTo({top:0,behavior:'instant'});
+  heading.current?.focus({preventScroll:true});
+ },[]);
  const metrics=data?[
   {label:'Alokasi anggaran',value:data.allocation,unit:'unit simulasi',icon:Landmark},
   {label:'Pengeluaran',value:data.expenditure,unit:'unit simulasi',icon:WalletCards},
@@ -105,12 +119,12 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
  return <div className="public-portal">
   <header className="public-masthead"><div className="public-frame public-topline"><Logo compact/><button type="button" className="public-exit" onClick={onExit}><ArrowLeft size={16}/>{exitLabel}</button></div></header>
   <main className="public-frame public-main">
-   <div className="public-hero">
-    <div className="public-hero-copy"><span className="public-pill"><span/>Simulasi akademik</span><h1>Transparansi publik</h1><p>Ikuti catatan pengiriman, penerimaan sekolah, dan pembayaran simulasi.</p>
+   <div className="public-hero"><PublicCity replay={replay}/>
+    <div className="public-hero-copy"><span className="public-pill"><span/>Simulasi akademik</span><h1 ref={heading} tabIndex={-1}>Transparansi publik</h1><p>Ikuti catatan pengiriman, penerimaan sekolah, dan pembayaran simulasi.</p>
      {data&&<p className="public-lead-number"><strong>{format(data.distributionQuantity)}</strong> <span>porsi tercatat<br/><small>dari {format(data.transactionStatus.recorded)} pengiriman</small></span></p>}
      {data&&<div className="public-hero-actions"><button type="button" onClick={()=>document.getElementById('public-distribution')?.scrollIntoView({block:'start'})}>Lihat ringkasan <ArrowDown size={16}/></button><button type="button" className="public-export" onClick={()=>download('sppg-ringkasan-publik.json',data)}><Download size={16}/> Unduh data</button></div>}
     </div>
-    {data&&<DeliveryScene selected={selectedStatus} onSelect={setSelectedStatus}/>}
+    {data&&<DeliveryScene selected={selectedStatus} onSelect={setSelectedStatus} replay={replay} onReplay={()=>setReplay(value=>value+1)}/>}
    </div>
    <div className="public-snapshot">
     <div role="status">{data?<><Check size={16}/> Data hingga blok <strong>{format(data.asOfBlock)}</strong></>:q.isPending?'Memuat ringkasan publik…':'Ringkasan belum tersedia.'}</div>

@@ -28,6 +28,29 @@ Halaman login memakai ilustrasi yang disediakan pemilik, pose kiri tambahan berb
 
 Untuk runtime demo lokal yang sudah memiliki akun, jalankan `npm run demo:passwords` sekali saat PostgreSQL aktif bila membutuhkan password presentasi. Username `lab.<peran>` memakai password `<peran>`; contohnya `lab.sppg` / `sppg`. Reset hanya memengaruhi akun sintetis yang diperiksa perannya, mencabut sesi lama dan menyimpan backup hash secara lokal. Password pendek tidak untuk layanan publik. Jangan commit `.runtime`. Login tetap terpisah dari otorisasi wallet.
 
+### Demo registrasi dan proposal dengan kuorum 3 dari 4
+
+Gunakan checkout terpisah dari demo lama. Empat institusi dapat menyetujui registrasi dan proposal. Tiga institusi berbeda cukup untuk memenuhi kuorum. Demo ini memakai proyek Docker dan volume tersendiri serta subnet `172.31.88.0/24`. Hentikan demo lama dari foldernya dengan `docker compose stop` sebelum menyalakan demo kuorum karena port lokalnya sama.
+
+Dari CMD di checkout baru, lakukan penyiapan satu kali. Hentikan urutan jika suatu langkah gagal dan periksa hasilnya sebelum melanjutkan.
+
+```cmd
+npm ci
+npm ci --prefix versions/demo/frontend
+npm run build:demo
+npm run network:init -- --variant=demo --quorum-demo
+copy /Y compose.quorum.override.yaml compose.override.yaml
+docker compose up -d --wait bgn pemda inspektorat kemendikdasmen observer gateway postgres
+npm run db:init -- --variant=demo
+npm run deploy -- --variant=demo
+npm run seed -- --variant=demo --lab-fixtures
+docker compose build backend
+docker compose up -d --wait
+curl -f http://127.0.0.1:5283/api/health/ready
+```
+
+Buka http://127.0.0.1:5283. Gunakan akun sintetis dari runtime baru dan perbarui RPC MetaMask melalui **Wallet transaksi**. Untuk startup berikutnya cukup `docker compose up -d` dari checkout ini. Hentikan dengan `docker compose stop` untuk menyimpan volume. Kredensial dan manifest lokal berada di `.runtime/demo`.
+
 ### Menjalankan demo dengan Docker Compose
 
 Untuk runtime demo yang sudah diinisialisasi dan memiliki deployment, jalankan dari direktori ini:

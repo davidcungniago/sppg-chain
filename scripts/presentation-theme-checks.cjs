@@ -59,17 +59,18 @@ let browser,context;
   }
   await page.getByRole('button',{name:'Keluar',exact:true}).click();await page.getByLabel('Nama pengguna',{exact:true}).waitFor();
  }
- await page.evaluate(()=>localStorage.setItem('sppg-guide-motion','enabled'));
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.getByRole('button',{name:'Buka transparansi publik',exact:true}).click();
- await page.locator('.guide-character-wrap').waitFor();
- assert.equal(await page.locator('.guide-character-wrap').evaluate(e=>getComputedStyle(e).animationName),'guide-arrive');
- await page.getByRole('button',{name:'Buka panduan aplikasi',exact:true}).click();
- await page.getByRole('button',{name:'Hentikan gerak',exact:true}).click();
- assert.equal(await page.locator('.guide-character-wrap').evaluate(e=>getComputedStyle(e).animationName),'none');
- pass('Normal-motion entrance animates; explicit pause stops it');
- await page.reload();await page.getByRole('button',{name:'Buka transparansi publik',exact:true}).click();await page.locator('.guide-character-wrap').waitFor();assert.equal(await page.locator('.guide-character-wrap').evaluate(e=>getComputedStyle(e).animationName),'none');
- pass('Motion preference remains paused after page reload');
+ await page.getByRole('link',{name:'Buka transparansi publik',exact:true}).click();
+ await page.getByRole('heading',{name:'Transparansi publik',exact:true}).waitFor();
+ assert.equal(new URL(page.url()).hash,'#public');
+ await page.locator('.delivery-traveler').waitFor();
+ assert.equal(await page.locator('.delivery-traveler').evaluate(e=>getComputedStyle(e).animationName),'delivery-walk');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await page.locator('.delivery-traveler').evaluate(e=>getComputedStyle(e).animationName),'none');
+ await page.reload();
+ await page.locator('.delivery-traveler').waitFor();
+ assert.equal(await page.locator('.city-cloud').first().evaluate(e=>getComputedStyle(e).animationName),'none');
+ pass('Public link opens the dashboard and reduced motion pauses the city illustration');
  assert.deepEqual(errors,[]);pass('No uncaught browser errors');
  report.status='PASS';report.finishedAt=new Date().toISOString();save();
  console.log(JSON.stringify({status:report.status,checks:report.checks.length,screenshots:report.screenshots.length,newBusinessTransactions:0}));

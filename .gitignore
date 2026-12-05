@@ -14,3 +14,5 @@ versions/*/cache/
 versions/*/artifacts/
 **/__pycache__/
 !research/frozen-main-source/network/rpc-public.pem
+
+/compose.override.yaml
