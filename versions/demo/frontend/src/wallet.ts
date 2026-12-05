@@ -5,6 +5,14 @@ export const hash=(types:string[],values:unknown[])=>keccak256(AbiCoder.defaultA
 export const identifier=(value:string)=>/^0x[0-9a-fA-F]{64}$/.test(value)?value:id(value);
 export const fileDigest=(text:string)=>sha256(toUtf8Bytes(text));
 export async function signer(user:User){if(!window.ethereum)throw Error('Wallet belum tersedia. Hubungkan wallet EVM yang berwenang; aplikasi tidak menyimpan private key.');const p=new BrowserProvider(window.ethereum);await p.send('eth_requestAccounts',[]);if((await p.getNetwork()).chainId!==20261201n)throw Error('Pilih jaringan laboratorium SPPG-Chain (chain ID 20261201).');const s=await p.getSigner();if((await s.getAddress()).toLowerCase()!==user.account?.toLowerCase())throw Error('Alamat wallet berbeda dari akun aplikasi.');return s;}
+async function checkConnectedWallet(user:User){
+ if(!window.ethereum)throw Error('MetaMask belum tersedia. Buka aplikasi di browser yang sudah memasang MetaMask.');
+ const accounts:string[]=await window.ethereum.request({method:'eth_accounts'});
+ if(!accounts.length)throw Error('Hubungkan wallet MetaMask melalui panel Wallet transaksi sebelum melanjutkan.');
+ if(accounts[0].toLowerCase()!==user.account?.toLowerCase())throw Error('Alamat wallet berbeda dari akun aplikasi.');
+ const chainId=await window.ethereum.request({method:'eth_chainId'});
+ if(BigInt(chainId)!==20261201n)throw Error('Pilih jaringan SPPG Chain Demo di MetaMask.');
+}
 type Pending={userId:string;hash?:string;raw?:string;key?:string;intentId?:string};
 const pendingKey='sppg_wallet_pending';
 function restored():Pending|null{try{const p=JSON.parse(sessionStorage.getItem(pendingKey)||'null');return p&&typeof p.userId==='string'&&/^[0-9a-f-]{36}$/i.test(p.intentId)&&(!p.hash||/^0x[0-9a-f]{64}$/i.test(p.hash))?p:null;}catch{return null;}}
@@ -32,6 +40,6 @@ export async function sendPrepared(user:User,prepared:any,progress:(s:string)=>v
  }
  const raw=await s.signTransaction(prepared);remember({userId:user.id,raw,key:crypto.randomUUID(),hash:keccak256(raw)});return retryPending(user,progress);
 }
-export async function transact(user:User,name:string,method:string,args:unknown[],progress:(s:string)=>void){progress('Memvalidasi izin dan simulasi kontrak');const p=await api('/transactions/prepare',{contract:name,method,args,sender:user.account});return sendPrepared(user,p,progress);}
+export async function transact(user:User,name:string,method:string,args:unknown[],progress:(s:string)=>void){await checkConnectedWallet(user);progress('Memvalidasi izin dan simulasi kontrak');const p=await api('/transactions/prepare',{contract:name,method,args,sender:user.account});return sendPrepared(user,p,progress);}
 export async function relay(user:User,name:string,method:string,args:unknown[],progress:(s:string)=>void){progress('Mengirim payload bertanda tangan');let t=await api('/transactions/relay',{contract:name,method,args},{headers:{'idempotency-key':crypto.randomUUID()}});for(let i=0;t.status==='pending'&&i<120;i++){progress('Menunggu konfirmasi '+t.hash);await new Promise(r=>setTimeout(r,1000));t=await api('/transactions/'+t.hash);}if(t.status!=='confirmed')throw Error('Transaksi belum berhasil; status: '+t.status);announceConfirmed(t);progress('Terkonfirmasi '+t.hash);return t;}
 export async function request(user:User,contract:string,action:string,subject:string,payload:string,progress:(s:string)=>void){const defs=await api('/contracts'),core=defs.contracts.find((c:any)=>c.name===contract),workflow=defs.contracts.find((c:any)=>c.name==='ApprovalWorkflow');const context=await api('/wallet/context');if(String(context.chainId)!==String(defs.chainId)||context.account.toLowerCase()!==user.account?.toLowerCase())throw Error('Konteks wallet tidak cocok.');const nonce=context.requestNonce;return transact(user,'ApprovalWorkflow','createRequest',[core.address,id(action),subject,payload,nonce,Math.floor(Date.now()/1000)+3600],progress);}

@@ -157,7 +157,7 @@ Registrasi dan proposal memerlukan BGN, Pemda, dan Inspektorat; Kemendikdasmen t
 ### Pengadaan
 
 1. Login SPPG dan buka **Pengadaan**. Pastikan vendor aktif dan anggaran cukup. Gunakan **Beri nama** atau **Ubah nama** untuk menyimpan nama vendor di database; ID blockchain tetap tersedia.
-2. Isi identitas pengadaan unik, vendor, jumlah, harga per unit, dan **Digest dokumen pengadaan**. Untuk latihan, teks seperti `dokumen-latihan-001` dapat dimasukkan dan akan diubah menjadi identifier; teks ini bukan hash file yang diunggah.
+2. Isi identitas pengadaan unik, vendor, jumlah, harga per unit, dan **Referensi dokumen pengadaan**. Untuk latihan, teks seperti `dokumen-latihan-001` dapat dimasukkan dan akan diubah menjadi identifier; teks ini bukan hash file yang diunggah.
 3. Biarkan ID persetujuan kosong, klik **Ajukan / eksekusi pengadaan**, dan konfirmasi wallet. Catat semua isian.
 4. Lakukan persetujuan institusi pada request pengadaan yang sama.
 5. Kembali ke SPPG, isi ulang seluruh field dengan nilai yang sama, klik **Pilih persetujuan yang cocok**, lalu **Ajukan / eksekusi pengadaan**. Periksa hasilnya di daftar pengadaan.
@@ -166,14 +166,14 @@ Registrasi dan proposal memerlukan BGN, Pemda, dan Inspektorat; Kemendikdasmen t
 
 1. Sebagai SPPG, buka **Distribusi** dan isi ID distribusi baru, pengadaan, sekolah tujuan, dan jumlah yang tidak melebihi sisa pengadaan.
 2. Unggah dokumen sintetis atau isi teks bukti. Simpan dokumen yang sama untuk tahap evidence. Klik **Catat distribusi melalui wallet** dan tunggu konfirmasi.
-3. Buka **Penerimaan & QR**, pilih distribusi, dan klik **Terbitkan token QR**. Token berlaku sekitar lima menit.
+3. Buka **Penerimaan & QR**, pilih distribusi, dan klik **Terbitkan token QR**. Token demo berlaku 24 jam secara bawaan. Periksa waktu kedaluwarsa di halaman.
 4. Login sebagai sekolah tujuan dan hubungkan wallet sekolah. Buka **Penerimaan & QR**, pindai QR atau tempel token lengkap.
 5. Periksa sekolah, distribusi, dan jumlah diterima. Klik **Validasi token & tandatangani penerimaan**, tanda tangani di MetaMask, lalu tunggu konfirmasi. Token saja tidak menggantikan otorisasi sekolah.
 
 ### Evidence dan individual anchoring
 
 1. Login SPPG, buka **Pengelolaan bukti**, dan pilih distribusi yang sudah dikonfirmasi sekolah.
-2. Isi identitas evidence baru, gunakan offset nonce `0`, dan unggah dokumen yang sama persis dengan dokumen distribusi. Isi rincian bukti.
+2. Isi identitas evidence baru, unggah dokumen yang sama persis dengan dokumen distribusi. Isi rincian bukti.
 3. Klik **Validasi dokumen & tandatangani evidence** dan tanda tangani di MetaMask. Status tersimpan berarti belum terjangkar.
 4. Pada **Status evidence**, klik **Anchor individual**, konfirmasi MetaMask, dan tunggu status **Terjangkar**.
 
@@ -182,7 +182,7 @@ Dokumen dapat berupa TXT UTF-8, PNG, atau JPEG sintetis hingga 1 MiB; gambar mak
 ### Merkle batching
 
 1. Siapkan distribusi dan evidence baru yang belum digunakan untuk individual anchoring; konfirmasi setiap distribusi oleh sekolah.
-2. Untuk batch satu record gunakan offset `0`. Untuk beberapa record dari signer yang sama, siapkan berurutan dengan offset `0`, `1`, dan seterusnya tanpa transaksi anchoring lain di antaranya. Jika nonce berubah, periksa ulang sebelum melanjutkan.
+2. Untuk beberapa bukti, tanda tangani lalu antrekan mulai dari bukti pertama. Aplikasi menentukan urutan penandatanganan secara otomatis.
 3. Klik **Antrekan batch** sesuai urutan record, lalu **Tinjau & kirim batch sekarang**.
 4. Konfirmasi di MetaMask dan tunggu semua record berstatus **Terjangkar**. Maksimum 30 record per batch. Jika batch gagal, periksa error dan status sebelum mencoba ulang.
 
