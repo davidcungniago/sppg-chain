@@ -1,0 +1,7 @@
+name: sppg-public-demo-quorum
+services:
+  backend:
+    image: sppg-chain-demo-quorum-local
+  frontend:
+    image: sppg-chain-demo-quorum-local
+    pull_policy: never

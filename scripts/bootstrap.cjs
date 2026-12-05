@@ -2,21 +2,26 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),{spawnSync,spawn}=require('child_process'),E=require('ethers'),{Pool}=require('pg');
 const root=path.resolve(__dirname,'..'),command=process.argv[2],variant=(process.argv.find(x=>x.startsWith('--variant='))||'--variant=demo').split('=')[1];
 if(!['historical','demo'].includes(variant))throw Error('Invalid variant');
-const demo=variant==='demo',base=path.join(root,'versions',variant),runtime=path.join(root,'.runtime',variant),project='sppg-public-'+variant;
+const demo=variant==='demo',base=path.join(root,'versions',variant),runtime=path.join(root,'.runtime',variant);
+const quorumDemo=process.argv.includes('--quorum-demo');
+if(quorumDemo&&(!demo||command!=='network:init'))throw Error('--quorum-demo is only valid for demo network initialization');
+const initialProject=quorumDemo?'sppg-public-demo-quorum':'sppg-public-'+variant;
+const composePath=path.join(runtime,'compose.json');
+function projectName(){return JSON.parse(fs.readFileSync(composePath,'utf8')).name;}
 const defaults={variant,chainId:demo?20261201:20261126,rpcBase:demo?21545:20545,backendPort:demo?3215:3205,frontendPort:demo?5283:5273,pgPort:demo?26435:25435,schema:'app'};
 function write(name,value){const file=path.join(runtime,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof value==='string'?value:JSON.stringify(value,null,2),{mode:0o600});}
 function config(){if(!fs.existsSync(path.join(runtime,'config.json')))throw Error('Run network:init first');return JSON.parse(fs.readFileSync(path.join(runtime,'config.json')));}
-function compose(args){const r=spawnSync('docker',['compose','-p',project,'-f',path.join(runtime,'compose.json'),...args],{stdio:'inherit',windowsHide:true});if(r.status!==0)throw Error('Compose failed; inspect local Docker availability');}
-function freshGuard(){const r=spawnSync('docker',['ps','--format','{{.Names}} {{.Image}}'],{encoding:'utf8',windowsHide:true});if(r.status!==0)throw Error('Docker daemon unavailable');if(r.stdout.split(/\r?\n/).some(l=>/besu/i.test(l)&&!l.startsWith(project+'-')))throw Error('Another Besu network is running. Assess resources and stop only your authorized project first.');}
+function compose(args){const r=spawnSync('docker',['compose','-p',projectName(),'-f',composePath,...args],{stdio:'inherit',windowsHide:true});if(r.status!==0)throw Error('Compose failed; inspect local Docker availability');}
+function freshGuard(){const r=spawnSync('docker',['ps','--format','{{.Names}} {{.Image}}'],{encoding:'utf8',windowsHide:true});if(r.status!==0)throw Error('Docker daemon unavailable');if(r.stdout.split(/\r?\n/).some(l=>/besu/i.test(l)&&!l.startsWith(projectName()+'-')))throw Error('Another Besu network is running. Assess resources and stop only your authorized project first.');}
 function initialize(){if(fs.existsSync(path.join(runtime,'config.json')))throw Error('Already initialized; identities will not be overwritten');fs.mkdirSync(runtime,{recursive:true});
- const names=['bgn','pemda','inspektorat','kemendikdasmen',...(demo?['observer']:[])],subnet=demo?'172.31.87.':'172.31.86.';
+ const names=['bgn','pemda','inspektorat','kemendikdasmen',...(demo?['observer']:[])],subnet=quorumDemo?'172.31.88.':demo?'172.31.87.':'172.31.86.';
  const nodes=names.map((name,i)=>{const w=E.Wallet.createRandom();write('secrets/'+name+'.key',w.privateKey.slice(2));return{name,address:w.address,validator:i<4,ip:subnet+(11+i),enode:'enode://'+w.signingKey.publicKey.slice(4)+'@'+subnet+(11+i)+':30303'};});
  const accounts=Array.from({length:14},()=>{const w=E.Wallet.createRandom();return{address:w.address,privateKey:w.privateKey};});write('secrets/accounts.json',accounts);
  const rsa=crypto.generateKeyPairSync('rsa',{modulusLength:2048,publicKeyEncoding:{type:'spki',format:'pem'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});write('secrets/rpc-private.pem',rsa.privateKey);write('rpc-public.pem',rsa.publicKey);
  const template=JSON.parse(fs.readFileSync(path.join(root,'research/frozen-main-source/network/genesis.json')));template.config.chainId=defaults.chainId;template.extraData=E.encodeRlp(['0x'+'00'.repeat(32),nodes.slice(0,4).map(n=>n.address.toLowerCase()),[],'0x',[]]);template.alloc=Object.fromEntries(accounts.map(a=>[a.address.slice(2).toLowerCase(),{balance:'0x3635c9adc5dea00000'}]));write('genesis.json',template);
  write('public-identities.json',{nodes,accounts:accounts.map(a=>a.address)});write('config.json',defaults);
  const db={user:'sppg_lab',password:crypto.randomBytes(28).toString('base64url'),database:'sppg_lab'};write('secrets/database.json',db);write('secrets/pg.env',`POSTGRES_USER=${db.user}\nPOSTGRES_PASSWORD=${db.password}\nPOSTGRES_DB=${db.database}\n`);
- const c={name:project,services:{},networks:{consensus:{internal:true,ipam:{config:[{subnet:subnet+'0/24'}]}},rpc:{}},volumes:{}};
+ const c={name:initialProject,services:{},networks:{consensus:{internal:true,ipam:{config:[{subnet:subnet+'0/24'}]}},rpc:{}},volumes:{}};
  for(const n of nodes){write(n.name+'/static-nodes.json',nodes.filter(x=>x!==n).map(x=>x.enode));write(n.name+'/permissions_config.toml','nodes-allowlist='+JSON.stringify(nodes.map(x=>x.enode))+'\naccounts-allowlist='+JSON.stringify(accounts.map(x=>x.address))+'\n');const vol='data-'+n.name;c.volumes[vol]={};
   c.services[n.name]={image:'hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554',init:true,restart:'no',mem_limit:'512m',memswap_limit:'512m',cpus:0.75,pids_limit:128,
    environment:{JAVA_OPTS:'-Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1',MALLOC_ARENA_MAX:'2'},

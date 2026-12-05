@@ -1,4 +1,4 @@
-﻿-- Demonstration wallet transport only; never applied to historical schemas.
+-- Demonstration wallet transport only; never applied to historical schemas.
 CREATE TABLE wallet_intents (
  id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES users,
  session_created_at timestamptz NOT NULL, client_key text NOT NULL,
