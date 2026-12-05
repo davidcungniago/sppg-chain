@@ -7,7 +7,7 @@ import {auditMeaning} from './audit-language';
 type GuideRequest={event?:string;target?:'page-guide-slot'|'audit-guide-slot'};
 export function requestGuide(detail:GuideRequest={}){window.dispatchEvent(new CustomEvent('sppg:guide',{detail}));}
 const steps:Record<string,string[]>={
- registration:['Isi identitas dan jenis lembaga yang didaftarkan.','Minta persetujuan BGN, Pemda, dan Inspektorat.','Setelah lengkap, jalankan aktivasi dan tunggu konfirmasi.'],
+ registration:['Isi identitas dan jenis lembaga yang didaftarkan.','Cek institusi yang dapat menyetujui dan jumlah persetujuan minimum di Pusat Persetujuan.','Setelah lengkap, jalankan aktivasi dan tunggu konfirmasi.'],
  proposals:['Isi rencana, SPPG terkait, serta anggaran simulasi.','Tiga institusi meninjau dan menandatangani rencana yang sama.','Jalankan proposal hanya setelah persetujuannya lengkap.'],
  procurement:['Pilih SPPG dan vendor yang aktif.','Isi jumlah, harga per porsi, dan referensi dokumen.','Cocokkan persetujuan, lalu tinjau transaksi melalui wallet.'],
  distribution:['Pilih pengadaan dan sekolah tujuan.','Isi jumlah porsi serta dokumen yang akan menjadi bukti.','Setelah dicatat, sekolah tujuan memeriksa penerimaannya.'],

@@ -9,7 +9,9 @@ contract ApprovalWorkflow is EIP712,IWorkflow {
     struct Vote { address signer; uint64 epoch; }
     IRegistry public immutable registry;
     uint64 public policyVersion=1;
-    uint8 public paymentMask=7; // Provisional laboratory policy; registration always exactly BGN/Pemda/Inspektorat.
+    uint8 private constant ALL_INSTITUTIONS = 15;
+    uint8 private constant DEMO_APPROVAL_THRESHOLD = 3;
+    uint8 public paymentMask=7; // Provisional laboratory policy.
     uint8 public governanceMask=7;
     mapping(bytes32=>Request) public requests;
     mapping(bytes32=>mapping(uint8=>Vote)) public votes;
@@ -35,7 +37,7 @@ contract ApprovalWorkflow is EIP712,IWorkflow {
         }
         uint8 mask;
         if(action==Policy.PAYMENT)mask=paymentMask;
-        else {require(action==Policy.PROPOSAL||action==Policy.REGISTER||action==Policy.GOVERN||action==Policy.PROCUREMENT||action==Policy.BUDGET||action==Policy.CORRECTION,"unknown action");mask=(action==Policy.REGISTER||action==Policy.PROPOSAL)?7:governanceMask;}
+        else {require(action==Policy.PROPOSAL||action==Policy.REGISTER||action==Policy.GOVERN||action==Policy.PROCUREMENT||action==Policy.BUDGET||action==Policy.CORRECTION,"unknown action");mask=_usesInstitutionalQuorum(action)?ALL_INSTITUTIONS:governanceMask;}
         id=_hashTypedDataV4(keccak256(abi.encode(REQUEST_TYPE,target,msg.sender,action,subject,payload,policyVersion,nonce,expiry)));
         require(requests[id].target==address(0),"duplicate request");
         (,,,,uint64 proposerEpoch)=registry.account(msg.sender);
@@ -60,9 +62,20 @@ contract ApprovalWorkflow is EIP712,IWorkflow {
         Request memory r=requests[id];
         (,,,bool proposerActive,uint64 proposerEpoch)=registry.account(r.proposer);
         if(!proposerActive||proposerEpoch!=r.proposerEpoch)return false;
-        if(r.target==address(0)||r.state!=0||r.expiry<block.timestamp||r.version!=policyVersion||(r.voted&r.required)!=r.required)return false;
-        for(uint8 i=1;i<=4;i++)if((r.required&uint8(1<<(i-1)))!=0){Vote memory v=votes[id][i];(uint8 inst,,uint256 roles,bool active,uint64 epoch)=registry.account(v.signer);if(!active||inst!=i||(roles&Policy.APPROVER)==0||epoch!=v.epoch)return false;}
-        return true;
+        if(r.target==address(0)||r.state!=0||r.expiry<block.timestamp||r.version!=policyVersion)return false;
+        uint8 validVotes;
+        uint8 castVotes = r.voted & r.required;
+        for (uint8 institution = 1; institution <= 4; institution++) {
+            if ((castVotes & uint8(1 << (institution - 1))) == 0) continue;
+            Vote memory vote = votes[id][institution];
+            (uint8 registeredInstitution,,uint256 roles,bool active,uint64 epoch) = registry.account(vote.signer);
+            if (active && registeredInstitution == institution && (roles & Policy.APPROVER) != 0 && epoch == vote.epoch) validVotes++;
+        }
+        uint8 threshold = _usesInstitutionalQuorum(r.action) ? DEMO_APPROVAL_THRESHOLD : _count(r.required);
+        return validVotes >= threshold;
+    }
+    function _usesInstitutionalQuorum(bytes32 action) private pure returns (bool) {
+        return action == Policy.REGISTER || action == Policy.PROPOSAL;
     }
     function consume(bytes32 id,bytes32 action,bytes32 subject,bytes32 payload) external {
         Request storage r=requests[id];require(msg.sender==r.target,"wrong target");
