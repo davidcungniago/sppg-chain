@@ -24,7 +24,19 @@ async function run(){const {sppg:S,vendor:V,school:D}=manifest.entities,proc=H('
  for(const [i,method]of ['individual','batch'].entries()){
   const dist=H('demo12a1-distribution-'+method),doc='Synthetic final demonstration evidence '+method,digest=E.sha256(E.toUtf8Bytes(doc));
   await send('sppg','EvidenceAnchoring','createDistribution',[dist,proc,D,5,digest],method+' distribution');
-  if(!(await core.receiptHashes(dist)).match(/^0x0{64}$/)){}else{const qr=await api('sppg','/qr',{distributionId:dist});await api('auditor','/qr/consume',qr,403);await api('school','/qr/consume',qr);await api('school','/qr/consume',qr,409);const t=await api('school','/signing/receipt',{distributionId:dist}),sig=await wallets[6].signTypedData(t.domain,t.types,t.value);await send('school','EvidenceAnchoring','submitReceipt',[t.value,sig],method+' receipt');}
+  if((await core.receiptHashes(dist)).match(/^0x0{64}$/)){
+   const qr=await api('sppg','/qr',{distributionId:dist});
+   await api('auditor','/qr/consume',qr,403);
+   assert.equal((await api('school','/qr/consume',qr)).status,'available');
+   assert.equal((await api('school','/qr/consume',qr)).status,'available');
+   const t=await api('school','/signing/receipt',{distributionId:dist}),sig=await wallets[6].signTypedData(t.domain,t.types,t.value);
+   const tx=await api('school','/qr/confirm',{token:qr,receipt:t.value,signature:sig});
+   const receipt=await provider.waitForTransaction(tx.hash,1,90000);
+   assert.equal(receipt.status,1);
+   assert.equal((await api('school','/qr/confirm',{token:qr})).hash,tx.hash);
+   assert.equal((await api('school','/qr/consume',qr,409)).error.code,'QR_ALREADY_USED');
+   state.transactions[method+' receipt']=tx.hash;save();
+  }
   const eid=H('demo12a1-evidence-'+method);
   if((await core.anchoredRecords(eid)).method===0n){await api('sppg','/documents',{distributionId:dist,content:doc});const p=await core.procurements(proc),d=await core.distributions(dist),b=await provider.getBlock('latest');
    const r={schemaVersion:2,evidenceId:eid,procurementId:proc,distributionId:dist,sppgId:S,schoolId:D,confirmedQuantity:5,documentDigest:digest,dossierDigest:H('dossier'),schoolReceiptHash:await core.receiptHashes(dist),sppgApprovalId:await registry.registrationRequests(S),vendorApprovalId:await registry.registrationRequests(V),schoolApprovalId:await registry.registrationRequests(D),procurementApprovalId:await core.procurementApprovalRequests(proc),distributionRevision:String(d.revision),procurementVersion:String(p.version),policyVersion:String(await wf.policyVersion()),observedAt:String(await core.receiptConfirmedAt(dist)),signedAt:b.timestamp,signer:wallets[0].address,accountEpoch:'1',nonce:String(await core.evidenceNonces(wallets[0].address)),expiry:b.timestamp+3600,evidenceType:1},sig=await wallets[0].signTypedData(v.domain('20261201',await core.getAddress()),v.types,r);
