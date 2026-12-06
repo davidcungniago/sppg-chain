@@ -10,7 +10,7 @@ The demo-only wallet bridge issues network configuration only to authenticated w
 
 Business submission additionally requires a durable five-minute payload-bound wallet intent created by the owning authenticated application session, an active matching on-chain account, and a valid raw transaction signature. The claim checks intent status, expiry and session again atomically; cancellation cannot claim an already received signature. The existing transaction service persists signed bytes before broadcast. Institution typed-data approvals remain independent. This is a single-host laboratory boundary, not a production wallet custody or internet-facing RPC architecture.
 
-MetaMask confirmation returns a hash; the application verifies backend receipt status before success. Unknown outcomes retain an intent for reconciliation. Session storage contains only pending user/intent/hash identifiers, never signing keys or RPC capability. Actual extension/device rehearsal and human privacy review remain required; see METAMASK_DEMO_GUIDE.md.
+MetaMask confirmation returns a hash; the application verifies backend receipt status before success. Unknown outcomes retain an intent for reconciliation. Session storage contains only pending user/intent/hash identifiers, never signing keys or RPC capability. Actual extension/device rehearsal and human privacy review remain required; see the [wallet guide](PANDUAN_PENGGUNA_LENGKAP.md#menghubungkan-metamask).
 
 ## QR portability and current advisory review
 

@@ -1,4 +1,10 @@
-# Proposed Authentic Contributions
+# Kontributor
+
+## Kontribusi dokumentasi
+
+- **Jovan Vito** memperbarui README dan panduan pengguna sesuai UI demo, serta menggabungkan panduan yang tumpang tindih.
+
+## Rencana kontribusi akademik
 
 Ini penugasan mendatang, bukan catatan kerja yang sudah dilakukan.
 

@@ -1,4 +1,6 @@
-# Presentation Prototype Validation
+# Riwayat Validasi Demo SPPG-Chain
+
+Catatan berikut merekam kondisi dan label UI saat pengujian. Untuk label dan kebijakan approval pada source terbaru, gunakan [panduan pengguna](PANDUAN_PENGGUNA_LENGKAP.md).
 
 Status: versi demonstrasi lokal, bukan produksi atau klaim AF3 penuh. Branch `feat/final-presentation-prototype`.
 
@@ -77,11 +79,11 @@ RoleOverview memakai workspaceAPI untuk jumlah pengadaan, distribusi, receipt, e
 
 Hasil aktual:45pemeriksaan rolehome untuk11akun lulus; ukuran1440/1280/768/390px diperiksa dan screenshot disimpan di `.runtime/presentation/role-homes`. Regresi browser terpisah69pemeriksaan lulus setelah menyesuaikan landinginstitusi keoverview sambil mempertahankan pemeriksaan pusatpersetujuan. Tidak ada transaksi bisnis baru, deploy, perubahan permissionbackend/kontrak atau mainbenchmark pada perbaikan tampilan ini.597artefak penelitian tetap cocok, dan patternscan tidak menemukan secret pada file publikasi yang diperiksa.
 
-Checklist sisa pekerjaan ada di `PRESENTATION_CHECKLIST.md`. Review UI belum berarti dukungan foto atau wallet extension presenter telah selesai.
+Checklist sisa pekerjaan ada di [persiapan presentasi](PANDUAN_PENGGUNA_LENGKAP.md#persiapan-presentasi). Review UI belum berarti dukungan foto atau wallet extension presenter telah selesai.
 
 ## Penyelesaian foto dan formulir presentasi (3 Desember 2026)
 
-Perubahan hanya pada versi demonstrasi dan adapter Docker publikasi. Kontrak, schema evidence v2, consensus, dependencies dan baseline penelitian tidak diubah. Dokumentasi alur diperbarui di `PRESENTATION_FLOW.md`.
+Perubahan hanya pada versi demonstrasi dan adapter Docker publikasi. Kontrak, schema evidence v2, consensus, dependencies dan baseline penelitian tidak diubah. Dokumentasi alur diperbarui di [alur pengguna](PANDUAN_PENGGUNA_LENGKAP.md#panduan-fitur).
 
 | Suite / pemeriksaan | Hasil aktual | Bukti lokal |
 | --- | --- | --- |
@@ -137,7 +139,7 @@ Wallet presenter yang sebenarnya, kamera fisik dan gladi bersih manusia belum di
 - Regresi browser yang relevan setelah perubahan kamera: 69 PASS. Kontrak dan backend business validation tidak diubah; suite kontrak sebelumnya tidak diulang tanpa alasan.
 - Percobaan awal browser dimulai sebelum frontend selesai startup dan gagal koneksi. Bukti dipertahankan dalam `camera-tests-first.log`; runner ditambah readiness gate sebelum membuka browser, kemudian lulus. Startup Docker yang tertunda tidak diklasifikasikan sebagai OOM.
 
-Bukti baru ada di `.runtime/presentation/rehearsal`: `camera-checks.json`, `camera-tests-ready.log`, `preflight.json`, `browser-regression.log`, `camera-fallback-*.png`. Panduan perangkat dan wallet: `PRESENTATION_REHEARSAL.md`. Identitas wallet presenter dan pengujian hardware tetap pending.
+Bukti baru ada di `.runtime/presentation/rehearsal`: `camera-checks.json`, `camera-tests-ready.log`, `preflight.json`, `browser-regression.log`, `camera-fallback-*.png`. Panduan perangkat dan wallet: [persiapan presentasi](PANDUAN_PENGGUNA_LENGKAP.md#persiapan-presentasi). Identitas wallet presenter dan pengujian hardware tetap pending.
 
 ## Integrasi MetaMask dan wallet gateway demo
 
@@ -181,7 +183,7 @@ Hitungan antar-suite tidak dijumlahkan menjadi jumlah observasi penelitian. Enam
 
 Startup tetap `docker compose up -d`; migrasi demo 012 otomatis. Endpoint web tetap `http://127.0.0.1:5283`; tidak ada port RPC publik baru atau penghapusan volume. WSL tetap 3GB, validator cap 512MiB dan heap 256MiB. Sampel Windows memory/pagefile serta cgroup disimpan; OOM counters yang diperiksa pada container validasi akhir nol. Ini bukan klaim pengujian stabilitas produksi atau atribusi lengkap native memory.
 
-Panduan perangkat: `METAMASK_DEMO_GUIDE.md`. Import akun aplikasi sintetis dan persetujuan popup dilakukan secara pribadi pada extension resmi. URL RPC mengandung credential transport dan tidak boleh dipublikasikan/discreen-share. Extension asli, kamera fisik, gladi penuh manusia dan persetujuan akademik tetap belum terverifikasi. Jangan menyebut hasil ini production-ready atau bagian dari benchmark historis.
+Panduan perangkat: [panduan wallet](PANDUAN_PENGGUNA_LENGKAP.md#menghubungkan-metamask). Import akun aplikasi sintetis dan persetujuan popup dilakukan secara pribadi pada extension resmi. URL RPC mengandung credential transport dan tidak boleh dipublikasikan/discreen-share. Extension asli, kamera fisik, gladi penuh manusia dan persetujuan akademik tetap belum terverifikasi. Jangan menyebut hasil ini production-ready atau bagian dari benchmark historis.
 
 ## Pemindai QR lintas browser (3 Desember 2026)
 
@@ -209,7 +211,7 @@ Audit npm melaporkan **dua node dependency high** (ethers dan ws), merujuk pada 
 
 ### Yang masih memerlukan presenter
 
-MetaMask belum terpasang menurut konfirmasi pemilik; install extension resmi, import akun sintetis secara pribadi, dan gladi extension asli tetap pending. Kamera fisik dan persetujuan akademik juga tetap pending. Startup tetap `docker compose up -d` dan web port 5283; WSL tetap 3GB. Guide `PRESENTATION_REHEARSAL.md` diperbarui agar tidak lagi menyatakan BarcodeDetector native sebagai syarat mutlak.
+MetaMask belum terpasang menurut konfirmasi pemilik; install extension resmi, import akun sintetis secara pribadi, dan gladi extension asli tetap pending. Kamera fisik dan persetujuan akademik juga tetap pending. Startup tetap `docker compose up -d` dan web port 5283; WSL tetap 3GB. Guide [persiapan presentasi](PANDUAN_PENGGUNA_LENGKAP.md#persiapan-presentasi) diperbarui agar tidak lagi menyatakan BarcodeDetector native sebagai syarat mutlak.
 
 ## Dashboard warm surface refinement
 
@@ -270,7 +272,7 @@ Bukti akhir: .runtime/presentation/guide-ux/2026-12-03T16-43-12-039Z/review.json
 
 Pemilik meminta melanjutkan instalasi MetaMask dan memilih Microsoft Edge. Pemeriksaan transport aktual: 18 PASS, tujuh signer aplikasi berbeda, chain ID 20261201, gas price laboratorium nol, block height dapat dibaca, RPC administratif/submit tanpa intent/capability salah ditolak dan akun auditor/publik tidak mendapat konfigurasi wallet penulis. Tujuh private key aplikasi sintetis dicocokkan secara lokal dengan alamat backend tanpa mencetak kunci. Helper account diuji pada mode alamat-publik saja; guard copy tanpa --local-demo ditolak. Clipboard rahasia tidak disalin oleh agent. Bukti: .runtime/presentation/metamask-setup/2026-12-03T17-05-40-379Z/readiness.json.
 
-Panduan Edge pemula di METAMASK_EDGE_FIRST_RUN.md; perintah lokal node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo hanya dijalankan pemilik saat impor. Tidak ada kunci, seed phrase, token atau RPC capability di panduan/hasil. Tidak ada transaksi bisnis baru. Pemasangan extension, pembuatan wallet/password pribadi, impor melalui extension serta transaksi signature nyata tetap menunggu tindakan pemilik; hasil transport tidak ditafsirkan sebagai uji extension asli.
+Panduan Edge pemula di [pemasangan MetaMask di Edge](PANDUAN_PENGGUNA_LENGKAP.md#4-memasang-metamask-di-microsoft-edge); perintah lokal node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo hanya dijalankan pemilik saat impor. Tidak ada kunci, seed phrase, token atau RPC capability di panduan/hasil. Tidak ada transaksi bisnis baru. Pemasangan extension, pembuatan wallet/password pribadi, impor melalui extension serta transaksi signature nyata tetap menunggu tindakan pemilik; hasil transport tidak ditafsirkan sebagai uji extension asli.
 
 
 ## Hasil gladi MetaMask bersama pemilik
@@ -303,3 +305,90 @@ Regresi browser 69 dan tema/layout 26 PASS pada build fungsional. Penyempurnaan 
 Sumber: proposal-content.ts, migrasi 013, Proposals.tsx, ApprovalCenter.tsx, Presentation.tsx, TransactionFeedback.tsx dan theme.css. Kontrak, konsensus, schema evidence v2, dependency dan dataset/protokol penelitian historis tidak berubah. WSL tetap 3GB; volume dipertahankan; startup docker compose up -d tetap berlaku. Tidak ada benchmark baru. Build logs dan resource baseline disimpan di .runtime/presentation/proposal-ux/. Pemeriksaan negatif yang disengaja dipisahkan dari kegagalan aplikasi; tidak ada kegagalan resource yang dikonfirmasi pada pekerjaan ini.
 
 Bukti integrasi: .runtime/presentation/proposal-ux/2026-12-03T18-07-37-923Z/integration.json. Review akhir: .runtime/presentation/proposal-ux/final-review-2026-12-03T18-20-50-219Z/review.json. Regresi: .runtime/presentation/regression-2026-12-03T18-10-01-070Z; .runtime/presentation/dapur-nusantara/2026-12-03T18-11-24-740Z.
+
+## Pemulihan startup Docker demo
+
+Pemeriksaan 5 Desember 2026 menemukan `CHECKPOINT_BLOCK_MISMATCH`, bukan bukti kehabisan RAM. Database menyimpan hash checkpoint block 49375 yang berbeda dari hash canonical saat pemeriksaan. Lima node sepakat pada hash canonical. Penyebab perubahan hash block belum ditetapkan; jangan mengasumsikan semua restart akan mengalami kasus yang sama.
+
+### Hasil pemulihan aktual
+
+- Sebelum perubahan checkpoint: backup PostgreSQL dibuat di `.runtime/startup-recovery/` dan log kegagalan dipertahankan. Backup bersifat privat, jangan commit.
+- 180 block yang berisi event historis diperiksa di lima node: cocok.
+- 177 receipt bisnis diperiksa di lima node terhadap receipt tersimpan: cocok.
+- Bytecode deployment diperiksa di lima node terhadap manifest: cocok.
+- Checkpoint yang berbeda tidak berisi event kontrak aplikasi, dan event tersimpan terakhir berada pada block 48036.
+- Hanya hash checkpoint sinkronisasi demo diperbarui; tidak ada transaksi bisnis yang dikirim ulang.
+- Setelah rebuild: web `http://127.0.0.1:5283/` dan `/api/health/ready` merespons HTTP 200.
+
+### Perbaikan startup
+
+Backend sekarang menunggu health PostgreSQL, empat validator, dan gateway. Pemeriksaan chain dan bytecode tetap dijalankan. Error checkpoint, chain ID, atau bytecode menghentikan supervisor dengan pesan `BACKEND_RECOVERY_REQUIRED`, tanpa mencoba ulang kondisi integritas yang sama 24 kali. Gangguan koneksi sementara tetap memiliki retry terbatas. Timeout health tetap merupakan batas penantian, bukan bukti OOM.
+
+Pemakaian harian:
+
+```powershell
+docker compose up -d
+docker compose ps
+```
+
+Setelah memperbarui source/image:
+
+```powershell
+docker compose up -d --build
+```
+
+### Jika checkpoint kembali berbeda
+
+Jangan menghapus checkpoint atau database secara manual. Pengelola dapat memakai helper khusus demo setelah memeriksa log:
+
+```powershell
+docker compose stop backend
+node scripts/recover-demo-checkpoint.cjs
+```
+
+Tanpa argumen, helper hanya memverifikasi. Jika semua pemeriksaan lolos dan checkpoint kosong memenuhi syarat pemulihan, jalankan:
+
+```powershell
+node scripts/recover-demo-checkpoint.cjs --apply
+docker compose up -d
+```
+
+Helper membutuhkan dependency Node dan hasil build backend demo lokal. Ia berhenti jika node tidak sepakat, event/receipt historis berubah, bytecode berbeda, checkpoint mengandung event aplikasi, atau backup gagal. Jika berhenti, pertahankan bukti dan lakukan pemeriksaan lanjutan; jangan memaksa perubahan hash. Ini alat pemulihan terbatas untuk demo, bukan penanganan reorg umum.
+
+### Resource dan batas pengamatan
+
+WSL efektif sekitar 2908 MiB, dengan limit konfigurasi 3 GB tetap dipertahankan. Pagefile Windows aktif: alokasi 7936 MB, penggunaan saat sampel 168 MB. Sampel RAM fisik tersedia sekitar 3,28 GiB setelah pemulihan. Sampel akhir Docker: backend 76 MiB, frontend 19,27 MiB, PostgreSQL 19,28 MiB, gateway 10,2 MiB; masing-masing node Besu sekitar 297–333 MiB working set. Working set Docker tidak sama dengan total cgroup memory. BGN memiliki `memory.current` 353071104 byte pada sampel terpisah, dengan counter oom/oom_kill nol. Sampel tidak membuktikan stabilitas jangka panjang.
+
+Limit container, heap, WSL, consensus, dan jumlah node tidak dikurangi. Tidak ada klaim peningkatan performa atau penghematan RAM dari perbandingan sampel dengan process age berbeda. Hindari server npm ganda di luar Compose. Jangan menjalankan dua network sekaligus atau menghapus volume untuk mempercepat startup.
+
+Validasi meliputi Compose config, syntax launcher/helper, build TypeScript/frontend di Docker, backend smoke suite, dan HTTP readiness aktual. Benchmark historis tidak dijalankan ulang.
+
+## Verifikasi metadata proposal
+
+### Metadata dan integritas
+
+Migrasi demonstrasi `013_proposal_content.sql` menambahkan tabel immutable melalui API untuk teks proposal. Endpoint `POST /proposals/drafts` hanya menerima akun SPPG aktif dan membuat ID acak, metadata, serta digest; endpoint tidak mengirim transaksi atau menandatangani atas nama pengguna. Client key per author membuat permintaan ulang idempotent. Tidak ada endpoint pengubahan deskripsi yang sudah dibuat.
+
+Canonical proposal content v1, terpisah dari evidence schema v2:
+
+```text
+JSON.stringify({schemaVersion:1, proposalId, sppg, title, description, budget})
+digest = keccak256(UTF8(canonicalJSON))
+```
+
+Urutan field di atas tetap. Title dan description di-trim serta dinormalisasi NFC. Budget adalah string bilangan bulat positif tanpa pemisah ribuan dan dibatasi uint256. Frontend memeriksa kembali digest sebelum memanggil kontrak proposal yang sudah ada. Rincian disimpan off-chain; kontrak tetap hanya menerima digest dan field bisnis aslinya.
+
+Saat membaca proposal, backend mencocokkan digest metadata, ID, lingkup SPPG dan budget dengan state kontrak. Deskripsi yang diubah tanpa commitment yang sesuai menghasilkan error integritas, bukan keterangan palsu. Field tambahan yang tidak terikat commitment juga ditolak. Request persetujuan tetap mengikat payload kontrak lengkap, termasuk versi dan expiry; tanda tangannya tidak digantikan oleh metadata.
+
+### Verifikasi yang dapat dijalankan
+
+```powershell
+node node_modules/typescript/bin/tsc -p versions/demo/backend/tsconfig.json
+node scripts/project.cjs frontend-typecheck:demo
+node scripts/proposal-content-tests.cjs
+node scripts/backend-smoke.cjs
+```
+
+Pengujian integrasi browser `scripts/proposal-ux-integration.cjs` memakai PostgreSQL/Besu nyata dan adapter protokol MetaMask dengan kunci sintetis hanya pada host. Pengujian tersebut telah menghasilkan satu fixture terisolasi dengan enam transaksi; jangan mengulang fixture sukses. Bukti tersimpan di `.runtime/presentation/proposal-ux/`. Script membutuhkan opt-in eksplisit dan menyediakan checkpoint. Hasil adapter bukan klaim pengujian ulang extension milik presenter.
+
+Startup tetap `docker compose up -d`; setelah source berubah gunakan build yang sesuai. Entry point menerapkan migrasi demo dengan lock dan transaksi, mempertahankan volume. Kontrak, schema evidence, konfigurasi konsensus serta dataset eksperimen historis tidak diubah oleh pembaruan ini.
