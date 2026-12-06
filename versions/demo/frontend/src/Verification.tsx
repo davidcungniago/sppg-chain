@@ -1,3 +1,4 @@
+import {LoadingRoute} from './LoadingRoute';
 import {DocumentInput,DocumentValue} from './DocumentInput';
 import {useState} from 'react';
 import {api,download,Workspace} from './api';
@@ -12,7 +13,7 @@ export function Verification({w,act,busy,progress}:{w:Workspace;act:(f:()=>Promi
  function choose(id:string){setEvidenceId(id);setProof(null);setPackageText('');setLocalStatus('');}
  const[proof,setProof]=useState<any>(null),[packageText,setPackageText]=useState(''),[document,setDocument]=useState<DocumentValue|null>(null),[localStatus,setLocalStatus]=useState('');
  return <section><h2>Verifikasi commitment autentik</h2><p>Root diambil dari blockchain melalui backend. Proof valid menunjukkan integritas dan keanggotaan evidence, bukan kebenaran pengiriman fisik.</p><div className="verification-search"><label>Cari nama distribusi<input value={search} onChange={e=>{setSearch(e.target.value);setProof(null);setPackageText('');setEvidenceId('');setLocalStatus('');}} placeholder="Contoh: pengiriman-batch-latihan" autoComplete="off"/></label>
- {names.isPending&&<p role="status">Memuat nama distribusi...</p>}
+ {names.isPending&&<LoadingRoute compact label="Memuat nama distribusi…"/>}
  {names.isError&&<p role="alert">Nama distribusi belum dapat dimuat. Anda tetap dapat memasukkan Evidence ID secara manual.</p>}
  {search.trim()&&!names.isPending&&!names.isError&&(results.length?<ul aria-label="Hasil pencarian distribusi" className="verification-results">{results.map(item=><li key={item.id}><button type="button" className="secondary" aria-pressed={evidenceId===item.id} onClick={()=>choose(item.id)}><strong>{resourceName(names.data?.names,'distribution',item.distribution_id)}</strong><small>Evidence {item.id.slice(0,10)}...{item.id.slice(-8)}</small></button></li>)}</ul>:<p role="status">Tidak ada evidence anchored yang cocok dalam data yang dimuat.</p>)}
  <small>Pencarian memakai nama tampilan aplikasi dan evidence yang dimuat. Gunakan ID lengkap untuk catatan tanpa nama.</small></div>

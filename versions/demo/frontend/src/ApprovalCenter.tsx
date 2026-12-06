@@ -12,7 +12,9 @@ const actions:Record<string,{title:string;description:string}>=Object.fromEntrie
  ['GOVERN','Perubahan hak dan tata kelola','Meninjau perubahan izin atau konfigurasi aplikasi.'],['CORRECTION','Perbaikan catatan distribusi','Meninjau pengajuan perbaikan tanpa menghapus riwayat sebelumnya.']
 ].map(([action,title,description])=>[id(action),{title,description}]));
 export function ApprovalCenter({user,w,act,busy,progress}:{user:User;w:Workspace;act:(fn:()=>Promise<unknown>)=>Promise<void>;busy:boolean;progress:(message:string)=>void}){
- const [filter,setFilter]=useState('pending'),[search,setSearch]=useState('');
+ const query=new URLSearchParams(location.hash.split('?')[1]);
+ const [filter,setFilter]=useState(()=>query.has('request')||query.get('view')==='all'?'all':'pending');
+ const [search,setSearch]=useState(()=>query.get('request')??'');
  const proposals=useQuery({queryKey:['proposals',user.id],queryFn:()=>api('/proposals'),refetchInterval:10000});
  const defs=useQuery({queryKey:['proposal-contracts',user.id],queryFn:()=>api('/contracts')});
  const target=defs.data?.contracts.find((c:any)=>c.name==='ProjectProposal')?.address,bit=user.institution?1<<(user.institution-1):0;

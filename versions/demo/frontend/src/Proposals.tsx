@@ -1,3 +1,4 @@
+import {LoadingRoute} from './LoadingRoute';
 import {approvalThreshold,institutionNames} from './approval-policy';
 import React,{useRef} from 'react';
 import {useQuery} from '@tanstack/react-query';
@@ -9,7 +10,7 @@ export function Proposals({user,w,act,busy,progress}:{user:User;w:Workspace;act:
  const draft=useRef<{key:string;form:string;value?:any}|null>(null);
  const q=useQuery({queryKey:['proposals',user.id],queryFn:()=>api('/proposals'),refetchInterval:10000});
  const defs=useQuery({queryKey:['proposal-contracts',user.id],queryFn:()=>api('/contracts')});
- if(q.isPending)return <p role="status">Memuat proposal...</p>;
+ if(q.isPending)return <LoadingRoute label="Memuat proposal…"/>;
  if(q.isError)return <div role="alert" className="error">Proposal belum dapat dimuat. Periksa koneksi lalu coba lagi.</div>;
  const target=defs.data?.contracts.find((c:any)=>c.name==='ProjectProposal')?.address;
  async function create(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget,f=new FormData(form),title=String(f.get('title')).trim().normalize('NFC'),description=String(f.get('description')).trim().normalize('NFC'),budget=String(f.get('budget')),binding=JSON.stringify([title,description,budget]);await act(async()=>{
