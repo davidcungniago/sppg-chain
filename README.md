@@ -266,7 +266,7 @@ Prototipe memakai node pada satu host. Adaptasi AF3, QBFT, dan persetujuan EIP-7
 ## Dokumen pendukung
 
 - [Riwayat validasi demo dan pemulihan startup](PRESENTATION_VALIDATION.md)
-- [Keamanan](SECURITY.md), [atribusi ilustrasi](ASSET_NOTICES.md), dan [lisensi dependensi](THIRD_PARTY_NOTICES.md)
-- [Panduan kontribusi](CONTRIBUTING.md) dan [rencana kontribusi akademik](CONTRIBUTORS.md)
+- [Keamanan](SECURITY.md), [atribusi ilustrasi](THIRD_PARTY_NOTICES.md#atribusi-aset-ilustrasi-dan-logo), dan [lisensi dependensi](THIRD_PARTY_NOTICES.md)
+- [Panduan kontribusi](CONTRIBUTING.md) dan [rencana kontribusi akademik](CONTRIBUTING.md#rencana-kontribusi-akademik)
 
 Source aplikasi berada di `versions/demo` dan `versions/historical`. Runner eksperimen asli berada di `research/frozen-main-source`. Laporan tersedia di `research`, sedangkan spesifikasi dan artefak verifikasi tersedia di `evidence`. Penggunaan aset untuk rilis publik dan lisensi proyek memerlukan konfirmasi pemilik.
