@@ -31,7 +31,7 @@ function Budget({data}:{data:Summary}){
  const [selected,setSelected]=useState(0);
  const item=budgetItems[selected];
  const total=BigInt(data.allocation);
- return <section className="public-panel" aria-labelledby="public-budget-title" id="public-budget">
+ return <section className="public-panel" aria-labelledby="public-budget-title" id="public-budget" tabIndex={-1}>
   <div className="public-panel-title"><Landmark size={21}/><h2 id="public-budget-title">Komposisi anggaran</h2></div>
   <p className="public-unit">{format(total)} unit simulasi dialokasikan</p>
   {total>0n?<div className="public-budget-track" aria-hidden="true">{budgetItems.map((entry,index)=><span key={entry.key} className={'budget-swatch swatch-'+index} style={{flexBasis:percent(BigInt(data[entry.key]),total)+'%',opacity:selected===index?1:0.55}}/>)}</div>:<p>Belum ada alokasi anggaran.</p>}
@@ -89,7 +89,7 @@ function Distribution({data,selected,onSelect}:{data:Summary;selected:number;onS
   {label:'Penerimaan dikonfirmasi',count:confirmed,description:'Sekolah sudah mengonfirmasi penerimaan. Pembayaran simulasi belum selesai.'},
   {label:'Status lainnya',count:Math.max(0,recorded-confirmed-settled),description:'Distribusi dengan status lain, seperti baru tercatat, ditolak, atau dalam sengketa.'},
  ];
- return <section className="public-panel" aria-labelledby="public-distribution-title" id="public-distribution">
+ return <section className="public-panel" aria-labelledby="public-distribution-title" id="public-distribution" tabIndex={-1}>
   <div className="public-panel-title"><Truck size={21}/><h2 id="public-distribution-title">Status distribusi</h2></div>
   <p className="public-unit">{format(recorded)} distribusi tercatat</p>
   <div className="public-choices public-distribution-choices" aria-label="Kategori distribusi">{rows.map((row,index)=>
@@ -100,6 +100,12 @@ function Distribution({data,selected,onSelect}:{data:Summary;selected:number;onS
   )}</div>
   <div className="public-insight" aria-live="polite" id="public-distribution-detail"><strong>{rows[selected].label} ({format(rows[selected].count)})</strong><p>{rows[selected].description}</p></div>
  </section>;
+}
+
+function openPublicSection(sectionId:string) {
+ const section=document.getElementById(sectionId);
+ section?.focus({preventScroll:true});
+ section?.scrollIntoView({block:'start'});
 }
 
 export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLabel?:string}){
@@ -120,10 +126,11 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
  return <div className="public-portal">
   <header className="public-masthead"><div className="public-frame public-topline"><Logo compact/><button type="button" className="public-exit" onClick={onExit}><ArrowLeft size={16}/>{exitLabel}</button></div></header>
   <main className="public-frame public-main">
+
    <div className="public-hero"><PublicCity replay={replay}/>
     <div className="public-hero-copy"><span className="public-pill"><span/>Simulasi akademik</span><h1 ref={heading} tabIndex={-1}>Transparansi publik</h1><p>Ikuti catatan pengiriman, penerimaan sekolah, dan pembayaran simulasi.</p>
      {data&&<p className="public-lead-number"><strong>{format(data.distributionQuantity)}</strong> <span>porsi tercatat<br/><small>dari {format(data.transactionStatus.recorded)} pengiriman</small></span></p>}
-     {data&&<div className="public-hero-actions"><button type="button" onClick={()=>document.getElementById('public-distribution')?.scrollIntoView({block:'start'})}>Lihat ringkasan <ArrowDown size={16}/></button><button type="button" className="public-export" onClick={()=>download('sppg-ringkasan-publik.json',data)}><Download size={16}/> Unduh data</button></div>}
+     {data&&<div className="public-hero-actions"><button type="button" onClick={()=>openPublicSection('public-overview-flow')}>Lihat ringkasan <ArrowDown size={16}/></button><button type="button" className="public-export" onClick={()=>download('sppg-ringkasan-publik.json',data)}><Download size={16}/> Unduh data</button></div>}
     </div>
     {data&&<DeliveryScene selected={selectedStatus} onSelect={setSelectedStatus} replay={replay} onReplay={()=>setReplay(value=>value+1)}/>}
    </div>
@@ -133,6 +140,11 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
    </div>
    {q.isError&&<p className="public-error" role="alert">{data?'Pembaruan gagal. Data sebelumnya masih ditampilkan.':explain(q.error)}</p>}
    {data&&<>
+    <nav className="public-overview-flow" id="public-overview-flow" aria-label="Ringkasan publik" tabIndex={-1}>
+      <span>Ringkasan publik</span>
+      <button type="button" onClick={()=>openPublicSection('public-distribution')}><Truck size={17} aria-hidden="true"/> Status distribusi <ArrowDown size={15} aria-hidden="true"/></button>
+      <button type="button" onClick={()=>openPublicSection('public-budget')}><Landmark size={17} aria-hidden="true"/> Komposisi anggaran <ArrowDown size={15} aria-hidden="true"/></button>
+    </nav>
     <div className="public-metrics" aria-label="Ringkasan angka">{metrics.map(({label,value,unit,icon:Icon})=><div className="public-metric" key={label}><Icon size={19}/><span>{label}</span><strong>{format(value)}</strong><small>{unit}</small></div>)}</div>
     <div className="public-panels"><Distribution data={data} selected={selectedStatus} onSelect={setSelectedStatus}/><Budget data={data}/></div>
     <details className="public-about"><summary>Tentang data publik <ChevronDown size={17}/></summary><p>Anggaran ditampilkan dalam unit simulasi. Angka porsi dan pengiriman berasal dari catatan distribusi, sedangkan status penerimaan berasal dari konfirmasi sekolah.</p></details>

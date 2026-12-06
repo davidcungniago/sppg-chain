@@ -3,7 +3,7 @@ import {useQuery} from '@tanstack/react-query';
 import {id} from 'ethers';
 import {
   ArrowRight, Building2, ClipboardCheck, CookingPot, FileCheck, FlaskConical,
-  Network, PackageCheck, ReceiptText, SearchCheck, ShieldCheck, ShoppingBasket,
+  PackageCheck, SearchCheck, ShieldCheck, ShoppingBasket,
   Truck,
 } from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
@@ -11,9 +11,10 @@ import {api} from './api';
 import type {ApprovalView, DistributionView, User, Workspace} from './api';
 import {approvalThreshold,institutionNames} from './approval-policy';
 import {resourceName,useResourceNames} from './ResourceNames';
-import {MealTray} from './ThemeElements';
 import {PresentationJourney,WalletStatus} from './Presentation';
+import {overviewJourney} from './overview-journeys';
 import './overview.css';
+import {OverviewHeroScene,OverviewLandscape} from './OverviewHeroScene';
 
 const number = new Intl.NumberFormat('id-ID');
 const deadlineFormat = new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'});
@@ -25,29 +26,6 @@ const approvalTitles = new Map([
   ['PROCUREMENT','Pengadaan'], ['PAYMENT','Pembayaran simulasi'],
   ['BUDGET','Alokasi anggaran'], ['GOVERN','Tata kelola'], ['CORRECTION','Koreksi distribusi'],
 ].map(([action,label])=>[id(action),label]));
-
-const journey = [
-  {route:'proposals', label:'Proposal', icon:FileCheck},
-  {route:'procurement', label:'Pengadaan', icon:ShoppingBasket},
-  {route:'distribution', label:'Distribusi', icon:Truck},
-  {route:'receipt', label:'Penerimaan', icon:ClipboardCheck},
-  {route:'evidence', label:'Bukti', icon:ShieldCheck},
-  {route:'payment', label:'Pembayaran', icon:ReceiptText},
-];
-
-type Link = {route:string; label:string; icon:LucideIcon};
-const shortcuts:Record<string,Link[]> = {
-  SPPG:[{route:'registration',label:'Registrasi lembaga',icon:Building2},{route:'verification',label:'Verifikasi bukti',icon:SearchCheck}],
-  SCHOOL:[{route:'distribution',label:'Lihat distribusi',icon:Truck}],
-  VENDOR:[{route:'distribution',label:'Lihat distribusi terkait',icon:Truck}],
-  AUDITOR:[{route:'verification',label:'Verifikasi bukti',icon:ShieldCheck},{route:'network',label:'Pantau jaringan',icon:Network}],
-  INVESTIGATOR:[{route:'proposals',label:'Lihat proposal',icon:FileCheck}],
-  RESEARCH:[{route:'network',label:'Pantau jaringan',icon:Network},{route:'verification',label:'Verifikasi bukti',icon:ShieldCheck}],
-};
-const approverLinks = [
-  {route:'proposals',label:'Proposal proyek',icon:FileCheck},
-  {route:'registration',label:'Registrasi lembaga',icon:Building2},
-];
 
 type Action = {title:string; description:string; route:string; label:string; icon:LucideIcon};
 type ProposalList = {proposals:{id:string;payload:string;content?:{verified:boolean;title:string}}[]};
@@ -113,6 +91,22 @@ function DistributionRows({records,user,getsName}:{records:DistributionView[];us
         </div>
       </li>;
     })}
+  </ul>;
+}
+
+function ProcurementRows({records,getsName}:{records:Workspace['procurements'];getsName:(key:string)=>string|undefined}) {
+  if (!records.length) return <p className="overview-empty">Belum ada pengadaan untuk akun vendor ini.</p>;
+  return <ul className="overview-worklist">
+    {records.slice(0,5).map(({id,quantity,allocated})=><li key={id}>
+      <div className="overview-record">
+        <strong>{getsName(id)??('Pengadaan '+number.format(BigInt(quantity))+' porsi')}</strong>
+        <small>{number.format(BigInt(allocated))} dari {number.format(BigInt(quantity))} porsi dialokasikan</small>
+        <References value={id}/>
+      </div>
+      <div className="overview-row-end">
+        <a href="#procurement">Lihat pengadaan <ArrowRight size={15} aria-hidden="true"/></a>
+      </div>
+    </li>)}
   </ul>;
 }
 
@@ -194,29 +188,42 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
   ] : [
     ['Pengadaan',w.procurements.length], ['Distribusi',w.distributions.length], ['Menunggu sekolah',waiting.length], ['Bukti tercatat',anchored.length],
   ];
-  const links=inst?approverLinks:(shortcuts[user.role]??[]);
+  const journey=overviewJourney(user.role);
+  const heroMode=inst?'approval':({
+    SPPG:'operations', SCHOOL:'school', VENDOR:'vendor',
+    AUDITOR:'audit', INVESTIGATOR:'investigation', RESEARCH:'research',
+  } as Record<string,string>)[user.role];
+  const queueTitle=inst?'Perlu persetujuan Anda'
+    :user.role==='SCHOOL'?'Menunggu konfirmasi'
+    :user.role==='INVESTIGATOR'?'Distribusi untuk ditinjau'
+    :user.role==='RESEARCH'?'Cakupan arsip'
+    :user.role==='VENDOR'?'Pengadaan dalam lingkup':'Distribusi dalam lingkup';
 
   return <div className="overview-desk">
-    <section className="overview-hero" aria-labelledby="overview-next">
-      <div>
-        <p className="overview-kicker">{approverLabel??(user.role==='RESEARCH'?'Arsip penelitian':'Langkah berikutnya')}</p>
+    <section className="overview-hero" data-mode={heroMode} data-queue={inst?(pending.length?'pending':'clear'):undefined} aria-labelledby="overview-next">
+      <OverviewLandscape/>
+      <div className="overview-hero-copy">
+        <p className="overview-kicker"><action.icon size={15} aria-hidden="true"/>{approverLabel??(user.role==='RESEARCH'?'Arsip penelitian':'Langkah berikutnya')}</p>
         <h2 id="overview-next">{action.title}</h2>
         <p>{action.description}</p>
         <a className="overview-cta" href={'#'+action.route}>{action.label} <ArrowRight size={17} aria-hidden="true"/></a>
       </div>
-      <div className="overview-hero-art" aria-hidden="true">
-        {user.role==='SPPG'?<MealTray/>:<action.icon size={58} strokeWidth={1.5}/>}
-      </div>
+      <OverviewHeroScene role={user.role} fallback={action.icon}/>
     </section>
 
     <WalletStatus key={user.id} user={user} compact/>
 
-    {user.role==='SPPG'&&<section className="overview-journey" aria-labelledby="overview-journey">
-      <h2 id="overview-journey">Alur dari proposal ke pembayaran</h2>
-      <ol>{journey.map(({route,label,icon:Icon})=><li key={route}>
-        <a href={'#'+route}><Icon size={21} aria-hidden="true"/><span>{label}</span><ArrowRight size={14} aria-hidden="true"/></a>
+    {journey&&<section className="overview-journey" aria-labelledby="overview-journey">
+      <h2 id="overview-journey">{journey.title}</h2>
+      <ol data-size={journey.steps.length}>{journey.steps.map(({route,label,description,icon:Icon})=><li key={route}>
+        <a href={'#'+route} data-next={route===action.route}>
+          <Icon size={21} aria-hidden="true"/>
+          <span>{label}</span>
+          <ArrowRight className="overview-flow-arrow" size={14} aria-hidden="true"/>
+          <small>{description}</small>
+        </a>
       </li>)}</ol>
-      {w.distributions.length>0&&<details className="overview-journey-details">
+      {user.role==='SPPG'&&w.distributions.length>0&&<details className="overview-journey-details">
         <summary>Telusuri satu distribusi</summary>
         <PresentationJourney distributions={w.distributions} displayName={key=>resourceName(names.data?.names,'distribution',key)}/>
       </details>}
@@ -224,12 +231,13 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
 
     <div className="overview-columns">
       <section className="overview-queue">
-        <h2>{inst?'Perlu persetujuan Anda':user.role==='SCHOOL'?'Menunggu konfirmasi':user.role==='INVESTIGATOR'?'Distribusi untuk ditinjau':user.role==='RESEARCH'?'Cakupan arsip':'Distribusi dalam lingkup'}</h2>
+        <h2>{queueTitle}</h2>
         {inst?<ApprovalRows requests={pending} proposals={proposals.data?.proposals??[]}/>
           :user.role==='RESEARCH'?<div className="overview-archive">
             {archive.isError?<p role="alert">Arsip penelitian belum bisa dimuat.</p>:<p>Bandingkan hasil batch penuh, steady-state, dan overload di Research Lab.</p>}
             <a href="#research">Jelajahi hasil penelitian <ArrowRight size={15} aria-hidden="true"/></a>
           </div>
+          :user.role==='VENDOR'?<ProcurementRows records={w.procurements} getsName={key=>resourceName(names.data?.names,'procurement',key)}/>
           :<DistributionRows records={records} user={user} getsName={(kind,key)=>resourceName(names.data?.names,kind,key)}/>}
       </section>
 
@@ -248,11 +256,12 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
             :<small>Jumlah persetujuan minimum tampil pada setiap pengajuan.</small>}
           <ul>{policyInstitutions.map(name=><li key={name}><Building2 size={14} aria-hidden="true"/>{name}</li>)}</ul>
         </section>}
-        {links.length>0&&<section>
+        {user.role==='SPPG'&&<section>
           <h2>Pintasan</h2>
-          <ul className="overview-shortcuts">{links.map(({route,label,icon:Icon})=><li key={route}>
-            <a href={'#'+route}><Icon size={17} aria-hidden="true"/>{label}<ArrowRight size={15} aria-hidden="true"/></a>
-          </li>)}</ul>
+          <ul className="overview-shortcuts">
+            <li><a href="#registration"><Building2 size={17} aria-hidden="true"/>Registrasi lembaga<ArrowRight size={15} aria-hidden="true"/></a></li>
+            <li><a href="#verification"><SearchCheck size={17} aria-hidden="true"/>Verifikasi bukti<ArrowRight size={15} aria-hidden="true"/></a></li>
+          </ul>
         </section>}
       </aside>
     </div>
