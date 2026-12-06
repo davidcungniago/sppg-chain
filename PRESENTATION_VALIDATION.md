@@ -1,6 +1,6 @@
 # Riwayat Validasi Demo SPPG-Chain
 
-Catatan berikut merekam kondisi dan label UI saat pengujian. Untuk label dan kebijakan approval pada source terbaru, gunakan [panduan pengguna](PANDUAN_PENGGUNA_LENGKAP.md).
+Catatan berikut merekam kondisi dan label UI saat pengujian. Untuk label dan kebijakan approval pada source terbaru, gunakan [panduan pengguna](README.md).
 
 Status: versi demonstrasi lokal, bukan produksi atau klaim AF3 penuh. Branch `feat/final-presentation-prototype`.
 
@@ -79,11 +79,11 @@ RoleOverview memakai workspaceAPI untuk jumlah pengadaan, distribusi, receipt, e
 
 Hasil aktual:45pemeriksaan rolehome untuk11akun lulus; ukuran1440/1280/768/390px diperiksa dan screenshot disimpan di `.runtime/presentation/role-homes`. Regresi browser terpisah69pemeriksaan lulus setelah menyesuaikan landinginstitusi keoverview sambil mempertahankan pemeriksaan pusatpersetujuan. Tidak ada transaksi bisnis baru, deploy, perubahan permissionbackend/kontrak atau mainbenchmark pada perbaikan tampilan ini.597artefak penelitian tetap cocok, dan patternscan tidak menemukan secret pada file publikasi yang diperiksa.
 
-Checklist sisa pekerjaan ada di [persiapan presentasi](PANDUAN_PENGGUNA_LENGKAP.md#persiapan-presentasi). Review UI belum berarti dukungan foto atau wallet extension presenter telah selesai.
+Checklist sisa pekerjaan ada di [persiapan presentasi](README.md#persiapan-presentasi). Review UI belum berarti dukungan foto atau wallet extension presenter telah selesai.
 
 ## Penyelesaian foto dan formulir presentasi (3 Desember 2026)
 
-Perubahan hanya pada versi demonstrasi dan adapter Docker publikasi. Kontrak, schema evidence v2, consensus, dependencies dan baseline penelitian tidak diubah. Dokumentasi alur diperbarui di [alur pengguna](PANDUAN_PENGGUNA_LENGKAP.md#panduan-fitur).
+Perubahan hanya pada versi demonstrasi dan adapter Docker publikasi. Kontrak, schema evidence v2, consensus, dependencies dan baseline penelitian tidak diubah. Dokumentasi alur diperbarui di [alur pengguna](README.md#panduan-fitur).
 
 | Suite / pemeriksaan | Hasil aktual | Bukti lokal |
 | --- | --- | --- |
@@ -139,7 +139,7 @@ Wallet presenter yang sebenarnya, kamera fisik dan gladi bersih manusia belum di
 - Regresi browser yang relevan setelah perubahan kamera: 69 PASS. Kontrak dan backend business validation tidak diubah; suite kontrak sebelumnya tidak diulang tanpa alasan.
 - Percobaan awal browser dimulai sebelum frontend selesai startup dan gagal koneksi. Bukti dipertahankan dalam `camera-tests-first.log`; runner ditambah readiness gate sebelum membuka browser, kemudian lulus. Startup Docker yang tertunda tidak diklasifikasikan sebagai OOM.
 
-Bukti baru ada di `.runtime/presentation/rehearsal`: `camera-checks.json`, `camera-tests-ready.log`, `preflight.json`, `browser-regression.log`, `camera-fallback-*.png`. Panduan perangkat dan wallet: [persiapan presentasi](PANDUAN_PENGGUNA_LENGKAP.md#persiapan-presentasi). Identitas wallet presenter dan pengujian hardware tetap pending.
+Bukti baru ada di `.runtime/presentation/rehearsal`: `camera-checks.json`, `camera-tests-ready.log`, `preflight.json`, `browser-regression.log`, `camera-fallback-*.png`. Panduan perangkat dan wallet: [persiapan presentasi](README.md#persiapan-presentasi). Identitas wallet presenter dan pengujian hardware tetap pending.
 
 ## Integrasi MetaMask dan wallet gateway demo
 
@@ -183,7 +183,7 @@ Hitungan antar-suite tidak dijumlahkan menjadi jumlah observasi penelitian. Enam
 
 Startup tetap `docker compose up -d`; migrasi demo 012 otomatis. Endpoint web tetap `http://127.0.0.1:5283`; tidak ada port RPC publik baru atau penghapusan volume. WSL tetap 3GB, validator cap 512MiB dan heap 256MiB. Sampel Windows memory/pagefile serta cgroup disimpan; OOM counters yang diperiksa pada container validasi akhir nol. Ini bukan klaim pengujian stabilitas produksi atau atribusi lengkap native memory.
 
-Panduan perangkat: [panduan wallet](PANDUAN_PENGGUNA_LENGKAP.md#menghubungkan-metamask). Import akun aplikasi sintetis dan persetujuan popup dilakukan secara pribadi pada extension resmi. URL RPC mengandung credential transport dan tidak boleh dipublikasikan/discreen-share. Extension asli, kamera fisik, gladi penuh manusia dan persetujuan akademik tetap belum terverifikasi. Jangan menyebut hasil ini production-ready atau bagian dari benchmark historis.
+Panduan perangkat: [panduan wallet](README.md#menghubungkan-metamask). Import akun aplikasi sintetis dan persetujuan popup dilakukan secara pribadi pada extension resmi. URL RPC mengandung credential transport dan tidak boleh dipublikasikan/discreen-share. Extension asli, kamera fisik, gladi penuh manusia dan persetujuan akademik tetap belum terverifikasi. Jangan menyebut hasil ini production-ready atau bagian dari benchmark historis.
 
 ## Pemindai QR lintas browser (3 Desember 2026)
 
@@ -211,7 +211,7 @@ Audit npm melaporkan **dua node dependency high** (ethers dan ws), merujuk pada 
 
 ### Yang masih memerlukan presenter
 
-MetaMask belum terpasang menurut konfirmasi pemilik; install extension resmi, import akun sintetis secara pribadi, dan gladi extension asli tetap pending. Kamera fisik dan persetujuan akademik juga tetap pending. Startup tetap `docker compose up -d` dan web port 5283; WSL tetap 3GB. Guide [persiapan presentasi](PANDUAN_PENGGUNA_LENGKAP.md#persiapan-presentasi) diperbarui agar tidak lagi menyatakan BarcodeDetector native sebagai syarat mutlak.
+MetaMask belum terpasang menurut konfirmasi pemilik; install extension resmi, import akun sintetis secara pribadi, dan gladi extension asli tetap pending. Kamera fisik dan persetujuan akademik juga tetap pending. Startup tetap `docker compose up -d` dan web port 5283; WSL tetap 3GB. Guide [persiapan presentasi](README.md#persiapan-presentasi) diperbarui agar tidak lagi menyatakan BarcodeDetector native sebagai syarat mutlak.
 
 ## Dashboard warm surface refinement
 
@@ -272,7 +272,7 @@ Bukti akhir: .runtime/presentation/guide-ux/2026-12-03T16-43-12-039Z/review.json
 
 Pemilik meminta melanjutkan instalasi MetaMask dan memilih Microsoft Edge. Pemeriksaan transport aktual: 18 PASS, tujuh signer aplikasi berbeda, chain ID 20261201, gas price laboratorium nol, block height dapat dibaca, RPC administratif/submit tanpa intent/capability salah ditolak dan akun auditor/publik tidak mendapat konfigurasi wallet penulis. Tujuh private key aplikasi sintetis dicocokkan secara lokal dengan alamat backend tanpa mencetak kunci. Helper account diuji pada mode alamat-publik saja; guard copy tanpa --local-demo ditolak. Clipboard rahasia tidak disalin oleh agent. Bukti: .runtime/presentation/metamask-setup/2026-12-03T17-05-40-379Z/readiness.json.
 
-Panduan Edge pemula di [pemasangan MetaMask di Edge](PANDUAN_PENGGUNA_LENGKAP.md#4-memasang-metamask-di-microsoft-edge); perintah lokal node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo hanya dijalankan pemilik saat impor. Tidak ada kunci, seed phrase, token atau RPC capability di panduan/hasil. Tidak ada transaksi bisnis baru. Pemasangan extension, pembuatan wallet/password pribadi, impor melalui extension serta transaksi signature nyata tetap menunggu tindakan pemilik; hasil transport tidak ditafsirkan sebagai uji extension asli.
+Panduan Edge pemula di [pemasangan MetaMask di Edge](README.md#memasang-metamask-di-microsoft-edge); perintah lokal node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo hanya dijalankan pemilik saat impor. Tidak ada kunci, seed phrase, token atau RPC capability di panduan/hasil. Tidak ada transaksi bisnis baru. Pemasangan extension, pembuatan wallet/password pribadi, impor melalui extension serta transaksi signature nyata tetap menunggu tindakan pemilik; hasil transport tidak ditafsirkan sebagai uji extension asli.
 
 
 ## Hasil gladi MetaMask bersama pemilik
