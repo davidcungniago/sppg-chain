@@ -54,19 +54,6 @@ main#content .overview-desk .overview-hero {
   text-decoration:none;
 }
 .overview-desk .overview-cta:hover { background:#653521; color:#fff2dd; }
-.overview-hero-art {
-  position:relative;
-  display:grid;
-  place-items:center;
-  width:clamp(70px,12vw,133px);
-  aspect-ratio:1;
-  border:1px solid #d0b587;
-  border-radius:50%;
-  background:#f8e9cc;
-  color:#835632;
-  box-shadow:0 0 0 8px #f5e5c799;
-}
-.overview-hero-art svg { width:53%; height:auto; }
 .overview-desk section:not(.overview-hero) h2 { margin:0 0 12px; font-size:1.13rem; line-height:1.28; }
 .overview-journey ol {
   display:grid;
@@ -162,7 +149,6 @@ main#content .overview-desk .overview-hero {
 }
 @media(max-width:420px) {
   main#content .overview-desk .overview-hero { gap:10px; }
-  .overview-hero-art { width:52px; align-self:start; margin-top:9px; }
   .overview-worklist li { flex-wrap:wrap; }
   .overview-row-end { max-width:100%; justify-items:start; }
   .overview-count { text-align:left; }

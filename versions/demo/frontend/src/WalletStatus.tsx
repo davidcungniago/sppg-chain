@@ -155,6 +155,11 @@ function WalletConnection({user,compact}:{user:User;compact:boolean}) {
 
   const panel=<section className={'metamask-panel'+(summary.ready?' is-ready':'')} aria-labelledby={headingId}>
     <div className="metamask-hero">
+      <div className="metamask-galaxy" aria-hidden="true">
+        <span className="metamask-planet"/>
+        <span className="metamask-planet-ring"/>
+        <span className="metamask-moon"/>
+      </div>
       <div className="metamask-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></div>
       <div className="metamask-hero-art" aria-hidden="true">
         <span className="metamask-orbit"><i/><i/><i/></span>

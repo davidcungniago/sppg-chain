@@ -7,5 +7,6 @@ import './theme.css';
 import './login-city.css';
 import './login-layout.css';
 import './loading-route.css';
+import './motion.css';
 const client=new QueryClient({defaultOptions:{queries:{retry:false,refetchOnWindowFocus:false},mutations:{retry:false}}});
 createRoot(document.getElementById('root')!).render(<React.StrictMode><QueryClientProvider client={client}><App/></QueryClientProvider></React.StrictMode>);

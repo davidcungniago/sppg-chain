@@ -23,13 +23,69 @@ main#content .overview-desk .overview-wallet > .metamask-panel {
   gap:clamp(12px,2vw,23px);
   padding:clamp(18px,2.8vw,29px);
   border-bottom:1px solid #7953a7;
-  background:radial-gradient(ellipse at 0 0,#8854b9 0%,transparent 53%),
-    linear-gradient(115deg,#4f2a78 5%,#382054 79%);
+  background:radial-gradient(ellipse at 0 0,#8751b1 0%,transparent 51%),
+    radial-gradient(ellipse at 94% 88%,#734bae,transparent 53%),
+    linear-gradient(114deg,#3b245f 5%,#281840 78%);
   color:#fff3ff;
 }
 .metamask-panel.is-ready .metamask-hero {
-  background:radial-gradient(ellipse at 0 0,#8554b7 0%,transparent 55%),
-    linear-gradient(115deg,#4e2a75 5%,#37234c 79%);
+  background:radial-gradient(ellipse at 0 0,#8453b0 0%,transparent 55%),
+    radial-gradient(ellipse at 94% 88%,#65549c,transparent 55%),
+    linear-gradient(115deg,#3d255d 5%,#291a42 79%);
+}
+/* Shaded spheres and a tilted ring provide depth without moving the layout. */
+.metamask-galaxy {
+  position:absolute;
+  z-index:-2;
+  inset:0 0 0 45%;
+  pointer-events:none;
+  overflow:hidden;
+  isolation:isolate;
+  mask-image:linear-gradient(to right,transparent,black 33%);
+  background:
+    radial-gradient(circle at 80% 61%,#ddb4ff12,transparent 32%),
+    radial-gradient(circle at 35% 72%,#d8acff7a 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 28%,#dfbdff90 0 1px,transparent 2px),
+    radial-gradient(circle at 74% 12%,#ffdfa86e 0 1px,transparent 2px),
+    radial-gradient(circle at 42% 32%,#dfbdff68 0 1px,transparent 2px),
+    radial-gradient(circle at 94% 88%,#ffdfa88a 0 1px,transparent 2px);
+}
+.metamask-planet {
+  position:absolute;
+  right:12%;
+  bottom:-46%;
+  width:clamp(125px,22vw,270px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 34% 30%,#f1c9fa30,transparent 47%),
+    repeating-linear-gradient(153deg,transparent 0 17%,#ddbaf24a 18% 20%,transparent 22% 30%),
+    radial-gradient(circle at 33% 25%,#c197ea,#8864b5 48%,#47296c 76%,#2d1748);
+  box-shadow:inset -16px -13px 29px #25133499,inset 3px 3px 4px #f5d1ff8c,0 0 34px #bf92ff5e;
+  opacity:.75;
+}
+.metamask-planet-ring {
+  position:absolute;
+  right:7%;
+  bottom:-18%;
+  width:clamp(165px,29vw,350px);
+  aspect-ratio:2.9;
+  transform:rotate(-19deg);
+  border:1px solid #f2d2ff92;
+  border-bottom-color:#f3d8ffa1;
+  border-top-color:#f0c5ff35;
+  border-radius:50%;
+  box-shadow:0 4px 0 -2px #d9b2ef72,0 8px 0 -5px #f2dbffa1,0 1px 12px #e7baff30;
+}
+.metamask-moon {
+  position:absolute;
+  right:9%;
+  bottom:37%;
+  width:clamp(22px,4vw,45px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 31% 28%,#ffe2c3,#ce9fc3 49%,#694c88 87%);
+  box-shadow:inset -5px -4px 9px #54356c98,0 0 14px #ecbded69;
 }
 .metamask-stars { position:absolute; inset:0; z-index:-1; pointer-events:none; }
 .metamask-stars i {
@@ -70,7 +126,7 @@ main#content .overview-desk .overview-wallet > .metamask-panel {
   border:1px solid #d6b0fb8f;
   border-radius:21px;
   background:radial-gradient(circle at 50% 44%,#d4a9e9,#8556b4 79%);
-  box-shadow:0 0 0 5px #e5c4ff24,0 0 22px #d9abff43;
+  box-shadow:inset 0 2px 0 #f0d3f978,0 4px 0 #38214f,0 0 0 4px #e5c4ff24,0 0 25px #d9abff43;
 }
 .wallet-fox {
   position:relative;
@@ -283,7 +339,7 @@ main#content .overview-desk .metamask-heading h2 {
   gap:8px;
   padding:10px clamp(12px,2.5vw,25px);
   border-bottom:1px solid #61478a;
-  background:radial-gradient(ellipse at 90% 100%,#48326d,transparent 65%),#21172f;
+  background:radial-gradient(ellipse at 90% 100%,#51377b,transparent 65%),#21172f;
 }
 .metamask-checklist li {
   position:relative;
@@ -292,12 +348,14 @@ main#content .overview-desk .metamask-heading h2 {
   border:1px solid #674e80;
   border-radius:12px;
   padding:12px;
-  background:linear-gradient(110deg,#342446,#2c2142);
+  background:linear-gradient(155deg,#49305e,#312143 68%);
   color:#fff5fd;
+  box-shadow:inset 0 1px 0 #debff221,0 3px 0 #1c102b,0 6px 10px #130c2066;
 }
 .metamask-checklist li[aria-current="step"] {
   border-color:#ce9de8;
-  background:linear-gradient(120deg,#56367b,#442968);
+  background:linear-gradient(145deg,#754ea2,#4c2d72 65%);
+  box-shadow:inset 0 1px 0 #f4ddff4f,0 3px 0 #2b173d,0 0 12px #ad76e84f;
 }
 .metamask-checklist li[aria-current="step"]::after {
   position:absolute;
@@ -319,6 +377,18 @@ main#content .overview-desk .metamask-heading h2 {
   inset:0 0 0 66%;
   pointer-events:none;
   background:radial-gradient(ellipse at 89% 14%,#aa75eb34,transparent 57%);
+}
+.metamask-step-sky::after {
+  position:absolute;
+  top:31%;
+  right:9%;
+  width:22px;
+  aspect-ratio:1;
+  border-radius:50%;
+  content:"";
+  background:radial-gradient(circle at 30% 24%,#e9bcf3,#8c64b6 62%,#4e306d);
+  box-shadow:inset -3px -4px 6px #39204f83,0 0 12px #c689e54a;
+  opacity:.72;
 }
 .metamask-step-sky::before {
   position:absolute;
@@ -367,6 +437,10 @@ main#content .overview-desk .metamask-heading h2 {
   .metamask-hero > .metamask-stars i:nth-child(4) { display:none; }
   .metamask-hero > .metamask-stars i:nth-child(5) { right:19%; bottom:7%; }
   .metamask-hero > .metamask-stars i:nth-child(6) { bottom:auto; top:10%; }
+  .metamask-galaxy { inset-inline-start:38%; opacity:.64; }
+  .metamask-planet { right:-26%; bottom:-43%; }
+  .metamask-planet-ring { right:-45%; bottom:-17%; }
+  .metamask-moon { right:6%; bottom:23%; }
   .metamask-checklist li[aria-current="step"]::after { inset:4px auto 4px 0; width:2px; height:auto; }
   .metamask-controls { grid-template-columns:minmax(0,1fr); }
 }

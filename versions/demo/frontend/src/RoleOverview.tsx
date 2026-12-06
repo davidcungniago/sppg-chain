@@ -11,10 +11,10 @@ import {api} from './api';
 import type {ApprovalView, DistributionView, User, Workspace} from './api';
 import {approvalThreshold,institutionNames} from './approval-policy';
 import {resourceName,useResourceNames} from './ResourceNames';
-import {MealTray} from './ThemeElements';
 import {PresentationJourney,WalletStatus} from './Presentation';
 import {overviewJourney} from './overview-journeys';
 import './overview.css';
+import {OverviewHeroScene,OverviewLandscape} from './OverviewHeroScene';
 
 const number = new Intl.NumberFormat('id-ID');
 const deadlineFormat = new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'});
@@ -189,6 +189,10 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
     ['Pengadaan',w.procurements.length], ['Distribusi',w.distributions.length], ['Menunggu sekolah',waiting.length], ['Bukti tercatat',anchored.length],
   ];
   const journey=overviewJourney(user.role);
+  const heroMode=inst?'approval':({
+    SPPG:'operations', SCHOOL:'school', VENDOR:'vendor',
+    AUDITOR:'audit', INVESTIGATOR:'investigation', RESEARCH:'research',
+  } as Record<string,string>)[user.role];
   const queueTitle=inst?'Perlu persetujuan Anda'
     :user.role==='SCHOOL'?'Menunggu konfirmasi'
     :user.role==='INVESTIGATOR'?'Distribusi untuk ditinjau'
@@ -196,16 +200,15 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
     :user.role==='VENDOR'?'Pengadaan dalam lingkup':'Distribusi dalam lingkup';
 
   return <div className="overview-desk">
-    <section className="overview-hero" aria-labelledby="overview-next">
-      <div>
-        <p className="overview-kicker">{approverLabel??(user.role==='RESEARCH'?'Arsip penelitian':'Langkah berikutnya')}</p>
+    <section className="overview-hero" data-mode={heroMode} data-queue={inst?(pending.length?'pending':'clear'):undefined} aria-labelledby="overview-next">
+      <OverviewLandscape/>
+      <div className="overview-hero-copy">
+        <p className="overview-kicker"><action.icon size={15} aria-hidden="true"/>{approverLabel??(user.role==='RESEARCH'?'Arsip penelitian':'Langkah berikutnya')}</p>
         <h2 id="overview-next">{action.title}</h2>
         <p>{action.description}</p>
         <a className="overview-cta" href={'#'+action.route}>{action.label} <ArrowRight size={17} aria-hidden="true"/></a>
       </div>
-      <div className="overview-hero-art" aria-hidden="true">
-        {user.role==='SPPG'?<MealTray/>:<action.icon size={58} strokeWidth={1.5}/>}
-      </div>
+      <OverviewHeroScene role={user.role} fallback={action.icon}/>
     </section>
 
     <WalletStatus key={user.id} user={user} compact/>

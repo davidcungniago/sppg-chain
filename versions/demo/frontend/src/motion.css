@@ -1,0 +1,120 @@
+:root {
+  --motion-ui: 150ms;
+  --motion-reveal: 190ms;
+  --motion-nudge: 3px;
+  --motion-lift: -2px;
+  --motion-ease: cubic-bezier(.2,.65,.3,1);
+}
+
+/* Keep the marker independent from the active link so it can travel between items. */
+.sidebar .workspace-nav { position:relative; isolation:isolate; }
+.workspace-nav-marker {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  width:3px;
+  height:var(--nav-marker-height,0px);
+  border-radius:5px;
+  background:#a1633d;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(var(--nav-marker-top,0px)) scaleY(.74);
+  transition:transform var(--motion-reveal) var(--motion-ease), height var(--motion-ui) ease, opacity var(--motion-ui) ease;
+}
+.workspace-nav[data-marker-ready] > .workspace-nav-marker { opacity:1; }
+.sidebar .workspace-nav[data-marker-ready] a.active { border-left-color:transparent; }
+.sidebar .workspace-nav a {
+  transition:background-color var(--motion-ui) ease,color var(--motion-ui) ease,border-color var(--motion-ui) ease;
+}
+.sidebar .workspace-nav a:focus-visible {
+  background:#f6e9d1;
+  outline-offset:1px;
+}
+
+:where(.shell,.login-page,.public-portal) button,
+:is(.overview-cta,.overview-journey li a,.overview-shortcuts a,.overview-row-end a,
+    .overview-archive a,.login-public-link a,.metamask-install,.public-hero-actions a) {
+  transition:background-color var(--motion-ui) ease,color var(--motion-ui) ease,
+    border-color var(--motion-ui) ease,box-shadow var(--motion-ui) ease,
+    scale var(--motion-ui) var(--motion-ease);
+}
+:where(.shell,.login-page,.public-portal) button:enabled:active,
+:is(.overview-cta,.overview-journey li a,.login-public-link a,.metamask-install):active {
+  scale:.98;
+}
+:is(.overview-cta,.overview-journey a,.overview-shortcuts a,.login-public-link a,
+    .metamask-install,.login-submit,.metamask-actions button,.public-overview-flow button)
+    .lucide:is(.lucide-arrow-right,.lucide-arrow-up-right,.lucide-arrow-down) {
+  transition:translate var(--motion-ui) var(--motion-ease);
+}
+
+:where(.shell,.login-page,.public-portal) :is(input,select,textarea) {
+  transition:border-color var(--motion-ui) ease,background-color var(--motion-ui) ease,
+    box-shadow var(--motion-ui) ease;
+}
+.shell thead th, .shell tbody td {
+  transition:background-color var(--motion-ui) ease,color var(--motion-ui) ease;
+}
+.shell tbody tr:focus-within > td { background:#ecdbbe; }
+:is(.overview-wallet,.metamask-advanced,.wallet-advanced,.dispute-panel) > summary svg:last-child {
+  transition:rotate var(--motion-reveal) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease);
+}
+:is(.overview-wallet,.metamask-advanced,.wallet-advanced,.dispute-panel,.overview-journey-details)[open] > :not(summary) {
+  animation:motion-detail-in var(--motion-reveal) var(--motion-ease);
+}
+
+.overview-hero .mbg-hero-scene {
+  transition:translate 260ms var(--motion-ease),rotate 260ms var(--motion-ease);
+}
+.overview-hero .mbg-hero-landscape {
+  transition:translate 330ms var(--motion-ease);
+}
+.metamask-hero .metamask-galaxy {
+  transition:translate 310ms var(--motion-ease);
+}
+.metamask-hero .wallet-fox {
+  transition:translate 220ms var(--motion-ease);
+}
+.overview-journey li a,.overview-shortcuts li a,.login-public-link a {
+  transition:background-color var(--motion-ui) ease,box-shadow var(--motion-ui) ease,
+    color var(--motion-ui) ease,translate var(--motion-ui) var(--motion-ease);
+}
+
+@media(hover:hover) and (pointer:fine) {
+  :is(.overview-cta,.overview-journey li a,.overview-shortcuts a,.login-public-link a,
+      .metamask-install,.login-submit,.metamask-actions button,.public-overview-flow button):hover
+      .lucide:is(.lucide-arrow-right,.lucide-arrow-up-right) { translate:var(--motion-nudge) 0; }
+  .public-overview-flow button:hover .lucide-arrow-down { translate:0 var(--motion-nudge); }
+  :is(.overview-journey li a,.overview-shortcuts li a,.login-public-link a):hover { translate:0 var(--motion-lift); }
+  .overview-hero:hover .mbg-hero-scene { translate:0 -4px; rotate:-1deg; }
+  .overview-hero:hover .mbg-hero-landscape { translate:0 2px; }
+  .metamask-hero:hover .metamask-galaxy { translate:3px 2px; }
+  .metamask-hero:hover .wallet-fox { translate:0 -2px; }
+}
+:is(.overview-cta,.overview-journey a,.overview-shortcuts a,.login-public-link a,.metamask-install):focus-visible
+    .lucide:is(.lucide-arrow-right,.lucide-arrow-up-right) { translate:var(--motion-nudge) 0; }
+
+.login-content,.public-main { animation:motion-detail-in var(--motion-reveal) var(--motion-ease); }
+.workspace-page :is(.verification-results,.audit-result-summary,[role="alert"]),
+.metamask-feedback { animation:motion-detail-in var(--motion-reveal) var(--motion-ease); }
+.success-dialog[open],.batch-dialog { animation:motion-dialog-in 210ms var(--motion-ease); }
+.success-dialog[open]::backdrop,.batch-dialog-backdrop { animation:motion-overlay-in var(--motion-reveal) ease-out; }
+
+@keyframes motion-detail-in { from { opacity:.55; } to { opacity:1; } }
+@keyframes motion-dialog-in {
+  from { opacity:0; translate:0 7px; scale:.985; }
+  to { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes motion-overlay-in { from { opacity:0; } to { opacity:1; } }
+
+@media(prefers-reduced-motion:reduce) {
+  :root { --motion-ui:0ms; --motion-reveal:0ms; --motion-nudge:0px; --motion-lift:0px; }
+  .success-dialog[open],.batch-dialog { animation:none; }
+  .overview-hero .mbg-hero-scene,.overview-hero .mbg-hero-landscape,
+  .metamask-hero .metamask-galaxy,.metamask-hero .wallet-fox { transition:none; }
+  .overview-hero:hover .mbg-hero-scene,.overview-hero:hover .mbg-hero-landscape,
+  .metamask-hero:hover .metamask-galaxy,.metamask-hero:hover .wallet-fox { translate:none; rotate:none; }
+  :where(.shell,.login-page,.public-portal) button:enabled:active,
+  :is(.overview-cta,.overview-journey li a,.login-public-link a,.metamask-install):active { scale:none; }
+}
