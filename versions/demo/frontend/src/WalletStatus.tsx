@@ -1,7 +1,7 @@
 import {useEffect,useId,useState} from 'react';
 import {
   ArrowUpRight, Check, ChevronDown, CircleAlert, CircleCheck, Copy,
-  Network, PlugZap, ShieldCheck,
+  Network, PlugZap, Puzzle, ShieldCheck, UserRound,
 } from 'lucide-react';
 import type {User} from './api';
 import {DeliveryMotion} from './LoadingRoute';
@@ -125,9 +125,9 @@ function WalletConnection({user,compact}:{user:User;compact:boolean}) {
   const status=checking?'Memeriksa wallet':summary.badge;
   const accountMatches=Boolean(connection.account)&&connection.account.toLowerCase()===user.account?.toLowerCase();
   const steps=[
-    {label:'Ekstensi', detail:connection.metaMask?'MetaMask terdeteksi':connection.provider?'Wallet EVM terdeteksi':'Pasang MetaMask', done:connection.provider},
-    {label:'Jaringan', detail:connection.network?'SPPG Chain Demo':'Pilih jaringan demo', done:connection.network},
-    {label:'Akun', detail:accountMatches?'Alamat cocok':connection.account?'Ganti akun aktif':'Hubungkan akun demo', done:accountMatches},
+    {label:'Ekstensi', icon:Puzzle, detail:connection.metaMask?'MetaMask terdeteksi':connection.provider?'Wallet EVM terdeteksi':'Pasang MetaMask', done:connection.provider},
+    {label:'Jaringan', icon:Network, detail:connection.network?'SPPG Chain Demo':'Pilih jaringan demo', done:connection.network},
+    {label:'Akun', icon:UserRound, detail:accountMatches?'Alamat cocok':connection.account?'Ganti akun aktif':'Hubungkan akun demo', done:accountMatches},
   ];
 
   const nextStep=steps.findIndex(step=>!step.done);
@@ -155,6 +155,7 @@ function WalletConnection({user,compact}:{user:User;compact:boolean}) {
 
   const panel=<section className={'metamask-panel'+(summary.ready?' is-ready':'')} aria-labelledby={headingId}>
     <div className="metamask-hero">
+      <div className="metamask-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></div>
       <div className="metamask-hero-art" aria-hidden="true">
         <span className="metamask-orbit"><i/><i/><i/></span>
         <WalletFox/>
@@ -170,8 +171,14 @@ function WalletConnection({user,compact}:{user:User;compact:boolean}) {
     </div>
 
     <ol className="metamask-checklist" aria-label="Kesiapan wallet">
-      {steps.map(({label,detail,done},index)=><li key={label} data-checked={done} aria-current={!checking&&index===nextStep?'step':undefined}>
-        <span className="metamask-step-mark" aria-hidden="true">{done?<Check size={14}/>:index+1}</span>
+      {steps.map(({label,detail,done,icon:Icon},index)=><li key={label} data-checked={done} aria-current={!checking&&index===nextStep?'step':undefined}>
+        <span className="metamask-step-sky" aria-hidden="true">
+          <span className="metamask-stars"><i/><i/><i/></span>
+        </span>
+        <span className="metamask-step-mark" aria-hidden="true">
+          <Icon size={18}/>
+          {done&&<span className="metamask-step-check"><Check size={10} strokeWidth={3}/></span>}
+        </span>
         <div><strong>{label}</strong><small>{detail}</small></div>
       </li>)}
     </ol>
