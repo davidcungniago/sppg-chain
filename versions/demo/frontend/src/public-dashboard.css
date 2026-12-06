@@ -167,3 +167,33 @@
  .delivery-traveler .delivery-walking,.delivery-scene .delivery-replay { display:none; }
  .delivery-building { transition:none; }
 }
+.public-overview-flow {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  padding:11px 13px;
+  margin-bottom:16px;
+  color:#5e4331;
+  background:#eee1c8;
+  border:1px solid #d9c29d;
+  border-radius:14px;
+}
+.public-overview-flow > span { margin-right:auto; font-size:.9rem; font-weight:750; }
+.public-overview-flow button {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:42px;
+  padding:6px 10px;
+  border-radius:9px;
+  border:1px solid #cdb48d;
+  color:#67442c;
+  background:#f7ecd6;
+  font-weight:680;
+}
+.public-overview-flow button:hover { background:#ead7b4; }
+@media(max-width:550px) {
+  .public-overview-flow > span { flex:1 0 100%; }
+  .public-overview-flow button { flex:1 1 auto; justify-content:center; }
+}
