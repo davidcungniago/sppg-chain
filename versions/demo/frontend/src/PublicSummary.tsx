@@ -1,3 +1,4 @@
+import {DeliveryMotion,LoadingRoute} from './LoadingRoute';
 import {useEffect,useRef,useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Download, Landmark, Layers3, RefreshCw, RotateCcw, Sparkles, School, CookingPot, ClipboardCheck, Truck, WalletCards} from 'lucide-react';
@@ -127,8 +128,8 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
     {data&&<DeliveryScene selected={selectedStatus} onSelect={setSelectedStatus} replay={replay} onReplay={()=>setReplay(value=>value+1)}/>}
    </div>
    <div className="public-snapshot">
-    <div role="status">{data?<><Check size={16}/> Data hingga blok <strong>{format(data.asOfBlock)}</strong></>:q.isPending?'Memuat ringkasan publik…':'Ringkasan belum tersedia.'}</div>
-    <button type="button" onClick={()=>void q.refetch()} disabled={q.isFetching}><RefreshCw size={16}/>{q.isFetching?'Memuat…':'Perbarui data'}</button>
+    {q.isPending?<LoadingRoute compact label="Memuat ringkasan publik…"/>:<div role="status">{data?<><Check size={16}/> Data hingga blok <strong>{format(data.asOfBlock)}</strong></>:'Ringkasan belum tersedia.'}</div>}
+    <button type="button" onClick={()=>void q.refetch()} disabled={q.isFetching}>{q.isFetching?<DeliveryMotion/>:<RefreshCw size={16}/>}{q.isFetching?'Memuat…':'Perbarui data'}</button>
    </div>
    {q.isError&&<p className="public-error" role="alert">{data?'Pembaruan gagal. Data sebelumnya masih ditampilkan.':explain(q.error)}</p>}
    {data&&<>

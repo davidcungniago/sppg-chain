@@ -1,8 +1,107 @@
+import {useState} from 'react';
+import type {FormEvent} from 'react';
+import {ArrowRight,ArrowUpRight,Eye,EyeOff,FileCheck,Globe,LockKeyhole,SearchCheck,Truck,UserRound} from 'lucide-react';
+import {LoginCity} from './LoginCity';
+import {DeliveryMotion} from './LoadingRoute';
 import {Logo} from './Logo';
-import React,{useState} from 'react';
-import {ArrowUpRight,ShieldCheck,Eye,EyeOff,Truck,FileCheck,SearchCheck} from 'lucide-react';
-export function Login({login,busy,error,online}:{login:(e:React.FormEvent<HTMLFormElement>)=>Promise<void>;busy:boolean;error:string;online:boolean}){
- const [visible,setVisible]=useState(false);
- const [walk,setWalk]=useState(0);
- return <div className="welcome"><section className="welcome-scene" aria-labelledby="welcome-title"><div className="welcome-brand"><Logo/></div><div className="welcome-copy"><h1 id="welcome-title">Dari dapur ke sekolah,<br/><em>setiap bukti berarti.</em></h1></div><div className="guide-scene" key={walk}><div className="scene-orbit" aria-hidden="true"/><div className="guide-greeting"><span>Permisi, nampan bergizi mau lewat!</span><button type="button" className="walk-replay" onClick={()=>setWalk(w=>w+1)}>Jalan lagi</button></div><div className="hero-guide walking-character" role="img" aria-label="Karakter kartun berjalan membawa nampan makanan bergizi, kemudian menyapa"><span className="character-shadow" aria-hidden="true"/><img className="character-side" src="/images/mbg-guide-left.png" alt="" aria-hidden="true"/><div className="character-front"><img className="character-part character-leg-left" src="/images/mbg-guide.png" alt="" aria-hidden="true"/><img className="character-part character-leg-right" src="/images/mbg-guide.png" alt="" aria-hidden="true"/><img className="character-part character-body" src="/images/mbg-guide.png" alt="" aria-hidden="true"/></div></div><div className="scene-caption"><span className="caption-icon"><Truck size={20} aria-hidden="true"/></span><div className="caption-copy"><span>01 / DISTRIBUSI</span><strong>Terhubung lewat bukti.</strong><svg className="caption-route" viewBox="0 0 82 10" aria-hidden="true"><path d="M5 5h72"/><circle cx="5" cy="5" r="3"/><circle cx="41" cy="5" r="3"/><circle cx="77" cy="5" r="3"/></svg></div></div></div><ol className="journey-strip">{[[Truck,'Catat distribusi'],[FileCheck,'Konfirmasi sekolah'],[SearchCheck,'Verifikasi bukti']].map(([Icon,label],i)=>{const I=Icon as typeof Truck;return <li key={i}><I size={19}/><span>{label as string}</span></li>;})}</ol><small className="illustration-note">Demo akademik</small></section><main className="welcome-access"><div className="access-top"><span className={online?'connection online':'connection'}><i/>{online?'Layanan terhubung':'Layanan belum tersedia'}</span></div><div className="access-body"><h2>Selamat datang kembali.</h2><form onSubmit={login}><label htmlFor="login-user">Nama pengguna<input id="login-user" name="username" autoComplete="username" placeholder="Contoh: lab.sppg" required disabled={busy}/></label><label htmlFor="login-password">Kata sandi<div className="password-field"><input id="login-password" name="password" type={visible?'text':'password'} autoComplete="current-password" placeholder="Masukkan kata sandi" required disabled={busy}/><button type="button" className="password-toggle" onClick={()=>setVisible(!visible)} aria-label={visible?'Sembunyikan kata sandi':'Tampilkan kata sandi'} aria-pressed={visible}>{visible?<EyeOff size={19}/>:<Eye size={19}/>}</button></div></label>{error&&<div className="error" role="alert">{error}</div>}<button className="login-submit" disabled={busy} type="submit">{busy?'Memeriksa akun…':'Masuk ke ruang kerja'}<ArrowUpRight size={19}/></button></form><div className="access-security"><ShieldCheck size={22}/><p><span>Login dan tanda tangan wallet terpisah. Jangan masukkan private key ke website.</span></p></div><div className="public-entry"><a href="#public">Buka transparansi publik <ArrowUpRight size={16}/></a></div></div><div className="access-footer"><span>SPPG Chain</span></div></main></div>;
+
+const journey = [
+  {id:'delivery', label:'Distribusi', icon:Truck, description:'SPPG mencatat jumlah porsi dan sekolah tujuan.'},
+  {id:'receipt', label:'Penerimaan', icon:FileCheck, description:'Sekolah mengonfirmasi jumlah porsi yang diterima.'},
+  {id:'proof', label:'Verifikasi', icon:SearchCheck, description:'Auditor mencocokkan bukti dengan catatan blockchain.'},
+] as const;
+
+const frontParts = ['leg-left', 'leg-right', 'body'];
+
+export function Login({login,busy,error,online}:{
+  login:(e:FormEvent<HTMLFormElement>)=>Promise<void>;
+  busy:boolean;
+  error:string;
+  online:boolean;
+}) {
+  const [visible,setVisible] = useState(false);
+  const [walk,setWalk] = useState(0);
+  const [step,setStep] = useState(0);
+  const current = journey[step];
+
+  return <div className="login-page">
+    <header className="login-masthead">
+      <Logo/>
+      <span className={'login-service'+(online?' is-online':'')}><i aria-hidden="true"/>{online?'Layanan terhubung':'Layanan belum tersedia'}</span>
+    </header>
+
+    <main className="login-content">
+      <section className="login-panel" aria-labelledby="login-title">
+        <div className="login-panel-heading">
+          <div className="login-heading-icon" aria-hidden="true"><LockKeyhole size={22}/></div>
+          <h2 id="login-title">Masuk ke ruang kerja</h2>
+          <p>Gunakan akun institusi yang terdaftar.</p>
+        </div>
+        <form onSubmit={login} aria-busy={busy}>
+          <label htmlFor="login-user">Nama pengguna</label>
+          <div className="login-input">
+            <UserRound size={18} aria-hidden="true"/>
+            <input id="login-user" name="username" autoComplete="username" placeholder="Contoh: lab.sppg" required disabled={busy}/>
+          </div>
+          <label htmlFor="login-password">Kata sandi</label>
+          <div className="login-input password-field">
+            <LockKeyhole size={18} aria-hidden="true"/>
+            <input id="login-password" name="password" type={visible?'text':'password'} autoComplete="current-password" placeholder="Masukkan kata sandi" required disabled={busy}/>
+            <button type="button" className="password-toggle" onClick={()=>setVisible(value=>!value)} aria-label={visible?'Sembunyikan kata sandi':'Tampilkan kata sandi'} aria-pressed={visible}>
+              {visible?<EyeOff size={19}/>:<Eye size={19}/>}
+            </button>
+          </div>
+          {error&&<div className="error" role="alert">{error}</div>}
+          {busy&&<span className="loading-sr-only" role="status">Memeriksa akun&hellip;</span>}
+          <button className="login-submit" disabled={busy} type="submit">
+            {busy?'Memeriksa akun\u2026':'Masuk'}{busy?<DeliveryMotion/>:<ArrowRight size={20} aria-hidden="true"/>}
+          </button>
+        </form>
+        <div className="login-public-link public-entry">
+          <a href="#public"><span className="login-public-icon"><Globe size={20} aria-hidden="true"/></span><span><strong>Transparansi publik</strong><small>Lihat ringkasan tanpa akun</small></span><ArrowUpRight size={17} aria-hidden="true"/></a>
+        </div>
+      </section>
+
+      <section className="login-illustration" aria-labelledby="welcome-title">
+        <div className="login-illustration-heading">
+          <h1 id="welcome-title">Dari dapur <em>ke sekolah.</em></h1>
+          <p>Catat pengiriman dan telusuri bukti penerimaan.</p>
+        </div>
+
+        <div className="guide-scene login-journey-view" data-step={current.id}>
+          <LoginCity replay={walk}/>
+          <div className="guide-greeting">
+            <span>Permisi, nampan bergizi mau lewat!</span>
+            <button type="button" className="walk-replay" onClick={()=>setWalk(value=>value+1)}>Jalan lagi</button>
+          </div>
+          <div className="hero-guide walking-character" key={walk} role="img" aria-label="Karakter membawa nampan makanan bergizi">
+            <span className="character-shadow" aria-hidden="true"/>
+            <img className="character-side" src="/images/mbg-guide-left.png" alt="" aria-hidden="true"/>
+            <div className="character-front">
+              {frontParts.map(part=><img key={part} className={'character-part character-'+part} src="/images/mbg-guide.png" alt="" aria-hidden="true"/>)}
+            </div>
+          </div>
+          {current.id==='proof'&&<span className="login-proof-marker" aria-hidden="true"><SearchCheck size={24}/></span>}
+        </div>
+
+        <div className="login-journey">
+          <div className="login-journey-steps" role="group" aria-label="Alur pengiriman makanan">
+            {journey.map(({id,label,icon:Icon},index)=><button
+              key={id}
+              type="button"
+              aria-pressed={step===index}
+              onClick={()=>setStep(index)}
+            ><Icon size={17} aria-hidden="true"/><span>{label}</span></button>)}
+          </div>
+          <p role="status">{current.description}</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer className="login-footer">
+      <span>SPPG-Chain <span aria-hidden="true">&middot;</span> Demo akademik</span>
+      <span>Tanda tangan transaksi dilakukan di wallet.</span>
+    </footer>
+  </div>;
 }

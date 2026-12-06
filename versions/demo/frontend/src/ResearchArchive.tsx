@@ -1,3 +1,4 @@
+import {LoadingRoute} from './LoadingRoute';
 import {useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {api,download,explain} from './api';
@@ -7,7 +8,7 @@ type Archive={totals:Record<string,number>;runs:Run[];proofStatistics:Proof[];li
 const labels:Record<string,string>={'A':'Batch penuh','B-steady':'Kandidat steady-state · 0,2 record/detik','B-overload':'Overload · 1 record/detik'};
 const mean=(xs:number[])=>xs.reduce((a,b)=>a+b,0)/xs.length;
 export function ResearchArchive(){const [group,setGroup]=useState('A');const q=useQuery<Archive>({queryKey:['research-archive'],queryFn:()=>api('/ui/research-archive'),staleTime:Infinity,retry:false});
- if(q.isPending)return <section><p>Memuat arsip penelitian tervalidasi…</p></section>;
+ if(q.isPending)return <section><LoadingRoute label="Memuat arsip penelitian…"/></section>;
  if(q.isError)return <section><h2>Arsip hasil penelitian</h2><p role="alert">{explain(q.error)}</p></section>;
  const d=q.data,rs=d.runs.filter(r=>r.group===group),summaries=[1,10,30].map(size=>{const runs=rs.filter(r=>r.target_batch_size===size),proofs=d.proofStatistics.filter(p=>runs.some(r=>r.run_id===p.run_id));return{size,gas:mean(runs.map(r=>r.gas_per_record)),throughput:mean(runs.map(r=>r.observed_serial_records_per_second)),p50:mean(runs.map(r=>r.e2e_p50_seconds)),p95:mean(runs.map(r=>r.e2e_p95_seconds)),actual:mean(runs.map(r=>r.actual_batch_mean)),proof:mean(proofs.map(p=>p.proof_payload_mean_bytes)),tree:mean(proofs.map(p=>p.tree_and_all_proofs_mean_ms_per_transaction)),verify:mean(proofs.map(p=>p.python_online_verification_mean_ms))}});
  const max=Math.max(...summaries.map(r=>r.gas));const n=(v:number,digits=2)=>v.toLocaleString('id-ID',{maximumFractionDigits:digits});
