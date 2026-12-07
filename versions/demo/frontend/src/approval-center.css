@@ -1,0 +1,91 @@
+.approval-center {
+  --review-ink: #263b32;
+  --review-gold: #b47b3f;
+  --review-line: #d8c5a5;
+}
+
+.approval-center .approval-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 28px);
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #496657;
+  border-radius: 19px;
+  color: #f9eed5;
+  background:
+    radial-gradient(ellipse at 100% 100%, #90703f80 0%, transparent 65%),
+    repeating-linear-gradient(125deg, transparent 0 19px, #fff0c412 20px 21px, transparent 22px 38px),
+    linear-gradient(105deg, #253e33, #426251);
+}
+
+.approval-center .approval-hero h2 { color: inherit; margin: 0; line-height: 1.25; }
+.approval-center .approval-hero p { margin: 6px 0 0; color: #f4e6cb; }
+.approval-hero-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 7vw, 78px);
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid #dfbc75a8;
+  border-radius: 20px;
+  background: #e7bd5329;
+  color: #efcb84;
+}
+.approval-hero-mark svg { width: 60%; height: 60%; }
+.approval-filters label > span { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.approval-filters svg { color: #805034; }
+
+.approval-center .approval-record {
+  --decision-accent: #ad6d35;
+  --decision-tint: #f1dabb;
+  border-top: 0;
+  border-left: 4px solid var(--decision-accent);
+  box-shadow: 0 3px 0 #73532b14;
+  background: linear-gradient(155deg, #f9edd5, #f1e4cb);
+}
+.approval-center .approval-record[data-review="ready"] { --decision-accent: #537451; --decision-tint: #dce7ce; }
+.approval-center .approval-record[data-review="closed"] { --decision-accent: #9b5a56; --decision-tint: #eed5cc; }
+.approval-center .approval-record-icon { background: var(--decision-tint); color: #40352a; }
+.approval-center .approval-institutions {
+  background: linear-gradient(145deg, #ece7d0, #f4e6ca 65%);
+  border-color: var(--review-line);
+}
+.approval-center .approval-institutions-heading { color: var(--review-ink); }
+.approval-center .approval-count {
+  padding: 2px 10px;
+  border-radius: 9px;
+  color: #f9eed5;
+  background: #365346;
+}
+
+.approval-vote-track { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin: 11px 0; }
+.approval-vote-track span { height: 5px; border-radius: 5px; background: var(--institution-tint); border: 1px solid var(--institution-color); }
+.approval-vote-track [data-voted="true"] { background: var(--institution-color); }
+.approval-vote-track [data-eligible="false"] { background: #e3d8c1; border-color: #b7aa92; }
+
+.approval-center [data-institution="0"] { --institution-color: #546b39; --institution-tint: #e3e9cf; }
+.approval-center [data-institution="1"] { --institution-color: #884f32; --institution-tint: #f2dccc; }
+.approval-center [data-institution="2"] { --institution-color: #435f78; --institution-tint: #dce7ec; }
+.approval-center [data-institution="3"] { --institution-color: #665184; --institution-tint: #e9e0ef; }
+.approval-center .approval-institution {
+  border: 1px solid var(--institution-color);
+  border-top-width: 3px;
+  background: var(--institution-tint);
+  color: #30271f;
+}
+.approval-center .approval-institution .approval-institution-icon {
+  background: var(--institution-color);
+  color: #fff4dc;
+}
+.approval-center .approval-institution small { display:flex; gap:4px; align-items:center; color:#473d31; }
+.approval-institution small svg { flex: none; color: var(--institution-color); }
+.approval-center .approval-institution.approved small { font-weight: 700; color: #375236; }
+.approval-center .approval-institution.excluded { border-style:dashed; border-top-style:solid; }
+.approval-center .approval-institution.excluded .approval-institution-icon { background: #f6ebdf; color: var(--institution-color); }
+.approval-center .approval-institution[data-current="true"] { box-shadow: inset 0 -2px var(--institution-color); }
+.approval-center .approval-record .section-actions button:last-child:not(:disabled) { background: #305648; color: #fff1d7; }
+.approval-center .approval-record .section-actions button:last-child:not(:disabled):hover { background: #234439; }
+
+.approval-center .approval-institution.rejected { background: #eed5cc; border-color: #a3635a; }
+.approval-center .approval-institution.rejected small { font-weight: 700; color: #753b35; }
+.approval-rejection-rule { margin:8px 0 0; font-size:11px; color:#644e36; }

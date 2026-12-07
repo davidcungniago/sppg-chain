@@ -168,6 +168,8 @@ Gunakan langkah ini setiap kali panduan meminta persetujuan.
 2. Buka request yang sama. Cocokkan jenis tindakan, rincian, ID, dan masa berlaku. Klik **Setujui**, tanda tangani di MetaMask, dan pastikan suara tercatat.
 3. Ulangi langkah yang sama untuk akun institusi berikutnya sampai request siap dieksekusi. Kembali ke akun pengaju untuk eksekusi.
 
+**Deployment demo baru dengan aturan suara setara:** semua jenis pengajuan dapat disetujui oleh tiga institusi mana pun dari empat. Setiap institusi hanya dapat memberikan satu keputusan per pengajuan. Satu penolakan masih memberi kesempatan bagi tiga institusi lainnya untuk menyetujui. Pengajuan langsung ditutup setelah dua penolakan. Gunakan deployment yang terisolasi untuk mencoba aturan ini. Deployment sebelumnya tetap memakai ketentuan di paragraf berikut.
+
 **Registrasi dan proposal** memakai tiga dari empat institusi dengan hak suara setara: BGN, Pemda, Inspektorat, dan Kemendikdasmen. Untuk memperagakan Kemendikdasmen, gunakan Kemendikdasmen, BGN, dan Pemda pada salah satu request. Untuk memperlihatkan peran keempat institusi, gunakan kombinasi tiga akun yang berbeda pada request berikutnya. Tombol Setujui dinonaktifkan setelah minimum terpenuhi. **Pengadaan, koreksi, pengaturan akses, anggaran, dan pembayaran** mengikuti daftar institusi pada request masing-masing. Konfigurasi awal memakai BGN, Pemda, dan Inspektorat untuk tindakan tersebut. Persetujuan bisnis ini terpisah dari konsensus QBFT.
 
 ### 3. Siapkan akses dan anggaran bila perlu

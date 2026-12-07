@@ -1,5 +1,5 @@
 import {
-  Building2, ClipboardCheck, FileSearch, FlaskConical, School, ShoppingBasket, Truck,
+  Building2, BookOpen, ClipboardCheck, CookingPot, FileCheck, FileSearch, FlaskConical, MapPin, School, ShieldCheck, ShoppingBasket, Truck, Wheat,
 } from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import './overview-hero.css';
@@ -21,10 +21,6 @@ export function OverviewLandscape() {
 
 const roleSymbols:Record<string,LucideIcon> = {
   SPPG:Truck,
-  BGN:ClipboardCheck,
-  PEMDA:ClipboardCheck,
-  INSPEKTORAT:ClipboardCheck,
-  KEMENDIKDASMEN:ClipboardCheck,
   SCHOOL:School,
   VENDOR:ShoppingBasket,
   AUDITOR:FileSearch,
@@ -32,7 +28,26 @@ const roleSymbols:Record<string,LucideIcon> = {
   RESEARCH:FlaskConical,
 };
 
+const institutionScenes:Record<string,{primary:LucideIcon;support:LucideIcon;detail:LucideIcon}> = {
+  BGN:{primary:CookingPot,support:Wheat,detail:ClipboardCheck},
+  PEMDA:{primary:Building2,support:Truck,detail:MapPin},
+  INSPEKTORAT:{primary:ShieldCheck,support:FileSearch,detail:FileCheck},
+  KEMENDIKDASMEN:{primary:School,support:BookOpen,detail:ClipboardCheck},
+};
+
+function InstitutionScene({scene}:{scene:(typeof institutionScenes)[string]}){
+  return <div className="institution-scene" aria-hidden="true">
+    <span className="institution-scene-orbit"/>
+    <span className="institution-scene-ground"/>
+    <span className="institution-scene-main"><scene.primary strokeWidth={1.35}/></span>
+    <span className="institution-scene-support"><scene.support strokeWidth={1.5}/></span>
+    <span className="institution-scene-detail"><scene.detail strokeWidth={1.5}/></span>
+  </div>;
+}
+
 export function OverviewHeroScene({role,fallback:Fallback}:{role:string;fallback:LucideIcon}) {
+  const institution=institutionScenes[role];
+  if(institution)return <InstitutionScene scene={institution}/>;
   const Symbol=roleSymbols[role]??Fallback;
   return <div className="mbg-hero-scene" aria-hidden="true">
     <span className="mbg-scene-platform"/>

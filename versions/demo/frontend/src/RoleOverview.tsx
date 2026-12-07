@@ -14,6 +14,7 @@ import {resourceName,useResourceNames} from './ResourceNames';
 import {PresentationJourney,WalletStatus} from './Presentation';
 import {overviewJourney} from './overview-journeys';
 import './overview.css';
+import './institution-overview.css';
 import {OverviewHeroScene,OverviewLandscape} from './OverviewHeroScene';
 
 const number = new Intl.NumberFormat('id-ID');
@@ -114,7 +115,8 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
   const inst=user.institution?1<<(user.institution-1):0;
   const now=Date.now()/1000;
   const relevant=w.requests.filter(r=>inst&&(r.required&inst)!==0);
-  const pending=relevant.filter(r=>r.state===0&&!r.approved&&r.expiry>now&&(r.voted&inst)===0)
+  const visibleWithoutVote=inst?w.requests.filter(r=>r.state===0&&!r.approved&&r.expiry>now&&!(r.required&inst)).length:0;
+  const pending=relevant.filter(r=>r.state===0&&!r.approved&&r.expiry>now&&((r.voted|(r.rejected??0))&inst)===0)
     .sort((a,b)=>a.expiry-b.expiry);
   const policyRequest=w.requests.find(r=>r.action===proposalAction||r.action===registrationAction);
   const approverLabel=user.institution?institutionNames[user.institution-1]:undefined;
@@ -139,7 +141,7 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
   const totals=archive.data?.totals;
   const action:Action = inst ? {
     title:pending.length?number.format(pending.length)+' pengajuan perlu ditinjau':'Antrean Anda kosong',
-    description:pending.length?'Buka pengajuan untuk memeriksa rincian dan persetujuan yang sudah tercatat.':'Riwayat pengajuan tetap tersedia di Pusat Persetujuan.',
+    description:pending.length?'Buka pengajuan untuk memeriksa rincian dan persetujuan yang sudah tercatat.':visibleWithoutVote?'Ada pengajuan aktif yang tidak meminta persetujuan institusi Anda.':'Riwayat pengajuan tetap tersedia di Pusat Persetujuan.',
     route:pending.length?'approvals':'approvals?view=all',label:pending.length?'Buka antrean':'Lihat riwayat',icon:ShieldCheck,
   } : user.role==='SCHOOL' ? {
     title:waiting.length?number.format(waiting.length)+' pengiriman menunggu konfirmasi':'Tidak ada pengiriman yang menunggu',
@@ -199,9 +201,9 @@ export function RoleOverview({user,w}:{user:User;w:Workspace}) {
     :user.role==='RESEARCH'?'Cakupan arsip'
     :user.role==='VENDOR'?'Pengadaan dalam lingkup':'Distribusi dalam lingkup';
 
-  return <div className="overview-desk">
+  return <div className="overview-desk" data-institution={inst?user.role.toLowerCase():undefined}>
     <section className="overview-hero" data-mode={heroMode} data-queue={inst?(pending.length?'pending':'clear'):undefined} aria-labelledby="overview-next">
-      <OverviewLandscape/>
+      {!inst&&<OverviewLandscape/>}
       <div className="overview-hero-copy">
         <p className="overview-kicker"><action.icon size={15} aria-hidden="true"/>{approverLabel??(user.role==='RESEARCH'?'Arsip penelitian':'Langkah berikutnya')}</p>
         <h2 id="overview-next">{action.title}</h2>
