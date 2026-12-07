@@ -2,7 +2,7 @@
 
 Panduan langkah demi langkah untuk operator SPPG, pemberi persetujuan institusi, sekolah, auditor, investigator, peneliti, dan pengunjung publik.
 
-**Versi panduan:** 5 Desember 2026. Nama tombol mengikuti source versi demonstrasi saat panduan disusun. Panduan ini menjelaskan cara penggunaan; bukan laporan bahwa transaksi baru telah dijalankan.
+**Versi panduan:** 8 Desember 2026. Nama tombol mengikuti source versi demonstrasi saat panduan disusun. Panduan ini menjelaskan cara penggunaan; bukan laporan bahwa transaksi baru telah dijalankan.
 
 SPPG-Chain merupakan prototipe akademik menggunakan data dan pembukuan simulasi. Tidak ada transfer uang pemerintah atau kebutuhan membeli cryptocurrency. Gunakan dokumen sintetis tanpa identitas siswa. Hasil penelitian historis dan versi demonstrasi adalah dua lingkungan yang berbeda; panduan ini memakai versi demonstrasi.
 
@@ -41,14 +41,14 @@ Proposal yang sudah disetujui tidak otomatis membuat pengadaan atau mencairkan a
 | Scope | Lembaga/resource yang boleh dikelola akun. Punya peran sama belum tentu punya scope sama. |
 | Settlement | Penyelesaian pembukuan simulasi setelah pembayaran diotorisasi. Bukan transfer bank. |
 
-**Tiga persetujuan bisnis tidak sama dengan konsensus blockchain.** BGN, Pemda, dan Inspektorat wajib memberi persetujuan registrasi/proposal. Kemendikdasmen tidak dapat menggantikan salah satunya. Empat validator QBFT menjalankan konsensus jaringan; observer BPK/BPKP hanya membaca dan tidak ikut voting.
+**Tiga persetujuan bisnis tidak sama dengan konsensus blockchain.** Pada demo kuorum, registrasi dan proposal memerlukan tiga dari empat institusi: BGN, Pemda, Inspektorat, dan Kemendikdasmen. Untuk tindakan lain, ikuti kebijakan pada permintaan terkait. Empat validator QBFT menjalankan konsensus jaringan; observer BPK/BPKP hanya membaca dan tidak ikut voting.
 
 ## 2. Menyalakan dan membuka aplikasi
 
 ### 2.1 Pemakaian harian pada instalasi yang sudah tersedia
 
 1. Nyalakan Docker Desktop dan tunggu engine siap.
-2. Buka PowerShell/terminal di **root repository publikasi** yang berisi `compose.yaml` dan `package.json`.
+2. Buka PowerShell/terminal di **root repository demo kuorum** yang berisi `compose.yaml` dan `package.json`.
 3. Jalankan:
 
    ```powershell
@@ -86,7 +86,7 @@ Berikut akun presentasi lokal **jika pengelola telah menerapkan password present
 | `lab.bgn` | `bgn` | Meninjau dan menyetujui/menolak pengajuan BGN | BGN |
 | `lab.pemda` | `pemda` | Meninjau dan menyetujui/menolak pengajuan Pemda | Pemda |
 | `lab.inspektorat` | `inspektorat` | Meninjau dan menyetujui/menolak pengajuan Inspektorat | Inspektorat |
-| `lab.kemendikdasmen` | `kemendikdasmen` | Akses institusional sesuai kebijakan; bukan pengganti approver wajib | Hanya jika diminta kebijakan |
+| `lab.kemendikdasmen` | `kemendikdasmen` | Pemberi persetujuan keempat; haknya setara untuk registrasi dan proposal | Kemendikdasmen |
 | `lab.vendor` | `vendor` | Membaca pengadaan/distribusi dalam lingkup yang diizinkan | Tidak perlu untuk alur baca |
 | `lab.school` | `school` | Meninjau pengiriman dan menandatangani penerimaan sekolah | School |
 | `lab.auditor` | `auditor` | Membaca audit, memverifikasi bukti, memantau jaringan | Tidak perlu; baca-saja |
@@ -95,7 +95,7 @@ Berikut akun presentasi lokal **jika pengelola telah menerapkan password present
 | `lab.public` | `public` | Agregat publik yang diizinkan | Tidak perlu |
 
 1. Isi **Nama pengguna** dan **Kata sandi** di halaman login.
-2. Klik **Masuk ke ruang kerja**.
+2. Klik **Masuk**.
 3. Periksa peran/institusi di bagian atas dan menu sidebar.
 4. Menu berbeda menurut izin. Menu yang tidak muncul bukan berarti perlu memaksa URL/API.
 5. Untuk berganti peran, klik ikon **Keluar**, lalu login akun berikutnya.
@@ -106,7 +106,7 @@ Jika password di tabel tidak berlaku, tanyakan pengelola. Pengelola dapat menjal
 
 ## 4. Memasang MetaMask di Microsoft Edge
 
-Langkah ini hanya sekali per profil browser. Jika sudah terpasang dan wallet sudah dibuat, lanjutkan ke bagian 5 atau 6.
+Langkah ini hanya sekali per profil browser. Jika sudah terpasang dan wallet sudah dibuat, lanjutkan ke bagian Menghubungkan MetaMask.
 
 1. Buka [situs resmi MetaMask](https://metamask.com/) melalui Edge.
 2. Pilih **Get MetaMask** dan pilihan extension browser yang ditawarkan untuk Edge.
@@ -126,97 +126,109 @@ Nama menu dapat berbeda menurut versi/bahasa. Rujukan pemasangan: [panduan resmi
 
 1. Di Edge, buat wallet khusus demo di MetaMask dan simpan recovery phrase secara privat.
 2. Di terminal repository, jalankan `node scripts/metamask-account.cjs --role=sppg` untuk melihat alamat publik. Lalu jalankan `node scripts/metamask-account.cjs --role=sppg --copy-key --local-demo` dan tempel kunci hanya pada menu **Import account > Private key** di MetaMask. Bersihkan clipboard dengan `Set-Clipboard -Value ''` dan bersihkan riwayat clipboard jika aktif.
-3. Ulangi untuk `bgn`, `pemda`, `inspektorat`, dan `school` dengan mengganti nilai `--role`. Jangan bagikan private key atau recovery phrase.
+3. Ulangi untuk `bgn`, `pemda`, `inspektorat`, `kemendikdasmen`, `school`, dan `investigator` jika digunakan, dengan mengganti nilai `--role`. Jangan bagikan private key atau recovery phrase.
 4. Login sebagai SPPG, buka **Wallet transaksi**, klik **Siapkan jaringan MetaMask**, lalu konfirmasi jaringan **SPPG Chain Demo** dengan chain ID **20261201**.
 5. Pilih akun SPPG di MetaMask, klik **Hubungkan dan periksa wallet**, dan pastikan status cocok. Saat berganti peran, logout/login, pilih akun MetaMask yang sesuai, dan beri izin koneksi akun tersebut ke situs.
 6. Baca permintaan MetaMask dan tunggu konfirmasi transaksi di website. Login aplikasi dan tanda tangan wallet adalah dua langkah berbeda. Tidak perlu membeli ETH.
 
-### Registrasi lembaga
+### 1. Siapkan data demo
 
-1. Login SPPG dan buka **Registrasi**. Gunakan lembaga aktif yang sudah tersedia jika sesuai.
-2. Untuk lembaga baru, isi identitas unik dan pilih jenis SPPG, vendor, atau sekolah. Klik **Ajukan persetujuan registrasi** dan konfirmasi wallet.
-3. Ikuti langkah **Pusat persetujuan** di bawah untuk BGN, Pemda, dan Inspektorat.
-4. Kembali sebagai SPPG, isi identitas dan jenis yang sama pada **Eksekusi setelah disetujui**, pilih persetujuan yang cocok, lalu klik **Eksekusi registrasi**.
+Gunakan **SPPG - Tangerang** untuk latihan jika lingkup akun operator memang terhubung ke SPPG tersebut dan anggarannya tersedia. Jika belum, gunakan SPPG aktif yang sudah terhubung untuk alur harian. Registrasi aktif dan akses akun adalah dua hal yang berbeda.
 
-### Pusat persetujuan
+Di **Entitas terdaftar**, filter **SPPG**, **Vendor**, atau **Sekolah**. Pilih vendor aktif, misalnya **Vendor Mami-Marie**, dan sekolah aktif yang cocok dengan akun sekolah penguji. Gunakan **Salin ID** jika memerlukan referensi lengkap. **Ubah nama** menyimpan nama tampilan di database dan mempertahankan ID blockchain.
 
-1. Login sebagai BGN, hubungkan wallet BGN, dan buka **Pusat persetujuan**.
-2. Cari pengajuan yang benar, buka rinciannya, periksa isi dan masa berlakunya, lalu klik **Setujui** dan tanda tangani di MetaMask.
-3. Ulangi dengan akun dan wallet Pemda, lalu Inspektorat. Gunakan request yang sama.
-4. Kembali ke SPPG untuk menjalankan tindakan yang telah disetujui. Tiga persetujuan tidak otomatis mengeksekusi tindakan.
+Jalankan latihan dengan satu pengadaan dan tiga pengiriman, masing-masing dua porsi. Ganti `01` dengan nomor unik pada latihan berikutnya.
 
-Registrasi dan proposal memerlukan BGN, Pemda, dan Inspektorat; Kemendikdasmen tidak menggantikan salah satunya. Untuk tindakan lain, periksa institusi yang tercantum pada request.
+| Isian | Contoh |
+|---|---|
+| Proposal | Demo MBG Tangerang 01 |
+| Tujuan proposal | Distribusi enam porsi ke sekolah demo dan verifikasi bukti penerimaan. |
+| Anggaran proposal | 100 unit simulasi |
+| Identitas pengadaan | Pengadaan MBG Tangerang 01 |
+| Jumlah pengadaan | 6 |
+| Harga per unit | 10 |
+| Referensi dokumen pengadaan | SURAT-DEMO-TGR-01 |
+| Pengiriman individual | Pengiriman Individual TGR 01 |
+| Dua pengiriman untuk batch | Pengiriman Batch TGR 01-A dan Pengiriman Batch TGR 01-B |
 
-### Proposal proyek
+Pastikan anggaran yang tersedia menutup 60 unit pengadaan. Angka pada proposal tidak otomatis menambah anggaran.
 
-1. Login SPPG, buka **Proposal proyek**, lalu isi nama, tujuan dan rincian, serta anggaran dalam unit simulasi.
-2. Klik **Buat proposal proyek**, konfirmasi MetaMask, lalu pilih **Ajukan tiga persetujuan institusional**.
-3. Lakukan tiga persetujuan melalui pusat persetujuan.
-4. Login kembali sebagai SPPG dan klik **Aktifkan proposal yang disetujui**. Tunggu konfirmasi dan periksa statusnya.
+### 2. Daftarkan entitas bila diperlukan
 
-### Pengadaan
+1. Sebagai SPPG, buka **Registrasi**. Isi nama unik, pilih jenis SPPG, Vendor atau Sekolah, lalu klik **Ajukan persetujuan registrasi**.
+2. Ikuti **Langkah persetujuan** di bawah untuk request itu.
+3. Kembali sebagai SPPG. Di **Eksekusi setelah disetujui**, ulangi identitas dan jenis yang persis sama. Klik **Pilih persetujuan yang cocok ? Eksekusi registrasi**.
+4. Periksa nama dan status **Aktif** di **Entitas terdaftar**. Ulangi pola yang sama untuk jenis entitas lain jika perlu. Entitas aktif yang sudah sesuai dapat langsung dipakai.
 
-1. Login SPPG dan buka **Pengadaan**. Pastikan vendor aktif dan anggaran cukup. Gunakan **Beri nama** atau **Ubah nama** untuk menyimpan nama vendor di database; ID blockchain tetap tersedia.
-2. Isi identitas pengadaan unik, vendor, jumlah, harga per unit, dan **Referensi dokumen pengadaan**. Untuk latihan, teks seperti `dokumen-latihan-001` dapat dimasukkan dan akan diubah menjadi identifier; teks ini bukan hash file yang diunggah.
-3. Biarkan ID persetujuan kosong, klik **Ajukan / eksekusi pengadaan**, dan konfirmasi wallet. Catat semua isian.
-4. Lakukan persetujuan institusi pada request pengadaan yang sama.
-5. Kembali ke SPPG, isi ulang seluruh field dengan nilai yang sama, klik **Pilih persetujuan yang cocok**, lalu **Ajukan / eksekusi pengadaan**. Periksa hasilnya di daftar pengadaan.
+### Langkah persetujuan
 
-### Distribusi dan penerimaan sekolah
+Gunakan langkah ini setiap kali panduan meminta persetujuan.
 
-1. Sebagai SPPG, buka **Distribusi** dan isi ID distribusi baru, pengadaan, sekolah tujuan, dan jumlah yang tidak melebihi sisa pengadaan.
-2. Unggah dokumen sintetis atau isi teks bukti. Simpan dokumen yang sama untuk tahap evidence. Klik **Catat distribusi melalui wallet** dan tunggu konfirmasi.
-3. Buka **Penerimaan & QR**, pilih distribusi, dan klik **Terbitkan token QR**. Token demo berlaku 24 jam secara bawaan. Periksa waktu kedaluwarsa di halaman.
-4. Login sebagai sekolah tujuan dan hubungkan wallet sekolah. Buka **Penerimaan & QR**, pindai QR atau tempel token lengkap.
-5. Periksa sekolah, distribusi, dan jumlah diterima. Klik **Validasi token & tandatangani penerimaan**, tanda tangani di MetaMask, lalu tunggu konfirmasi. Token saja tidak menggantikan otorisasi sekolah.
+1. Salin atau catat ID request pengajuan yang baru dibuat. Buka **Pusat persetujuan** sebagai salah satu institusi yang berhak dan hubungkan wallet institusi tersebut.
+2. Buka request yang sama. Cocokkan jenis tindakan, rincian, ID, dan masa berlaku. Klik **Setujui**, tanda tangani di MetaMask, dan pastikan suara tercatat.
+3. Ulangi langkah yang sama untuk akun institusi berikutnya sampai request siap dieksekusi. Kembali ke akun pengaju untuk eksekusi.
 
-### Evidence dan individual anchoring
+**Registrasi dan proposal** memakai tiga dari empat institusi dengan hak suara setara: BGN, Pemda, Inspektorat, dan Kemendikdasmen. Untuk memperagakan Kemendikdasmen, gunakan Kemendikdasmen, BGN, dan Pemda pada salah satu request. Untuk memperlihatkan peran keempat institusi, gunakan kombinasi tiga akun yang berbeda pada request berikutnya. Tombol Setujui dinonaktifkan setelah minimum terpenuhi. **Pengadaan, koreksi, pengaturan akses, anggaran, dan pembayaran** mengikuti daftar institusi pada request masing-masing. Konfigurasi awal memakai BGN, Pemda, dan Inspektorat untuk tindakan tersebut. Persetujuan bisnis ini terpisah dari konsensus QBFT.
 
-1. Login SPPG, buka **Pengelolaan bukti**, dan pilih distribusi yang sudah dikonfirmasi sekolah.
-2. Isi identitas evidence baru, unggah dokumen yang sama persis dengan dokumen distribusi. Isi rincian bukti.
-3. Klik **Validasi dokumen & tandatangani evidence** dan tanda tangani di MetaMask. Status tersimpan berarti belum terjangkar.
-4. Pada **Status evidence**, klik **Anchor individual**, konfirmasi MetaMask, dan tunggu status **Terjangkar**.
+### 3. Siapkan akses dan anggaran bila perlu
 
-Dokumen dapat berupa TXT UTF-8, PNG, atau JPEG sintetis hingga 1 MiB; gambar maksimal 4 megapiksel dan sisi 4096 piksel. Jangan gunakan foto siswa asli.
+- **Scope akun aplikasi** berada di **Registrasi ? Lingkup akses & anggaran**. Gunakan jika wallet memang perlu dikaitkan ke SPPG atau sekolah yang berbeda. Isi alamat wallet akun yang tepat, peran, dan ID entitas dari daftar registrasi. Ajukan dengan ID persetujuan kosong, ikuti **Langkah persetujuan**, lalu isi data yang sama dengan ID persetujuan untuk menerapkan perubahan. Setelahnya, periksa lingkup akun yang dipakai. Menu ini mengubah akses wallet yang ada; registrasi entitas tidak otomatis membuat pengguna aplikasi.
+- **Alokasi anggaran simulasi** juga ada di panel tersebut. Isi ID SPPG yang akan menerima anggaran dan jumlah unit alokasi. Ajukan, ikuti **Langkah persetujuan**, lalu eksekusi dengan data yang sama dan ID persetujuan. Lewati jika akun dan anggaran demo sudah siap.
 
-### Merkle batching
+### 4. Proposal proyek
 
-1. Siapkan distribusi dan evidence baru yang belum digunakan untuk individual anchoring; konfirmasi setiap distribusi oleh sekolah.
-2. Untuk beberapa bukti, tanda tangani lalu antrekan mulai dari bukti pertama. Aplikasi menentukan urutan penandatanganan secara otomatis.
-3. Klik **Antrekan batch** sesuai urutan record, lalu **Tinjau & kirim batch sekarang**.
-4. Konfirmasi di MetaMask dan tunggu semua record berstatus **Terjangkar**. Maksimum 30 record per batch. Jika batch gagal, periksa error dan status sebelum mencoba ulang.
+1. Sebagai SPPG, buka **Proposal proyek**. Isi nama, tujuan dan rincian, serta anggaran contoh. Klik **Buat proposal proyek**.
+2. Pada kartu proposal, klik **Ajukan persetujuan institusi**. Ikuti **Langkah persetujuan**.
+3. Kembali sebagai SPPG. Klik **Aktifkan proposal yang disetujui** dan pastikan statusnya **Disetujui**.
 
-### Verifikasi independen
+### 5. Pengadaan
 
-1. Login sebagai SPPG, auditor, atau research, lalu buka **Verifikasi independen**.
-2. Tempel evidence ID lengkap dan klik **Verifikasi bukti**. Periksa metode, digest, referensi blockchain, dan hasilnya.
-3. Pilih **Ekspor paket proof** jika diperlukan. Pada **Uji paket proof atau dokumen yang diubah**, masukkan paket dan dokumen untuk menguji integritas.
+1. Buka **Pengadaan ? Pengadaan baru**. Isi identitas pengadaan, pilih vendor aktif, lalu isi jumlah, harga per unit, dan referensi dokumen.
+2. Kosongkan ID persetujuan dan klik **Ajukan / eksekusi pengadaan**. Ikuti **Langkah persetujuan**.
+3. Kembali sebagai SPPG dan isi ulang semua nilai yang sama. Klik **Pilih persetujuan yang cocok**, lalu **Ajukan / eksekusi pengadaan**. Periksa nama pengadaan, vendor, dan sisa jumlah di daftar.
 
-Verifikasi menunjukkan kecocokan bukti dengan komitmen blockchain; hal itu tidak membuktikan pengiriman fisik benar terjadi.
+### 6. Distribusi dan konfirmasi sekolah
 
-### Pembayaran simulasi
+1. Sebagai SPPG, buka **Distribusi ? Catat pengiriman**. Isi nama pengiriman individual, pilih pengadaan, sekolah tujuan dan jumlah dua porsi. Isi teks bukti, misalnya `Bukti pengiriman Individual TGR 01 - 2 porsi.`, atau unggah dokumen sintetis. Klik **Catat distribusi melalui wallet**.
+2. Buka **Penerimaan & QR**. Pilih pengiriman tadi dan klik **Terbitkan token QR**. Kirim QR atau token lengkap ke akun sekolah tujuan. Ikuti tanggal kedaluwarsa pada layar; konfigurasi Compose demo menggunakan 24 jam secara bawaan.
+3. Login sebagai **Petugas sekolah** yang sesuai, cocokkan wallet, lalu pindai QR atau tempel token lengkap di halaman **Penerimaan & QR**. Periksa tujuan, isi jumlah diterima **2**, tandai penerimaan, lalu klik **Validasi token & tandatangani penerimaan**. Tunggu status **Dikonfirmasi**.
+4. Ulangi langkah yang sama untuk dua pengiriman batch, masing-masing dengan nama dan dokumen sendiri. Total alokasi dari ketiganya menjadi enam porsi.
+5. Untuk memperagakan penolakan penggunaan ulang, coba token yang **sudah menghasilkan konfirmasi**. Aplikasi harus menolak token itu. Periksa status penerimaan sebelum menerbitkan token pengganti. Gunakan **Batalkan token ini** hanya untuk token yang masih berlaku bila perlu menggantinya.
 
-1. Sebagai SPPG, buka **Pembayaran simulasi**. Pastikan penerimaan sekolah valid, evidence terjangkar, tidak ada sengketa, dan anggaran cukup.
-2. Pilih distribusi dan tindakan **Ajukan / eksekusi otorisasi**. Biarkan ID approval kosong, lalu klik **Proses pembayaran simulasi**.
-3. Institusi yang diminta menyetujui request melalui pusat persetujuan. Kembali sebagai SPPG, pilih distribusi dan approval yang cocok, lalu proses otorisasi.
-4. Setelah status diotorisasi, pilih **Settlement setelah otorisasi**, proses sekali, dan tunggu status diselesaikan. Ini pembukuan simulasi, bukan transfer uang.
+### 7. Sengketa dan koreksi
 
-### Sengketa dan koreksi
+1. Pilih salah satu pengiriman yang belum diselesaikan dan belum dijangkarkan, misalnya **Pengiriman Batch TGR 01-B**. Sebagai investigator yang berwenang, buka **Distribusi ? Sengketa & koreksi pengiriman**, isi alasan, lalu klik **Ajukan sengketa**. Periksa status **Dalam sengketa**.
+2. Sebagai SPPG, pilih pengiriman yang sama di **Ajukan koreksi pengiriman**. Isi dokumen koreksi, misalnya `Koreksi Batch TGR 01-B - 2 porsi.`. Kosongkan ID persetujuan saat mengajukan, lalu ikuti **Langkah persetujuan**.
+3. Kembali sebagai SPPG. Isi dokumen yang sama persis dan tempel ID request koreksi yang disetujui dari **Pusat persetujuan**. Klik **Ajukan / eksekusi koreksi**.
+4. Ulangi penerbitan token dan konfirmasi sekolah seperti langkah 6 untuk revisi itu. Gunakan dokumen koreksi tadi pada tahap evidence.
 
-1. Sebagai SPPG, sekolah, atau investigator yang berwenang, buka **Distribusi > Sengketa & koreksi pengiriman**. Pilih distribusi, isi alasan, dan klik **Ajukan sengketa**.
-2. Untuk koreksi, SPPG mengisi distribusi dan dokumen koreksi, mengajukan approval, lalu mengeksekusi koreksi dengan payload dan approval yang sama setelah disetujui.
-3. Revisi memerlukan konfirmasi sekolah dan evidence baru. Auditor hanya memiliki akses baca.
+### 8. Simpan evidence, lalu catat ke blockchain
 
-### Audit dan monitor jaringan
+1. Sebagai SPPG, buka **Pengelolaan bukti**. Pilih pengiriman individual yang sudah dikonfirmasi. Isi identitas baru seperti `Bukti Individual TGR 01`, masukkan dokumen asli pengiriman dan rincian berkas bukti, lalu klik **Validasi dokumen & tandatangani evidence**.
+2. Pada **Status evidence**, klik **Anchor individual**. Konfirmasi MetaMask dan tunggu status **Anchored**.
+3. Ulangi pembuatan evidence untuk **Batch TGR 01-A** dan **Batch TGR 01-B**, dengan ID bukti dan dokumen masing-masing. Jika memakai skenario koreksi, gunakan dokumen koreksi dan penerimaan terbaru untuk 01-B.
+4. Di **Status evidence**, klik **Antrekan batch** untuk kedua bukti sesuai urutan penandatanganan. Setelah keduanya masuk antrean, klik **Tinjau & kirim batch sekarang**, konfirmasi wallet, dan tunggu keduanya **Anchored**.
 
-1. Login sebagai auditor atau research dan buka **Jejak audit**. Gunakan filter dan pencarian untuk melihat aktivitas, hash transaksi, dan block.
-2. Buka **Monitor jaringan** untuk melihat empat validator, ketersediaan, tinggi block, dan konsistensi jaringan. Observer adalah node baca-saja, bukan validator kelima.
+Gunakan berkas yang sama atau teks persis sama, termasuk huruf besar, spasi, dan baris baru. Anda bisa mendemokan foto sintetis dengan unggahan PNG atau JPEG hingga 1 MiB. Gunakan bukti berbeda untuk jalur individual dan batch.
 
-### Research Lab dan transparansi publik
+### 9. Verifikasi independen
 
-1. Login `lab.research` dan buka **Laboratorium riset**. Pilih workload batch penuh, steady-state, atau overload untuk melihat hasil penelitian yang sudah diarsipkan.
-2. Gunakan ekspor yang tersedia bila diperlukan. Mencatat metadata tidak otomatis menjalankan benchmark. Hasil arsip berbeda dari kondisi jaringan saat ini.
-3. Dari halaman login, pilih **Buka transparansi publik** untuk melihat agregat yang diizinkan tanpa login.
+1. Buka **Verifikasi independen** sebagai SPPG atau auditor. Isi **Cari nama distribusi**, lalu pilih hasil dan klik **Verifikasi bukti**. Jika nama tidak ditemukan dalam data yang dimuat, salin ID bukti lengkap dari **Status evidence**.
+2. Verifikasi ketiga bukti. Untuk jalur individual, lihat metode **individual**. Untuk dua bukti batch, cocokkan **Batch**, **Root**, dan **Transaksi** antara keduanya. Periksa **Leaf** yang berbeda untuk tiap bukti. Referensi bersama menunjukkan kedua bukti dicatat dalam batch yang sama.
+3. Gunakan **Ekspor paket proof**. Di **Uji paket proof atau dokumen yang diubah**, uji paket dengan dokumen asli, lalu ulangi dengan salinan yang telah diubah. Dokumen asli harus lolos dan salinan yang berubah harus gagal. Pemeriksaan ini menguji integritas dokumen terhadap blockchain.
+
+### 10. Pembayaran simulasi
+
+1. Sebagai SPPG, buka **Pembayaran simulasi**. Pilih pengiriman yang memenuhi syarat. Pilih **Ajukan / eksekusi otorisasi**, kosongkan ID persetujuan, lalu klik **Proses pembayaran simulasi**.
+2. Ikuti **Langkah persetujuan**. Kembali sebagai SPPG, pilih pengiriman yang sama, klik **Pilih persetujuan yang cocok**, dan proses otorisasi. Periksa status **Diotorisasi**.
+3. Pilih **Settlement setelah otorisasi**, jalankan sekali, lalu pastikan status **Diselesaikan** di **Kelayakan pembayaran simulasi**. Ulangi pola yang sama untuk setiap pengiriman batch yang ingin diselesaikan. Satu batch evidence tetap dapat mencakup beberapa pembayaran distribusi terpisah.
+
+### 11. Perlihatkan hasil untuk peran lain
+
+- **Vendor**: Login sebagai akun vendor dengan lingkup yang sesuai, lalu periksa pengadaan dan distribusi yang terkait.
+- **Auditor**: Buka **Jejak audit**, cari hash transaksi yang tadi disimpan, lalu buka detail event dan blok. Di **Monitor jaringan**, tunjukkan 4 validator QBFT dan 1 observer baca-saja.
+- **Peneliti**: Buka **Laboratorium riset**, pilih **Batch penuh**, **Steady-state**, dan **Overload**, lalu bandingkan gas, latensi, dan ukuran batch aktual dari arsip. Jangan jalankan benchmark untuk presentasi ini.
+- **Publik**: Dari halaman login, buka **Transparansi publik**. Tunjukkan agregat anggaran dan distribusi simulasi yang tersedia tanpa login.
 
 ### Mengatasi masalah dan berhenti
 
