@@ -1,91 +1,199 @@
 .success-dialog.transaction-success {
-  width: min(520px, calc(100vw - 28px));
+  width: min(555px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
   padding: 0;
-  border-color: #b69a73;
+  border: 1px solid #bda075;
+  border-radius: 22px;
   background: #faf0db;
-  box-shadow: 0 20px 64px #1b2e2959;
+  box-shadow: 0 24px 70px #17272173;
 }
-.success-dialog.transaction-success::backdrop { background: #241f1c80; }
-.transaction-success-banner {
-  isolation:isolate;
-  position:relative;
-  overflow:hidden;
-  padding:24px;
-  background:
-    radial-gradient(ellipse at 95% 100%, #8d8247aa, transparent 60%),
-    repeating-linear-gradient(125deg, transparent 0 22px, #ffe9bc1c 23px 24px, transparent 25px 38px),
-    #274838;
-  border-bottom:3px solid #c19352;
-  color:#fff2d5;
+.success-dialog.transaction-success::backdrop { background: #22231f94; }
+.success-dialog .transaction-success-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 22px 0;
+  background: radial-gradient(ellipse at 83% 75%,#5c704a,transparent 66%), #263f35;
+  border-bottom: 3px solid #b88a50;
+  color: #fff2d5;
 }
-.transaction-success-banner h2 { color:inherit; margin:12px 0 0; max-width:26ch; line-height:1.18; position:relative; }
-.transaction-success-banner .dialog-close { color:#fff2d5; z-index:2; }
+.transaction-success-title-row {
+  display: flex; align-items: center; gap: 12px;
+  padding-inline-end: 32px;
+  margin-bottom: 14px;
+}
+.success-dialog .transaction-success-title-row h2 { color: inherit; margin: 0; font-size: clamp(17px, 3.6vw, 24px); line-height: 1.18; }
+.transaction-success-banner .dialog-close {
+  color: #fff2d5; z-index: 2;
+  inset: 12px 12px auto auto;
+}
 .transaction-success-banner .success-seal {
-  width:56px; height:56px; border:1px solid #dabb77; border-radius:16px;
-  color:#263e30; background:#ebd29a; box-shadow:0 4px 0 #172c2873;
+  flex: none; width: 42px; height: 42px;
+  border: 1px solid #dec28c; border-radius: 12px;
+  color: #2c4736; background: #efd297;
+  box-shadow: inset 0 1px #fff2cb, 0 3px 0 #182e26;
 }
-.transaction-success-sparkles {
-  position:absolute; right:28px; bottom:11px; z-index:-1; color:#f1ce82; opacity:.56;
-}
-.transaction-success-body { padding:19px 24px 24px; }
-.transaction-success-body p { margin:0; }
+.transaction-success-body { padding: 18px 22px 22px; }
+.transaction-success-body p { margin: 0; }
 .transaction-success .success-block {
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  background:#e9ebd4; color:#2d4c3b; border:1px solid #c3c9a0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #e8ead2; color: #2d4c3b; border: 1px solid #c3c9a0;
 }
-.transaction-success .success-block span { display:inline-flex; align-items:center; gap:7px; }
-.transaction-success .section-actions button:last-child { background:#305648; border-color:#305648; color:#fff4dd; }
+.transaction-success .success-block span { display: inline-flex; align-items: center; gap: 7px; }
+.transaction-success .section-actions button:last-child { background: #305648; border-color: #305648; color: #fff4dd; }
 
 .transaction-loading-overlay {
-  position:fixed; inset:0; z-index:160;
-  display:grid; place-items:center; padding:14px;
-  background:#241f1c66;
-  pointer-events:none;
+  position: fixed; inset: 0; z-index: 160;
+  display: grid; place-items: center; padding: 14px;
+  background: #2527207a; pointer-events: none;
 }
 .transaction-loading-card {
-  width:min(400px,100%);
-  padding:14px 14px 22px;
-  border:1px solid #c5a77d; border-radius:19px;
-  background:#faf0db; color:#362e24; text-align:center;
-  box-shadow:0 14px 44px #241b254d;
+  width: min(440px,100%);
+  padding: 12px 12px 21px;
+  border: 1px solid #c5a77d; border-radius: 20px;
+  background: #faf0db; color: #362e24; text-align: center;
+  box-shadow: 0 16px 46px #26221862, inset 0 1px #fff7e0;
 }
-.transaction-loading-card strong { display:block; margin:14px 0 4px; font-size:19px; line-height:1.25; }
-.transaction-loading-card p { margin:0; padding:0 8px; font-size:13px; line-height:1.5; }
+.transaction-loading-card strong { display: block; margin: 16px 0 5px; font-size: 19px; line-height: 1.25; }
+.transaction-loading-card p { margin: 0; padding: 0 12px; font-size: 13px; line-height: 1.5; }
 
 .transaction-truck-scene {
-  position:relative; overflow:hidden; isolation:isolate; height:106px; border-radius:12px;
+  --truck-width: 116px;
+  --scene-sky: linear-gradient(#e3e3bb,#f7dfaa 74%);
+  --scene-far: #9ea66d;
+  --scene-near: #59734a;
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 145px; border-radius: 13px;
+  background: var(--scene-sky);
+}
+.transaction-truck-scene[data-arrived="true"] {
+  --scene-sky: linear-gradient(#58746d,#c3b77c 78%);
+  --scene-far: #6f865b;
+  --scene-near: #415e46;
+  height: 125px;
+  margin-inline: -22px;
+  border-radius: 0;
+}
+.transaction-sun {
+  position: absolute; left: 77%; top: 15%;
+  width: 29px; aspect-ratio: 1; border-radius: 50%;
+  background: #ffdf8a; box-shadow: 0 0 0 7px #ffe0a148, 0 0 0 14px #ffd78f26;
+}
+.transaction-clouds {
+  position: absolute; top: 26%; left: -80px; right: -80px; height: 19px; opacity: .72;
+  background: radial-gradient(ellipse at 33% 65%,#fff1ce 0 34px,transparent 36px) 0 0 / 180px 19px repeat-x;
+}
+.transaction-hills {
+  position: absolute; inset: 22% 0 0;
   background:
-    radial-gradient(circle at 79% 24%, #ffe9a1 0 13px, #f4df9a70 14px 21px, transparent 22px),
-    radial-gradient(ellipse at 70% 94%,#969f69 0 53%,transparent 54%),
-    radial-gradient(ellipse at 10% 85%,#a9aa72 0 45%,transparent 46%),
-    #ecdfb4;
+    radial-gradient(ellipse at 30% 100%,var(--scene-near) 0 51%,transparent 52%) 0 100% / 255px 72% repeat-x,
+    radial-gradient(ellipse at 70% 100%,var(--scene-far) 0 59%,transparent 60%) 0 100% / 310px 100% repeat-x;
 }
-.transaction-road { position:absolute; inset:auto 0 0; height:31px; background:#625548; border-top:2px solid #7f715c; }
+.transaction-roadside {
+  position: absolute; inset: auto 0 29% 0; height: 24px;
+  background:
+    radial-gradient(ellipse at 39% 72%,#405f41 0 10px,transparent 11px) 0 1px / 76px 23px repeat-x,
+    linear-gradient(#c6a875,#c6a875) 0 100% / 100% 3px no-repeat;
+}
+.transaction-road {
+  position: absolute; inset: auto 0 0; height: 31%;
+  border-top: 2px solid #e0c397;
+  background: linear-gradient(#524d41,#3a3b35);
+}
 .transaction-road::after {
-  content:""; position:absolute; inset:13px 0 auto; height:3px;
-  background:repeating-linear-gradient(90deg,#efe2b6 0 15px,transparent 15px 30px);
-  background-size:30px 100%;
+  content: ""; position: absolute; inset: 68% 0 auto; height: 2px;
+  background: repeating-linear-gradient(90deg,#efdaa9 0 18px,transparent 18px 36px);
+  background-size: 36px 100%;
 }
+.transaction-stop {
+  display: grid; place-items: center;
+  position: absolute; z-index: 1; right: 10%; bottom: 28%; width: 54px; height: 55px;
+  border: 1px solid #79674c; border-radius: 6px 6px 2px 2px;
+  background: repeating-linear-gradient(0deg,#bda97d 0 1px,#e8d4a8 1px 10px);
+  color: #f9e4b3; box-shadow: 3px 2px #334b375e;
+}
+.transaction-stop i {
+  position: absolute; inset: -13px -5px auto; height: 13px;
+  clip-path: polygon(0 100%,17% 0,83% 0,100% 100%);
+  background: #8d543a;
+}
+.transaction-stop svg {
+  position: relative; top: -3px;
+  box-sizing: content-box; padding: 4px;
+  border-radius: 50%; background: #385747; box-shadow: 0 0 0 3px #ead4a7;
+}
+
 .transaction-truck {
-  position:absolute; z-index:1; left:31%; bottom:16px; display:grid; place-items:center;
-  width:64px; height:59px; border-radius:13px;
-  color:#273f33; background:#f8d793; border:1px solid #5d674d;
-  box-shadow:0 4px 0 #3b493a50;
+  position: absolute; z-index: 2; left: 11%; bottom: 13%;
+  width: var(--truck-width); height: calc(var(--truck-width) * .58);
+  filter: drop-shadow(4px 4px 2px #23221960);
 }
-.transaction-arrival {
-  position:absolute; right:14%; bottom:33px; display:grid; place-items:center;
-  width:33px; height:33px; border-radius:50%; color:#ffebba; background:#355442;
+.transaction-truck::after {
+  content: ""; position: absolute; z-index: -1; inset: auto 0 -2px 0;
+  height: 9px; border-radius: 50%; background: #211f1b66;
 }
-.transaction-truck-scene[data-phase="wallet"] .transaction-arrival { opacity:.65; }
-@media (prefers-reduced-motion:no-preference) {
-  .transaction-road::after { animation:transaction-road-roll .65s linear infinite; }
-  .transaction-truck { animation:transaction-truck-ride .9s ease-in-out infinite alternate; }
-  .transaction-success-banner .success-seal { animation:transaction-seal-in .34s ease-out both; }
+.transaction-truck-body {
+  position: absolute; left: 0; right: 0; top: 2%; bottom: 14%;
+  border-bottom: 4px solid #374239;
 }
-@keyframes transaction-road-roll { to { background-position:-30px 0; } }
-@keyframes transaction-truck-ride { from { transform:translate(-3px,0) rotate(-1deg); } to { transform:translate(4px,-3px) rotate(2deg); } }
-@keyframes transaction-seal-in { from { opacity:0; transform:translateY(5px) scale(.92); } to { opacity:1; transform:none; } }
+.transaction-truck-cargo {
+  position: absolute; inset: 0 32% 0 0;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid #8d6d42; border-radius: 4px 5px 2px 4px;
+  color: #30513f; background: linear-gradient(#ffe4a9,#e9bf78);
+  box-shadow: inset 0 2px #fff2c5, inset 0 -4px #98774233;
+}
+.transaction-truck-cargo b { font-size: clamp(8px,2vw,11px); letter-spacing: .08em; }
+.transaction-truck-cargo svg { width: 26%; height: auto; }
+.transaction-truck-cab {
+  position: absolute; inset: 18% 0 0 69%;
+  border: 1px solid #203c31; border-radius: 5px 16px 3px 2px;
+  background: linear-gradient(#62886a 32%,#2c4a3a);
+  box-shadow: inset 0 1px #a4b68b;
+}
+.transaction-truck-cab i {
+  position: absolute; inset: 8% 14% auto 14%; height: 37%;
+  border: 1px solid #29473e; border-radius: 2px 9px 2px 2px;
+  background: linear-gradient(141deg,#cbd9bf 20%,#91b7ac 23% 47%,#668d86 49%);
+}
+.transaction-truck-cab::after {
+  content: ""; position: absolute; inset: auto -1px 18% auto;
+  width: 17%; height: 12%; background: #ffdf8b; border-radius: 2px 0 0 2px;
+}
+.transaction-wheel {
+  position: absolute; bottom: 0; width: 16%; aspect-ratio: 1;
+  border: 2px solid #232a26; border-radius: 50%;
+  background:
+    radial-gradient(circle,#e8d5a7 0 13%,transparent 14%),
+    repeating-conic-gradient(#aaac97 0 12deg,#525b51 13deg 58deg);
+  box-shadow: inset 0 0 0 2px #343a32;
+}
+.transaction-wheel.rear { left: 14%; }
+.transaction-wheel.front { right: 9%; }
+.transaction-truck-scene[data-arrived="true"] .transaction-truck { left: max(10px,calc(90% - 54px - var(--truck-width) - 8px)); }
+.transaction-truck-scene[data-arrived="true"] .transaction-stop svg { background: #456d4e; color: #f5e6a2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .transaction-truck-scene[data-arrived="false"] .transaction-road::after { animation: transaction-road-roll .58s linear infinite; }
+  .transaction-truck-scene[data-arrived="false"] .transaction-roadside { animation: transaction-roadside 1.8s linear infinite; }
+  .transaction-truck-scene[data-arrived="false"] .transaction-hills { animation: transaction-hills 12s linear infinite; }
+  .transaction-truck-scene[data-arrived="false"] .transaction-truck { animation: transaction-cruise 3.6s ease-in-out infinite alternate; }
+  .transaction-truck-scene[data-arrived="false"] .transaction-truck-body { animation: transaction-suspension .7s ease-in-out infinite alternate; }
+  .transaction-truck-scene[data-arrived="false"] .transaction-wheel { animation: transaction-wheel-turn .43s linear infinite; }
+  .transaction-truck-scene[data-arrived="true"] .transaction-truck { animation: transaction-stop-arrival .85s cubic-bezier(.2,.75,.35,1) both; }
+  .transaction-truck-scene[data-arrived="true"] .transaction-wheel { animation: transaction-wheel-turn .85s ease-out both; }
+  .transaction-truck-scene[data-arrived="true"] .transaction-stop svg { animation: transaction-stop-check .4s .52s ease-out both; }
+}
+@keyframes transaction-road-roll { to { background-position: -36px 0; } }
+@keyframes transaction-roadside { to { background-position: -76px 1px, 0 100%; } }
+@keyframes transaction-hills { to { background-position: -255px 100%, -310px 100%; } }
+@keyframes transaction-cruise { from { left: 9%; } to { left: 34%; } }
+@keyframes transaction-suspension { from { transform: translateY(-1px) rotate(-.4deg); } to { transform: translateY(1px) rotate(.5deg); } }
+@keyframes transaction-wheel-turn { to { transform: rotate(360deg); } }
+@keyframes transaction-stop-arrival { from { transform: translateX(-115%); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes transaction-stop-check { from { transform: scale(.72); opacity: .5; } to { transform: scale(1); opacity: 1; } }
 @media (max-width:450px) {
-  .transaction-success-banner { padding:20px; }
-  .transaction-success-body { padding:16px 20px 20px; }
+  .transaction-truck-scene { --truck-width: 95px; }
+  .success-dialog .transaction-success-banner { padding-inline: 17px; }
+  .transaction-truck-scene[data-arrived="true"] { margin-inline: -17px; }
+  .transaction-success-body { padding: 16px 17px 20px; }
 }

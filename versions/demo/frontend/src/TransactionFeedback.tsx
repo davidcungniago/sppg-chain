@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {CheckCircle2,ExternalLink,Layers3,MapPin,Sparkles,Truck,X} from 'lucide-react';
+import {CheckCircle2,CookingPot,ExternalLink,Layers3,MapPin,X} from 'lucide-react';
 import './transaction-feedback.css';
 
 type TransactionPhase = 'wallet'|'chain'|'evidence';
@@ -19,15 +19,30 @@ const phases:Record<TransactionPhase,{title:string;description:string}>={
  evidence:{title:'Menyimpan bukti',description:'Tanda tangan diterima. Aplikasi sedang menyimpan bukti.'},
 };
 
+function DeliveryScene({arrived=false}:{arrived?:boolean}){
+ return <div className="transaction-truck-scene" data-arrived={arrived} aria-hidden="true">
+  <span className="transaction-sun"/>
+  <span className="transaction-clouds"/>
+  <span className="transaction-hills"/>
+  <span className="transaction-roadside"/>
+  <span className="transaction-stop"><i/>{arrived?<CheckCircle2 size={21}/>:<MapPin size={19}/>}</span>
+  <span className="transaction-road"/>
+  <span className="transaction-truck">
+   <span className="transaction-truck-body">
+    <span className="transaction-truck-cargo"><CookingPot strokeWidth={1.55}/><b>MBG</b></span>
+    <span className="transaction-truck-cab"><i/></span>
+   </span>
+   <span className="transaction-wheel rear"/>
+   <span className="transaction-wheel front"/>
+  </span>
+ </div>;
+}
+
 export function TransactionLoading({phase}:{phase:TransactionPhase}){
  const {title,description}=phases[phase];
  return createPortal(<div className="transaction-loading-overlay">
   <div className="transaction-loading-card" role="status" aria-atomic="true">
-   <div className="transaction-truck-scene" data-phase={phase} aria-hidden="true">
-    <span className="transaction-road"/>
-    <span className="transaction-truck"><Truck size={48} strokeWidth={1.7}/></span>
-    <span className="transaction-arrival"><MapPin size={21}/></span>
-   </div>
+   <DeliveryScene/>
    <strong>{title}</strong>
    <p>{description}</p>
   </div>
@@ -62,9 +77,11 @@ export function TransactionFeedback(){
  return <dialog ref={dialog} className="success-dialog transaction-success" aria-labelledby="transaction-success-title" onCancel={event=>{event.preventDefault();close();}}>
   <div className="transaction-success-banner">
    <button type="button" className="copy dialog-close" aria-label="Tutup konfirmasi transaksi" onClick={close}><X size={20}/></button>
-   <span className="success-seal" aria-hidden="true"><CheckCircle2 size={34}/></span>
-   <Sparkles className="transaction-success-sparkles" size={62} strokeWidth={1.25} aria-hidden="true"/>
-   <h2 id="transaction-success-title">Transaksi berhasil dikonfirmasi</h2>
+   <div className="transaction-success-title-row">
+    <span className="success-seal" aria-hidden="true"><CheckCircle2 size={26}/></span>
+    <h2 id="transaction-success-title">Transaksi berhasil dikonfirmasi</h2>
+   </div>
+   <DeliveryScene arrived/>
   </div>
   <div className="transaction-success-body">
    <p>Transaksi tercatat di blockchain.</p>
