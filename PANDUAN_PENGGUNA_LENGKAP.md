@@ -72,7 +72,7 @@ Sesudah perubahan source/image, pengelola dapat menjalankan `docker compose up -
 
 ### 2.2 Jika ini benar-benar instalasi baru
 
-Pembuatan network, secrets lokal, migrasi, deployment, dan seed merupakan pekerjaan pengelola **sekali pada instalasi baru**, bukan tugas setiap pengguna. Ikuti [README](README.md), [REPRODUCIBILITY](REPRODUCIBILITY.md), dan [DEMO_GUIDE](DEMO_GUIDE.md). Jika `.runtime/demo/compose.json` belum ada, selesaikan prosedur instalasi tersebut dahulu. Jangan membuat runtime baru di atas deployment yang sudah memiliki transaksi.
+Pembuatan network, secrets lokal, migrasi, deployment, dan seed merupakan pekerjaan pengelola **sekali pada instalasi baru**, bukan tugas setiap pengguna. Ikuti [README](README.md). Jika `.runtime/demo/compose.json` belum ada, selesaikan prosedur instalasi tersebut dahulu. Jangan membuat runtime baru di atas deployment yang sudah memiliki transaksi.
 
 Pertahankan WSL2 3 GB. Jika laptop melambat, periksa penggunaan resource; jangan menaikkan limit atau menghentikan container proyek lain secara sembarang.
 
@@ -170,7 +170,7 @@ Gunakan langkah ini setiap kali panduan meminta persetujuan.
 
 **Deployment demo baru dengan aturan suara setara:** semua jenis pengajuan dapat disetujui oleh tiga institusi mana pun dari empat. Setiap institusi hanya dapat memberikan satu keputusan per pengajuan. Satu penolakan masih memberi kesempatan bagi tiga institusi lainnya untuk menyetujui. Pengajuan langsung ditutup setelah dua penolakan. Gunakan deployment yang terisolasi untuk mencoba aturan ini. Deployment sebelumnya tetap memakai ketentuan di paragraf berikut.
 
-**Registrasi dan proposal** memakai tiga dari empat institusi dengan hak suara setara: BGN, Pemda, Inspektorat, dan Kemendikdasmen. Untuk memperagakan Kemendikdasmen, gunakan Kemendikdasmen, BGN, dan Pemda pada salah satu request. Untuk memperlihatkan peran keempat institusi, gunakan kombinasi tiga akun yang berbeda pada request berikutnya. Tombol Setujui dinonaktifkan setelah minimum terpenuhi. **Pengadaan, koreksi, pengaturan akses, anggaran, dan pembayaran** mengikuti daftar institusi pada request masing-masing. Konfigurasi awal memakai BGN, Pemda, dan Inspektorat untuk tindakan tersebut. Persetujuan bisnis ini terpisah dari konsensus QBFT.
+**Pada deployment kuorum sebelumnya, registrasi dan proposal** memakai tiga dari empat institusi dengan hak suara setara: BGN, Pemda, Inspektorat, dan Kemendikdasmen. Untuk memperagakan Kemendikdasmen, gunakan Kemendikdasmen, BGN, dan Pemda pada salah satu request. Untuk memperlihatkan peran keempat institusi, gunakan kombinasi tiga akun yang berbeda pada request berikutnya. Tombol Setujui dinonaktifkan setelah minimum terpenuhi. **Pengadaan, koreksi, pengaturan akses, anggaran, dan pembayaran** mengikuti daftar institusi pada request masing-masing. Konfigurasi awal memakai BGN, Pemda, dan Inspektorat untuk tindakan tersebut. Persetujuan bisnis ini terpisah dari konsensus QBFT.
 
 ### 3. Siapkan akses dan anggaran bila perlu
 
@@ -240,4 +240,4 @@ Gunakan berkas yang sama atau teks persis sama, termasuk huruf besar, spasi, dan
 - Jika transaksi tertunda, periksa hash dan status sebelum mengirim ulang; jangan mengulangi pembayaran yang sudah selesai.
 - Untuk berhenti tanpa menghapus data, jalankan `docker compose stop`. Saat melanjutkan, jalankan `docker compose up -d` dan periksa status transaksi terakhir. Jangan gunakan `docker compose down -v` atau hapus volume.
 
-Panduan MetaMask resmi: https://support.metamask.com/start/getting-started-with-metamask/. Untuk instalasi awal dan pengaturan lanjutan, lihat [README](README.md) dan [panduan MetaMask Edge](METAMASK_EDGE_FIRST_RUN.md).
+Panduan MetaMask resmi: https://support.metamask.com/start/getting-started-with-metamask/. Untuk instalasi awal dan pengaturan lanjutan, lihat [README](README.md).
