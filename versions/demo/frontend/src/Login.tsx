@@ -1,5 +1,5 @@
-import {useState} from 'react';
-import type {FormEvent} from 'react';
+import {useId,useRef,useState} from 'react';
+import type {FormEvent,PointerEvent} from 'react';
 import {ArrowRight,ArrowUpRight,Eye,EyeOff,FileCheck,Globe,LockKeyhole,SearchCheck,Truck,UserRound} from 'lucide-react';
 import {LoginCity} from './LoginCity';
 import {DeliveryMotion} from './LoadingRoute';
@@ -13,16 +13,54 @@ const journey = [
 
 const frontParts = ['leg-left', 'leg-right', 'body'];
 
-export function Login({login,busy,error,online}:{
+function MascotEyes({active}:{active:boolean}) {
+  const clipId = useId();
+  const eyes = [
+    {x:210, y:138, path:'M192 146 Q194 131 205 126 Q219 122 225 136 Q228 146 220 148 Q206 150 192 146Z'},
+    {x:279, y:132, path:'M265 140 Q265 125 274 121 Q286 116 295 127 L299 135 Q285 136 277 143 Q269 145 265 140Z'},
+  ];
+  return <svg className="mascot-eyes" data-tracking={active} viewBox="0 0 500 500" aria-hidden="true">
+    {eyes.map(({x,y,path},index)=><g key={x}>
+      <defs><clipPath id={clipId+index}><path d={path}/></clipPath></defs>
+      <g clipPath={'url(#'+clipId+index+')'}>
+        <path d={path} fill="#fff4e6"/>
+        <g className="mascot-pupil">
+          <circle cx={x} cy={y} r="11" fill="#4a3025"/>
+          <circle cx={x} cy={y} r="8.9" fill="#160f0c"/>
+          <circle cx={x+3} cy={y-5} r="2.9" fill="#fff9ea"/>
+        </g>
+      </g>
+    </g>)}
+  </svg>;
+}
+
+export function Login({login,busy,error,online,rejectedLogins}:{
   login:(e:FormEvent<HTMLFormElement>)=>Promise<void>;
   busy:boolean;
   error:string;
   online:boolean;
+  rejectedLogins:number;
 }) {
   const [visible,setVisible] = useState(false);
   const [walk,setWalk] = useState(0);
   const [step,setStep] = useState(0);
   const current = journey[step];
+  const mascot = useRef<HTMLDivElement>(null);
+  const [tracking,setTracking] = useState(false);
+  const rejected = rejectedLogins > 0 && !!error;
+
+  function followUsername(event:PointerEvent<HTMLInputElement>) {
+    if (event.pointerType === 'touch' || busy || !mascot.current) return;
+    const bounds = mascot.current.getBoundingClientRect();
+    const x = event.clientX - (bounds.left + bounds.width * 0.49);
+    const y = event.clientY - (bounds.top + bounds.height * 0.27);
+    const distance = Math.max(Math.hypot(x,y), 1);
+    const field = event.currentTarget.getBoundingClientRect();
+    const across = (event.clientX - field.left) / Math.max(field.width,1) - 0.5;
+    mascot.current.style.setProperty('--mascot-eye-x', (x / distance * 5 + across * 4) + 'px');
+    mascot.current.style.setProperty('--mascot-eye-y', (y / distance * 5) + 'px');
+    setTracking(true);
+  }
 
   return <div className="login-page">
     <header className="login-masthead">
@@ -37,11 +75,11 @@ export function Login({login,busy,error,online}:{
           <h2 id="login-title">Masuk ke ruang kerja</h2>
           <p>Gunakan akun institusi yang terdaftar.</p>
         </div>
-        <form onSubmit={login} aria-busy={busy}>
+        <form onSubmit={e=>{setTracking(false);void login(e);}} aria-busy={busy}>
           <label htmlFor="login-user">Nama pengguna</label>
           <div className="login-input">
             <UserRound size={18} aria-hidden="true"/>
-            <input id="login-user" name="username" autoComplete="username" placeholder="Contoh: lab.sppg" required disabled={busy}/>
+            <input id="login-user" name="username" onPointerMove={followUsername} onPointerLeave={()=>setTracking(false)} autoComplete="username" placeholder="Contoh: lab.sppg" required disabled={busy}/>
           </div>
           <label htmlFor="login-password">Kata sandi</label>
           <div className="login-input password-field">
@@ -71,14 +109,18 @@ export function Login({login,busy,error,online}:{
         <div className="guide-scene login-journey-view" data-step={current.id}>
           <LoginCity replay={walk}/>
           <div className="guide-greeting">
-            <span>Permisi, nampan bergizi mau lewat!</span>
+            <span>{rejected?'Ups! Coba cek lagi, ya. Aku tunggu.':'Permisi, nampan bergizi mau lewat!'}</span>
             <button type="button" className="walk-replay" onClick={()=>setWalk(value=>value+1)}>Jalan lagi</button>
           </div>
-          <div className="hero-guide walking-character" key={walk} role="img" aria-label="Karakter membawa nampan makanan bergizi">
+          <div className="hero-guide walking-character" key={walk} ref={mascot} role="img" aria-label="Karakter membawa nampan makanan bergizi">
             <span className="character-shadow" aria-hidden="true"/>
             <img className="character-side" src="/images/mbg-guide-left.png" alt="" aria-hidden="true"/>
             <div className="character-front">
-              {frontParts.map(part=><img key={part} className={'character-part character-'+part} src="/images/mbg-guide.png" alt="" aria-hidden="true"/>)}
+              <div className={'mascot-pose'+(rejected?' mascot-rejected':'')} key={rejectedLogins}>
+                {frontParts.map(part=><img key={part} className={'character-part character-'+part} src="/images/mbg-guide.png" alt="" aria-hidden="true"/>)}
+                <MascotEyes active={tracking&&!busy}/>
+                {rejected&&<span className="mascot-sweat" aria-hidden="true"/>}
+              </div>
             </div>
           </div>
           {current.id==='proof'&&<span className="login-proof-marker" aria-hidden="true"><SearchCheck size={24}/></span>}
