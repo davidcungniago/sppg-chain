@@ -28,7 +28,7 @@ import evidenceSpec from '../../spec/evidence-v2.json';
 import QRCode from 'qrcode';
 import React,{useState,useEffect} from 'react';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
-import {LayoutDashboard,Building2,Package,Truck,ScanLine,ShieldCheck,FileCheck,SearchCheck,Wallet,ScrollText,Network,FlaskConical,Globe,LogOut,Menu,ArrowUpRight,RefreshCw,Copy,ChevronRight,AlertCircle} from 'lucide-react';
+import {LayoutDashboard,Building2,Package,Truck,ScanLine,ShieldCheck,FileCheck,SearchCheck,Wallet,ScrollText,Network,FlaskConical,Globe,LogOut,Menu,ArrowUpRight,RefreshCw,Copy,ChevronRight,ChevronDown,AlertCircle} from 'lucide-react';
 import {api,ApiError,setSession,User,Workspace,explain,download,exportCsv} from './api';
 import {identifier,fileDigest,announceConfirmed,hash,request,transact,signer,relay,sendPrepared} from './wallet';
 import {id,TypedDataEncoder} from 'ethers';
@@ -39,7 +39,7 @@ const short=(s:string)=>s?.length>22?s.slice(0,10)+'…'+s.slice(-8):s;
 const states=['Tidak ada','Tercatat','Dikonfirmasi','Ditolak','Dalam sengketa','Diselesaikan'];
 function Code({value}:{value:string}){return <span className="code" title={value}>{short(value)} <button className="copy" aria-label="Salin identitas" onClick={()=>navigator.clipboard.writeText(value)}><Copy size={12}/></button></span>;}
 function Empty({text='Belum ada data pada lingkup ini.'}:{text?:string}){return <div className="empty"><FileCheck size={24}/><p>{text}</p><small>Data muncul setelah transaksi yang berwenang dikonfirmasi.</small></div>;}
-function Table({headers,rows}:{headers:string[];rows:React.ReactNode[][]}){return rows.length?<div className="table-scroll"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>:<Empty/>;}
+function Table({headers,rows,emptyText}:{headers:string[];rows:React.ReactNode[][];emptyText?:string}){return rows.length?<div className="table-scroll"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>:<Empty text={emptyText}/>;}
 function Field({name,label,type='text',required=true,defaultValue}:{name:string;label:string;type?:string;required?:boolean;defaultValue?:string}){return <label>{label}<input list={name==='request'?'approved-workflow-requests':undefined} name={name} type={type} required={required} defaultValue={defaultValue} min={type==='number'?1:undefined}/></label>;}
 export function App(){const [user,setUser]=useState<User|null>(null),[page,setPage]=useState(location.hash.slice(1).split('?')[0]||'overview'),[menu,setMenu]=useState(false),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');const [rejectedLogins,setRejectedLogins]=useState(0);const client=useQueryClient();useEffect(()=>{let active=true;api<User>('/me').then(me=>{if(active)setUser(me);}).catch(()=>{});return()=>{active=false;};},[]);
  useEffect(()=>{const expired=()=>{setSession(null);setUser(null);client.clear();setError('Sesi telah berakhir. Silakan masuk kembali.');};const change=()=>setPage(location.hash.slice(1).split('?')[0]||'overview');const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenu(false);document.querySelector<HTMLButtonElement>('[aria-label="Buka navigasi"]')?.focus();}};window.addEventListener('keydown',escape);window.addEventListener('session-expired',expired);window.addEventListener('hashchange',change);return()=>{window.removeEventListener('session-expired',expired);window.removeEventListener('hashchange',change);window.removeEventListener('keydown',escape);};},[client]);
@@ -71,7 +71,7 @@ function Pages({page,user,w,act:run,busy,progress}:{page:string;user:User;w:Work
  const names=useResourceNames();const named=(kind:'procurement'|'distribution'|'school',id:string)=>resourceName(names.data?.names,kind,id)||('Nama belum tersedia ('+short(id)+')');const mutable=user.role==='SPPG';const fields=(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();return Object.fromEntries(new FormData(e.currentTarget)) as Record<string,string>;};
  const execute=(c:string,m:string,args:unknown[])=>transact(user,c,m,args,progress);
  if(page==='overview')return <RoleOverview user={user} w={w}/>;
- if(page==='registration')return <><Governance user={user} busy={busy} act={act} progress={progress}/><section><h2>Registrasi institusional</h2><p>Ajukan registrasi, periksa institusi yang dapat menyetujui di Pusat Persetujuan, lalu jalankan aktivasi setelah jumlah minimum terpenuhi.</p>{mutable&&<form onSubmit={e=>{const f=fields(e);act(()=>request(user,'InstitutionRegistry','REGISTER',identifier(f.entity),hash(['bytes32','uint8'],[identifier(f.entity),Number(f.kind)]),progress));}}><div className="form-grid"><Field name="entity" label="Identitas lembaga"/><label>Jenis registrasi<select name="kind"><option value="1">SPPG</option><option value="2">Vendor</option><option value="3">Sekolah</option></select></label></div><button disabled={busy}>Ajukan persetujuan registrasi</button></form>}</section><section><h2>Entitas terdaftar</h2><Table headers={['Identitas','Jenis','Status']} rows={w.entities.map(e=>[e.kind===1?<ResourceName key={e.id} kind="sppg" id={e.id} canEdit={mutable&&e.id.toLowerCase()===user.scope?.toLowerCase()}/>:e.kind===2&&['SPPG','VENDOR','AUDITOR','INVESTIGATOR'].includes(user.role)?<VendorNames id={e.id} canEdit={mutable}/>:e.kind===3&&['SPPG','SCHOOL','AUDITOR','INVESTIGATOR','RESEARCH'].includes(user.role)?<ResourceName kind="school" id={e.id} canEdit={mutable}/>:<div><strong>{['Entitas','SPPG','Vendor','Sekolah'][e.kind]||'Entitas'}</strong><div><Code value={e.id}/></div></div>,['','SPPG','Vendor','Sekolah'][e.kind],<span className={e.active?'status good':'status warning'}>{e.active?'Aktif':'Nonaktif'}</span>])}/></section>{mutable&&<section><h2>Eksekusi setelah disetujui</h2><form onSubmit={e=>{const f=fields(e);act(async()=>{const entityId=identifier(f.entity);await execute('InstitutionRegistry','activateEntity',[entityId,Number(f.kind),f.request]);const name=f.entity.trim();if(['1','2','3'].includes(f.kind)&&name&&!/^0x[0-9a-fA-F]{64}$/.test(name)){try{const endpoint=f.kind==='2'?'/ui/vendor-names/'+entityId:'/ui/resource-names/'+(f.kind==='1'?'sppg':'school')+'/'+entityId;await api(endpoint,{name:f.kind==='1'?f.entity:name},{method:'PUT'});}catch(error){if(!(error instanceof ApiError&&['VENDOR_NAME_CONFLICT','RESOURCE_NAME_CONFLICT'].includes(error.code)))progress('Registrasi berhasil, tetapi nama tampilan belum tersimpan. Periksa daftar entitas sebelum mencoba lagi.');}}});}}><div className="form-grid"><Field name="entity" label="Identitas entitas"/><label>Jenis<select name="kind"><option value="1">SPPG</option><option value="2">Vendor</option><option value="3">Sekolah</option></select></label><Field name="request" label="ID request yang disetujui"/></div><ApprovalPicker w={w} user={user} busy={busy} contract="InstitutionRegistry" action="REGISTER" resolve={f=>({subject:identifier(f.entity),payload:hash(['bytes32','uint8'],[identifier(f.entity),Number(f.kind)])})}/><button disabled={busy}>Eksekusi registrasi</button></form></section>}</>;
+ if(page==='registration')return <><Governance user={user} busy={busy} act={act} progress={progress}/><section><h2>Registrasi institusional</h2><p>Ajukan registrasi, periksa institusi yang dapat menyetujui di Pusat Persetujuan, lalu jalankan aktivasi setelah jumlah minimum terpenuhi.</p>{mutable&&<form onSubmit={e=>{const f=fields(e);act(()=>request(user,'InstitutionRegistry','REGISTER',identifier(f.entity),hash(['bytes32','uint8'],[identifier(f.entity),Number(f.kind)]),progress));}}><div className="form-grid"><Field name="entity" label="Identitas lembaga"/><label>Jenis registrasi<select name="kind"><option value="1">SPPG</option><option value="2">Vendor</option><option value="3">Sekolah</option></select></label></div><button disabled={busy}>Ajukan persetujuan registrasi</button></form>}</section><RegisteredEntities entities={w.entities}/>{mutable&&<section><h2>Eksekusi setelah disetujui</h2><form onSubmit={e=>{const f=fields(e);act(async()=>{const entityId=identifier(f.entity);await execute('InstitutionRegistry','activateEntity',[entityId,Number(f.kind),f.request]);const name=f.entity.trim();if(['1','2','3'].includes(f.kind)&&name&&!/^0x[0-9a-fA-F]{64}$/.test(name)){try{const endpoint=f.kind==='2'?'/ui/vendor-names/'+entityId:'/ui/resource-names/'+(f.kind==='1'?'sppg':'school')+'/'+entityId;await api(endpoint,{name:f.kind==='1'?f.entity:name},{method:'PUT'});}catch(error){if(!(error instanceof ApiError&&['VENDOR_NAME_CONFLICT','RESOURCE_NAME_CONFLICT'].includes(error.code)))progress('Registrasi berhasil, tetapi nama tampilan belum tersimpan. Periksa daftar entitas sebelum mencoba lagi.');}}});}}><div className="form-grid"><Field name="entity" label="Identitas entitas"/><label>Jenis<select name="kind"><option value="1">SPPG</option><option value="2">Vendor</option><option value="3">Sekolah</option></select></label><Field name="request" label="ID request yang disetujui"/></div><ApprovalPicker w={w} user={user} busy={busy} contract="InstitutionRegistry" action="REGISTER" resolve={f=>({subject:identifier(f.entity),payload:hash(['bytes32','uint8'],[identifier(f.entity),Number(f.kind)])})}/><button disabled={busy}>Eksekusi registrasi</button></form></section>}</>;
  if(page==='proposals')return <Proposals user={user} w={w} act={act} busy={busy} progress={progress}/>;
  if(page==='procurement')return <><section><div className="section-heading"><h2>Daftar pengadaan</h2>{w.budget&&<span className="status">Anggaran / reservasi / terpakai: {w.budget.join(' / ')} unit simulasi</span>}</div><Table headers={['Pengadaan','Vendor','Jumlah','Harga simulasi','Dialokasikan']} rows={w.procurements.map(p=>[<ResourceName kind="procurement" id={p.id} canEdit={mutable}/>,<VendorNames id={p.vendor} canEdit={mutable}/>,p.quantity,p.unitPrice,p.allocated])}/></section>{mutable&&<section><h2>Pengadaan baru</h2><p>Saat eksekusi, isi identitas, vendor, jumlah, harga, dan referensi dokumen sama persis seperti saat diajukan. Perbedaan huruf besar, spasi, atau baris baru pada teks membuat persetujuan tidak cocok.</p><form onSubmit={e=>{const f=fields(e),p=identifier(f.procurement),digest=identifier(f.digest),payload=hash(['bytes32','bytes32','bytes32','uint256','uint256','bytes32','uint64'],[p,user.scope,f.vendor,f.quantity,f.price,digest,1]);act(async()=>{if(!f.request)return request(user,'EvidenceAnchoring','PROCUREMENT',p,payload,progress);await execute('EvidenceAnchoring','createProcurement',[p,user.scope,f.vendor,f.quantity,f.price,digest,f.request]);const name=f.procurement.trim();if(name&&!/^0x[0-9a-fA-F]{64}$/.test(name)){try{await api('/ui/resource-names/procurement/'+p,{name},{method:'PUT'});}catch(error){if(!(error instanceof ApiError&&error.code==='RESOURCE_NAME_CONFLICT'))progress('Pengadaan tercatat, tetapi nama tampilan belum tersimpan. Beri nama melalui daftar pengadaan.');}}});}}><div className="form-grid"><Field name="procurement" label="Identitas pengadaan"/><VendorSelect vendors={w.entities.filter(e=>e.kind===2)}/><Field name="quantity" label="Jumlah" type="number"/><Field name="price" label="Harga / unit simulasi" type="number"/><label>Referensi dokumen pengadaan<input name="digest" required placeholder="Contoh: surat-pengadaan-001"/><small>Masukkan nomor atau keterangan dokumen. Aplikasi membuat sidik jari digital dari teks ini; gunakan nilai yang sama saat eksekusi.</small></label><Field name="request" label="ID persetujuan (kosong untuk mengajukan)" required={false}/></div><ApprovalPicker w={w} user={user} busy={busy} contract="EvidenceAnchoring" action="PROCUREMENT" resolve={f=>({subject:identifier(f.procurement),payload:hash(['bytes32','bytes32','bytes32','uint256','uint256','bytes32','uint64'],[identifier(f.procurement),user.scope,f.vendor,f.quantity,f.price,identifier(f.digest),1])})}/>{formAlert}<button disabled={busy}>Ajukan / eksekusi pengadaan</button></form></section>}</>;
  if(page==='distribution')return <><Disputes user={user} w={w} act={act} busy={busy} progress={progress} error={formAlert}/><section><h2>Jejak distribusi</h2><Table headers={['Distribusi','Pengadaan','Sekolah','Jumlah','Status']} rows={w.distributions.map(d=>[<ResourceName kind="distribution" id={d.id} canEdit={mutable}/>,<ResourceName kind="procurement" id={d.procurementId} canEdit={mutable}/>,<ResourceName kind="school" id={d.schoolId} canEdit={mutable}/>,d.quantity,<span className={'status '+(d.state===4?'danger':'')}>{states[d.state]}</span>])}/></section>{mutable&&<section><h2>Catat pengiriman</h2><form onSubmit={e=>{const f=fields(e);act(async()=>{
@@ -118,6 +118,103 @@ function Audit({filter,setFilter}:{filter:string;setFilter:(s:string)=>void}){co
 function NetworkPage(){const q=useQuery({queryKey:['network'],queryFn:()=>api('/network/validators'),refetchInterval:15000});return <><section><div className="section-heading"><h2>Empat institusi. Satu ledger.</h2><span className="status">QBFT · permissioned</span></div>{q.isPending?<LoadingRoute label="Menghubungkan jaringan…"/>:q.isError?<div className="error">{explain(q.error)}</div>:<><div className="topology" aria-label="Topologi empat validator"><div className="ledger"><Network size={25}/><strong>Ledger bersama</strong><small>{q.data.consistent?'Hash blok konsisten':'Konsistensi belum terverifikasi'}</small></div>{q.data.validators.map((v:any)=><div className={'node '+(v.available?'online':'offline')} key={v.institution}><span className="dot"/><strong>{v.institution}</strong><small>{v.available?'RPC tersedia':'Tidak tersedia'}</small><span>{v.height?'#'+v.height:'—'}</span></div>)}</div><Table headers={['Institusi','RPC','Block','Chain','Latensi RPC']} rows={q.data.validators.map((v:any)=>[v.institution,v.available?'Tersedia':'Tidak tersedia',v.height??'—',v.chainId??'—',v.latencyNs?(Number(v.latencyNs)/1e6).toFixed(1)+' ms':'—'])}/><details><summary>Keanggotaan validator & hash blok pembanding</summary><pre>{JSON.stringify(q.data,null,2)}</pre></details></>}<p className="muted">Node offline tidak otomatis menunjukkan perilaku Byzantine atau kegagalan konsensus. Pembaruan {q.dataUpdatedAt?new Date(q.dataUpdatedAt).toLocaleTimeString('id-ID'):'—'}.</p></section></>;}
 function Research({act}:{act:(f:()=>Promise<unknown>)=>Promise<void>}){const q=useQuery({queryKey:['research'],queryFn:()=>api('/research/export')});return <><ResearchArchive/><ResearchFacts/><section><p className="eyebrow">DIAGNOSTIK INTEGRASI · BUKAN BENCHMARK UTAMA</p><h2>Laboratorium evidence anchoring</h2><p>Individual dan Merkle batching memvalidasi record dengan aturan bisnis yang sama. Jumlah transaksi tidak sama dengan throughput record.</p><div className="comparison"><div><strong>Individual</strong><p>Satu record tervalidasi per transaksi.</p></div><div><strong>Merkle batching</strong><p>1–30 record; validasi total tetap linear.</p></div></div><form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);act(()=>api('/research/experiments',{datasetId:f.get('dataset'),scope:f.get('scope'),metadata:{diagnostic:true}}));}}><div className="form-grid"><Field name="dataset" label="Identitas dataset"/><label>Lingkup pengukuran<select name="scope"><option value="anchoring-only">Anchoring saja</option><option value="business-workflow">Workflow lengkap</option></select></label></div><button>Catat metadata eksperimen</button></form><small>Tidak menjalankan eksperimen otomatis. Ukuran batch/waktu tunggu dikelola konfigurasi backend.</small></section><section><div className="section-heading"><h2>Observasi yang tersedia</h2><div className="row-actions"><button className="secondary" disabled={!q.data} onClick={()=>download('sppg-diagnostics.json',q.data)}>Ekspor JSON</button><button className="secondary" disabled={!q.data} onClick={()=>act(()=>exportCsv())}>Ekspor CSV</button></div></div>{q.isPending?<LoadingRoute label="Memuat data penelitian…"/>:q.isError?<p className="error">{explain(q.error)}</p>:<><GasChart rows={q.data.observations}/><ResearchMeasurements observations={q.data.observations} experiments={q.data.experiments||[]}/><Table headers={['Waktu','Lingkup','Strategi','Gas','Status']} rows={q.data.observations.slice(-30).reverse().map((o:any)=>[new Date(o.created_at).toLocaleString('id-ID'),o.metrics.scope||'—',o.metrics.strategy||'—',o.metrics.gasUsed||'Tidak diukur',o.metrics.status||'Metadata'])}/><details><summary>Metadata eksperimen & observasi lengkap</summary><pre>{JSON.stringify(q.data,null,2)}</pre></details></>}</section></>;}
 
-function Governance({user,busy,act,progress}:{user:User;busy:boolean;act:(f:()=>Promise<unknown>)=>Promise<void>;progress:(s:string)=>void}){if(user.role!=='SPPG')return null;return <details className="governance"><summary>Konfigurasi scope dan anggaran simulasi ? memerlukan persetujuan institusi</summary><section><h2>Scope akun aplikasi</h2><form onSubmit={e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.currentTarget)) as Record<string,string>;act(async()=>{const scope=identifier(f.scope),roles=f.role==='school'?16:70,subject='0x'+f.account.slice(2).padStart(64,'0'),payload=hash(['address','uint8','bytes32','uint256','bool'],[f.account,0,scope,roles,true]);if(f.request){await transact(user,'InstitutionRegistry','configureAccount',[f.account,0,scope,roles,true,f.request],progress);await api('/wallet/refresh',{});}else await request(user,'InstitutionRegistry','GOVERN',subject,payload,progress);});}}><div className="form-grid"><Field name="account" label="Alamat akun aplikasi"/><Field name="scope" label="Scope resource baru"/><label>Role<select name="role"><option value="operator">Operator SPPG</option><option value="school">Sekolah</option></select></label><Field name="request" label="ID approval konfigurasi (opsional)" required={false}/></div><button disabled={busy}>Ajukan / eksekusi scope</button></form></section><section><h2>Alokasi anggaran simulasi</h2><form onSubmit={e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.currentTarget)) as Record<string,string>;act(()=>f.request?transact(user,'EvidenceAnchoring','allocateBudget',[identifier(f.sppg),f.amount,f.request],progress):request(user,'EvidenceAnchoring','BUDGET',identifier(f.sppg),hash(['bytes32','uint256'],[identifier(f.sppg),f.amount]),progress));}}><div className="form-grid"><Field name="sppg" label="Identitas SPPG untuk anggaran"/><Field name="amount" label="Jumlah unit simulasi" type="number"/><Field name="request" label="ID approval anggaran (opsional)" required={false}/></div><button disabled={busy}>Ajukan / alokasikan anggaran</button></form></section></details>;}
+const entityCategories = [
+ {value:1,label:'SPPG'},
+ {value:2,label:'Vendor'},
+ {value:3,label:'Sekolah'},
+];
+
+function RegisteredEntities({entities}:{entities:Workspace['entities']}){
+ const [category,setCategory]=useState(0);
+ const visible=category?entities.filter(entity=>entity.kind===category):entities;
+
+ return <section>
+  <div className="section-heading">
+   <h2>Entitas terdaftar</h2>
+   <label className="entity-category-filter">Jenis entitas
+    <select value={category} onChange={event=>setCategory(Number(event.target.value))}>
+     <option value={0}>Semua jenis</option>
+     {entityCategories.map(({value,label})=><option key={value} value={value}>{label}</option>)}
+    </select>
+   </label>
+  </div>
+  <Table headers={['Identitas','Jenis','Status']} emptyText="Belum ada entitas untuk jenis ini." rows={visible.map(entity=>{
+   const {id,kind,active,canEditName}=entity;
+   const identity=kind===2
+    ? <VendorNames key={id} id={id} canEdit={!!canEditName}/>
+    : kind===1||kind===3
+     ? <ResourceName key={id} kind={kind===1?'sppg':'school'} id={id} canEdit={!!canEditName} showReference/>
+     : <Code value={id}/>;
+   return [identity,entityCategories.find(item=>item.value===kind)?.label??'Entitas',
+    <span className={active?'status good':'status warning'}>{active?'Aktif':'Nonaktif'}</span>];
+  })}/>
+ </section>;
+}
+
+function Governance({user,busy,act,progress}:{
+ user:User;
+ busy:boolean;
+ act:(f:()=>Promise<unknown>)=>Promise<void>;
+ progress:(s:string)=>void;
+}){
+ if(user.role!=='SPPG')return null;
+
+ function configureScope(event:React.FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  const form=Object.fromEntries(new FormData(event.currentTarget)) as Record<string,string>;
+  const scope=identifier(form.scope);
+  const roles=form.role==='school'?16:70;
+  const subject='0x'+form.account.slice(2).padStart(64,'0');
+  const payload=hash(['address','uint8','bytes32','uint256','bool'],[form.account,0,scope,roles,true]);
+  act(async()=>{
+   if(!form.request)return request(user,'InstitutionRegistry','GOVERN',subject,payload,progress);
+   await transact(user,'InstitutionRegistry','configureAccount',[form.account,0,scope,roles,true,form.request],progress);
+   await api('/wallet/refresh',{});
+  });
+ }
+
+ function allocateBudget(event:React.FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  const form=Object.fromEntries(new FormData(event.currentTarget)) as Record<string,string>;
+  const sppg=identifier(form.sppg);
+  act(()=>form.request
+   ? transact(user,'EvidenceAnchoring','allocateBudget',[sppg,form.amount,form.request],progress)
+   : request(user,'EvidenceAnchoring','BUDGET',sppg,hash(['bytes32','uint256'],[sppg,form.amount]),progress));
+ }
+
+ return <details className="dispute-panel governance-panel">
+  <summary>
+   <span className="dispute-icon" aria-hidden="true"><ShieldCheck size={22}/></span>
+   <span><strong>Lingkup akses &amp; anggaran</strong><small>Pengaturan lanjutan yang memerlukan persetujuan institusi.</small></span>
+   <ChevronDown className="dispute-chevron" size={19} aria-hidden="true"/>
+  </summary>
+  <div className="dispute-body">
+   <section aria-labelledby="account-scope-title">
+    <h2 id="account-scope-title">Scope akun aplikasi</h2>
+    <p>Tentukan SPPG atau sekolah yang boleh dilayani oleh wallet akun ini.</p>
+    <form onSubmit={configureScope}>
+     <label>Alamat wallet akun<input name="account" required placeholder="0x?"/></label>
+     <label>Peran akun<select name="role"><option value="operator">Operator SPPG</option><option value="school">Petugas sekolah</option></select></label>
+     <label>SPPG atau sekolah tujuan
+      <input name="scope" required aria-describedby="account-scope-help"/>
+      <small id="account-scope-help">Salin ID dari detail entitas terdaftar. Pilih SPPG untuk operator atau sekolah untuk petugas sekolah.</small>
+     </label>
+     <label>ID persetujuan konfigurasi<input list="approved-workflow-requests" name="request"/><small>Kosongkan untuk mengajukan. Isi setelah permintaan disetujui.</small></label>
+     <button disabled={busy}>Ajukan / terapkan lingkup akses</button>
+    </form>
+   </section>
+   <section aria-labelledby="budget-allocation-title">
+    <h2 id="budget-allocation-title">Alokasi anggaran simulasi</h2>
+    <p>Tetapkan anggaran simulasi untuk SPPG yang dipilih.</p>
+    <form onSubmit={allocateBudget}>
+     <Field name="sppg" label="Identitas SPPG untuk anggaran"/>
+     <Field name="amount" label="Jumlah unit simulasi" type="number"/>
+     <label>ID persetujuan anggaran<input list="approved-workflow-requests" name="request"/><small>Kosongkan untuk mengajukan. Isi setelah permintaan disetujui.</small></label>
+     <button disabled={busy}>Ajukan / alokasikan anggaran</button>
+    </form>
+   </section>
+  </div>
+ </details>;
+}
 
 function GasChart({rows}:{rows:any[]}){const points=rows.filter(o=>o.metrics.scope==='anchoring-only'&&o.metrics.gasUsed&&o.metrics.acceptedRecords>0).slice(-12);if(!points.length)return <Empty text="Belum ada observasi gas anchoring yang lengkap."/>;const max=Math.max(...points.map(p=>Number(p.metrics.gasUsed)/p.metrics.acceptedRecords));return <figure className="gas-chart"><figcaption>Gas per accepted record ? diagnostik integrasi, bukan hasil komparatif terkontrol</figcaption>{points.map(p=>{const value=Number(p.metrics.gasUsed)/p.metrics.acceptedRecords;return <div key={p.id}><span>{p.metrics.strategy||'Anchoring'}</span><meter value={value} max={max} min={0} aria-label={String(value)+' gas per record'}/><strong>{Math.round(value).toLocaleString('id-ID')}</strong></div>;})}</figure>;}

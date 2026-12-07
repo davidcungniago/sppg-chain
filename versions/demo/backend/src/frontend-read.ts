@@ -12,7 +12,18 @@ export function frontendRead(app:FastifyInstance,db:Pool,chain:ChainService,auth
   const privileged=['AUDITOR','RESEARCH','INVESTIGATOR'].includes(u.role),approver=['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'].includes(u.role);
   const events=(await db.query("SELECT * FROM blockchain_events WHERE event_name IN ('EntityChanged','ProcurementRecorded','DistributionRecorded','Requested') ORDER BY block_number DESC,log_index DESC LIMIT 3000")).rows;
   const entities=[],procurements=[],distributions=[],requests=[];
-  for(const id of [...new Set(events.filter(e=>e.event_name==='EntityChanged').map(e=>e.payload[0]))] as string[]){const r=await chain.registry.entities(id);if(r.active)entities.push({id,kind:Number(r.kind),active:r.active});}
+  for(const id of [...new Set(events.filter(e=>e.event_name==='EntityChanged').map(e=>e.payload[0]))] as string[]){
+   const entity=await chain.registry.entities(id);
+   if(!entity.active)continue;
+   const kind=Number(entity.kind);
+   let canEditName=u.role==='SPPG'&&!!u.account;
+   if(canEditName&&kind===1&&id.toLowerCase()!==u.scope?.toLowerCase()){
+    const requestId=await chain.registry.registrationRequests(id);
+    const registration=await chain.workflow.requests(requestId);
+    canEditName=registration.proposer.toLowerCase()===u.account.toLowerCase();
+   }
+   entities.push({id,kind,active:entity.active,canEditName});
+  }
   const pids=[...new Set(events.filter(e=>e.event_name==='ProcurementRecorded').map(e=>e.payload[0]))] as string[];
   const pm=new Map<string,any>();for(const id of pids){const p=await chain.core.procurements(id);pm.set(id,p);if(privileged||approver||u.role==='SPPG'&&p.sppg===u.scope||u.role==='VENDOR'&&p.vendor===u.scope)procurements.push({id,...Object.fromEntries(['sppg','vendor','quantity','unitPrice','allocated','version','documentDigest'].map(k=>[k,String(p[k])]))});}
   for(const id of [...new Set(events.filter(e=>e.event_name==='DistributionRecorded').map(e=>e.payload[0]))] as string[]){const d=await chain.core.distributions(id),p=pm.get(d.procurementId);if(privileged||approver||u.role==='SCHOOL'&&d.schoolId===u.scope||u.role==='SPPG'&&p?.sppg===u.scope||u.role==='VENDOR'&&p?.vendor===u.scope){const eid=await chain.core.distributionEvidence(id),a=eid!=='0x'+'00'.repeat(32)?await chain.core.anchoredRecords(eid):null;distributions.push({id,procurementId:d.procurementId,schoolId:d.schoolId,quantity:String(d.quantity),digest:d.evidenceDigest,revision:String(d.revision),state:Number(d.state),evidenceId:eid,anchoringMethod:a?Number(a.method):0,authorized:await chain.contracts.PaymentAuthorization.authorized(id),settled:await chain.contracts.PaymentAuthorization.settled(id)});}}

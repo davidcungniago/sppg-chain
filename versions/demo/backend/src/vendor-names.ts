@@ -3,7 +3,7 @@ import {Pool} from 'pg';
 import {ChainService,fail} from './chain';
 export function vendorNames(app:FastifyInstance,db:Pool,chain:ChainService,auth:any){
  app.get('/ui/vendor-names',{preHandler:auth},async(req:any)=>{
-  if(!['SPPG','VENDOR','AUDITOR','INVESTIGATOR'].includes(req.user.role))fail('ROLE_FORBIDDEN',403);
+  if(!['SPPG','VENDOR','AUDITOR','INVESTIGATOR','BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'].includes(req.user.role))fail('ROLE_FORBIDDEN',403);
   const result=await db.query('SELECT vendor_id,name,updated_at FROM vendor_names WHERE $1::boolean OR vendor_id=lower($2) ORDER BY vendor_id',[req.user.role!=='VENDOR',req.user.scope||'']);
   return {names:result.rows,authority:'off-chain application metadata'};
  });

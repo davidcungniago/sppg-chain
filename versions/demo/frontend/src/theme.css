@@ -162,3 +162,16 @@ main#content .batch-dialog { width:min(100%,410px); padding:28px; border:1px sol
 .verification-results button.secondary { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; flex-wrap:wrap; }
 .verification-results button[aria-pressed=true] { border-color:#985031; background:#ead7b7; }
 .verification-results button small { margin:0; font-family:monospace; }
+
+/* Registration settings share the warm palette used by the disclosure panels. */
+.governance-panel > summary:hover { background: #e8d2af; }
+.governance-panel .dispute-body h2 { margin-bottom: 8px; }
+.governance-panel .dispute-body p { margin: 0 0 16px; font-size: 13px; color: #664f39; }
+.governance-panel .dispute-body label small { display: block; margin-top: 5px; color: #664f39; }
+.governance-panel select { color-scheme: light; }
+.governance-panel select option { background: #f5e6cc; color: #3d2e21; }
+
+.entity-category-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+main#content .entity-category-filter select { width: auto; min-width: 135px; }
+.entity-reference code { font-size: 11px; color: #664f39; }
+.entity-reference .resource-actions { margin-top: 6px; }
