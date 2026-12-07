@@ -1,8 +1,8 @@
 export interface User{id:string;role:string;scope:string|null;institution:number|null;account:string|null;}
 export interface DistributionView{id:string;procurementId:string;schoolId:string;quantity:string;digest:string;revision:string;state:number;evidenceId:string;anchoringMethod:number;authorized:boolean;settled:boolean;}
-export interface ApprovalView{id:string;target:string;proposer:string;action:string;subject:string;payload:string;version:string;expiry:number;required:number;voted:number;state:number;approved:boolean;}
+export interface ApprovalView{id:string;target:string;proposer:string;action:string;subject:string;payload:string;version:string;expiry:number;required:number;voted:number;state:number;approved:boolean;minimumApprovals?:number;rejected?:number;}
 export interface EvidenceView{id:string;distribution_id:string;record:Record<string,string>;status:string;queue_status:string|null;}
-export interface Workspace{entities:{id:string;kind:number;active:boolean}[];procurements:Record<string,string>[];distributions:DistributionView[];requests:ApprovalView[];evidence:EvidenceView[];budget:string[]|null;asOf:string;institutions:{id:number;name:string}[];truncated:boolean;scope:string;authority:string;}
+export interface Workspace{entities:{id:string;kind:number;active:boolean;canEditName?:boolean}[];procurements:Record<string,string>[];distributions:DistributionView[];requests:ApprovalView[];evidence:EvidenceView[];budget:string[]|null;asOf:string;institutions:{id:number;name:string}[];truncated:boolean;scope:string;authority:string;}
 let session:string|null=null;
 let sessionVersion=0;
 export const setSession=(token:string|null)=>{session=token;sessionVersion++;};

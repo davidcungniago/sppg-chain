@@ -6,10 +6,10 @@ SPPG-Chain adalah prototipe akademik untuk menelusuri dan mengaudit distribusi M
 
 - Pilih **Transparansi publik** di halaman awal untuk melihat ringkasan agregat tanpa akun. Pengguna institusi mengisi **Nama pengguna** dan **Kata sandi**, lalu memilih **Masuk**.
 - Menu ruang kerja mengikuti peran dan lingkup akun. Operator SPPG mengelola pengajuan dan distribusi, institusi meninjau pengajuan di **Pusat persetujuan**, dan sekolah menandatangani penerimaan melalui **Penerimaan & QR**.
-- **Wallet transaksi** digunakan untuk menyiapkan jaringan MetaMask dan memeriksa kecocokan akun. Registrasi dan proposal pada deployment demo terbaru memerlukan persetujuan minimal tiga dari empat institusi, yaitu BGN, Pemda, Inspektorat, dan Kemendikdasmen.
+- **Wallet transaksi** digunakan untuk menyiapkan jaringan MetaMask dan memeriksa kecocokan akun. Semua jenis pengajuan pada deployment equal-vote memerlukan persetujuan minimal tiga dari empat institusi, yaitu BGN, Pemda, Inspektorat, dan Kemendikdasmen.
 - Auditor dapat menelusuri **Jejak audit**, memeriksa bukti dan melihat kondisi jaringan. Akun peneliti dapat membuka arsip eksperimen di **Laboratorium riset**.
 
-[Akun dan peran](#akun-dan-peran) · [MetaMask](#memasang-metamask-di-microsoft-edge) · [Panduan fitur](#panduan-fitur) · [Persiapan presentasi](#persiapan-presentasi) · [Verifikasi dan reproduksi](#verifikasi-dan-reproduksi)
+[Panduan langkah demi langkah](PANDUAN_PENGGUNA_LENGKAP.md) ? [Akun dan peran](#akun-dan-peran) · [MetaMask](#memasang-metamask-di-microsoft-edge) · [Panduan fitur](#panduan-fitur) · [Persiapan presentasi](#persiapan-presentasi) · [Verifikasi dan reproduksi](#verifikasi-dan-reproduksi)
 
 ## Menjalankan demo lokal
 
@@ -90,7 +90,7 @@ Proposal yang sudah disetujui tidak otomatis membuat pengadaan atau mencairkan a
 | Scope | Lembaga/resource yang boleh dikelola akun. Punya peran sama belum tentu punya scope sama. |
 | Settlement | Penyelesaian pembukuan simulasi setelah pembayaran diotorisasi. Bukan transfer bank. |
 
-Pada deployment demo terbaru, registrasi dan proposal dapat dijalankan setelah tiga institusi berbeda dari BGN, Pemda, Inspektorat, dan Kemendikdasmen memberi persetujuan. Deployment lama dapat memiliki kebijakan berbeda. **Pusat persetujuan** menampilkan daftar institusi dan jumlah minimum. Secara terpisah, empat validator menjalankan konsensus QBFT dan observer membaca ledger tanpa voting.
+Pada deployment equal-vote, setiap jenis pengajuan dapat dijalankan setelah tiga institusi berbeda dari BGN, Pemda, Inspektorat, dan Kemendikdasmen memberi persetujuan. Satu penolakan tetap membuka kesempatan bagi tiga institusi lain untuk menyetujui; dua penolakan menutup pengajuan. Deployment lama dapat memiliki kebijakan berbeda. **Pusat persetujuan** menampilkan daftar institusi dan jumlah minimum. Secara terpisah, empat validator menjalankan konsensus QBFT dan observer membaca ledger tanpa voting.
 
 ## Akun dan peran
 
