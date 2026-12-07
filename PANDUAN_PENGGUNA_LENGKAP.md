@@ -2,8 +2,6 @@
 
 Panduan langkah demi langkah untuk operator SPPG, pemberi persetujuan institusi, sekolah, auditor, investigator, peneliti, dan pengunjung publik.
 
-**Versi panduan:** 8 Desember 2026. Nama tombol mengikuti source versi demonstrasi saat panduan disusun. Panduan ini menjelaskan cara penggunaan; bukan laporan bahwa transaksi baru telah dijalankan.
-
 SPPG-Chain merupakan prototipe akademik menggunakan data dan pembukuan simulasi. Tidak ada transfer uang pemerintah atau kebutuhan membeli cryptocurrency. Gunakan dokumen sintetis tanpa identitas siswa. Hasil penelitian historis dan versi demonstrasi adalah dua lingkungan yang berbeda; panduan ini memakai versi demonstrasi.
 
 
