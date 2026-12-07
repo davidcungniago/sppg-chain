@@ -1,0 +1,91 @@
+.success-dialog.transaction-success {
+  width: min(520px, calc(100vw - 28px));
+  padding: 0;
+  border-color: #b69a73;
+  background: #faf0db;
+  box-shadow: 0 20px 64px #1b2e2959;
+}
+.success-dialog.transaction-success::backdrop { background: #241f1c80; }
+.transaction-success-banner {
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  padding:24px;
+  background:
+    radial-gradient(ellipse at 95% 100%, #8d8247aa, transparent 60%),
+    repeating-linear-gradient(125deg, transparent 0 22px, #ffe9bc1c 23px 24px, transparent 25px 38px),
+    #274838;
+  border-bottom:3px solid #c19352;
+  color:#fff2d5;
+}
+.transaction-success-banner h2 { color:inherit; margin:12px 0 0; max-width:26ch; line-height:1.18; position:relative; }
+.transaction-success-banner .dialog-close { color:#fff2d5; z-index:2; }
+.transaction-success-banner .success-seal {
+  width:56px; height:56px; border:1px solid #dabb77; border-radius:16px;
+  color:#263e30; background:#ebd29a; box-shadow:0 4px 0 #172c2873;
+}
+.transaction-success-sparkles {
+  position:absolute; right:28px; bottom:11px; z-index:-1; color:#f1ce82; opacity:.56;
+}
+.transaction-success-body { padding:19px 24px 24px; }
+.transaction-success-body p { margin:0; }
+.transaction-success .success-block {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:#e9ebd4; color:#2d4c3b; border:1px solid #c3c9a0;
+}
+.transaction-success .success-block span { display:inline-flex; align-items:center; gap:7px; }
+.transaction-success .section-actions button:last-child { background:#305648; border-color:#305648; color:#fff4dd; }
+
+.transaction-loading-overlay {
+  position:fixed; inset:0; z-index:160;
+  display:grid; place-items:center; padding:14px;
+  background:#241f1c66;
+  pointer-events:none;
+}
+.transaction-loading-card {
+  width:min(400px,100%);
+  padding:14px 14px 22px;
+  border:1px solid #c5a77d; border-radius:19px;
+  background:#faf0db; color:#362e24; text-align:center;
+  box-shadow:0 14px 44px #241b254d;
+}
+.transaction-loading-card strong { display:block; margin:14px 0 4px; font-size:19px; line-height:1.25; }
+.transaction-loading-card p { margin:0; padding:0 8px; font-size:13px; line-height:1.5; }
+
+.transaction-truck-scene {
+  position:relative; overflow:hidden; isolation:isolate; height:106px; border-radius:12px;
+  background:
+    radial-gradient(circle at 79% 24%, #ffe9a1 0 13px, #f4df9a70 14px 21px, transparent 22px),
+    radial-gradient(ellipse at 70% 94%,#969f69 0 53%,transparent 54%),
+    radial-gradient(ellipse at 10% 85%,#a9aa72 0 45%,transparent 46%),
+    #ecdfb4;
+}
+.transaction-road { position:absolute; inset:auto 0 0; height:31px; background:#625548; border-top:2px solid #7f715c; }
+.transaction-road::after {
+  content:""; position:absolute; inset:13px 0 auto; height:3px;
+  background:repeating-linear-gradient(90deg,#efe2b6 0 15px,transparent 15px 30px);
+  background-size:30px 100%;
+}
+.transaction-truck {
+  position:absolute; z-index:1; left:31%; bottom:16px; display:grid; place-items:center;
+  width:64px; height:59px; border-radius:13px;
+  color:#273f33; background:#f8d793; border:1px solid #5d674d;
+  box-shadow:0 4px 0 #3b493a50;
+}
+.transaction-arrival {
+  position:absolute; right:14%; bottom:33px; display:grid; place-items:center;
+  width:33px; height:33px; border-radius:50%; color:#ffebba; background:#355442;
+}
+.transaction-truck-scene[data-phase="wallet"] .transaction-arrival { opacity:.65; }
+@media (prefers-reduced-motion:no-preference) {
+  .transaction-road::after { animation:transaction-road-roll .65s linear infinite; }
+  .transaction-truck { animation:transaction-truck-ride .9s ease-in-out infinite alternate; }
+  .transaction-success-banner .success-seal { animation:transaction-seal-in .34s ease-out both; }
+}
+@keyframes transaction-road-roll { to { background-position:-30px 0; } }
+@keyframes transaction-truck-ride { from { transform:translate(-3px,0) rotate(-1deg); } to { transform:translate(4px,-3px) rotate(2deg); } }
+@keyframes transaction-seal-in { from { opacity:0; transform:translateY(5px) scale(.92); } to { opacity:1; transform:none; } }
+@media (max-width:450px) {
+  .transaction-success-banner { padding:20px; }
+  .transaction-success-body { padding:16px 20px 20px; }
+}

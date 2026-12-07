@@ -1,9 +1,81 @@
 import {useEffect,useRef,useState} from 'react';
-import {CheckCircle2,X,ExternalLink} from 'lucide-react';
+import {createPortal} from 'react-dom';
+import {CheckCircle2,ExternalLink,Layers3,MapPin,Sparkles,Truck,X} from 'lucide-react';
+import './transaction-feedback.css';
+
+type TransactionPhase = 'wallet'|'chain'|'evidence';
+type Confirmation = {hash:string;blockNumber?:number|string};
+
+export function transactionPhase(notice:string):TransactionPhase|null {
+ if(notice==='Menunggu tanda tangan wallet')return 'wallet';
+ if(notice==='Menyimpan bukti bertanda tangan')return 'evidence';
+ if(/^(Mengirim payload bertanda tangan|Menunggu konfirmasi|Terkirim; menunggu konfirmasi|Konfirmasi sedang diproses|Memeriksa signed transaction)/.test(notice))return 'chain';
+ return null;
+}
+
+const phases:Record<TransactionPhase,{title:string;description:string}>={
+ wallet:{title:'Menunggu konfirmasi MetaMask',description:'Buka MetaMask, tinjau permintaan, lalu konfirmasi atau tolak di sana.'},
+ chain:{title:'Menunggu konfirmasi blockchain',description:'Aplikasi sedang memeriksa hasil transaksi. Tunggu sebelum mencoba lagi.'},
+ evidence:{title:'Menyimpan bukti',description:'Tanda tangan diterima. Aplikasi sedang menyimpan bukti.'},
+};
+
+export function TransactionLoading({phase}:{phase:TransactionPhase}){
+ const {title,description}=phases[phase];
+ return createPortal(<div className="transaction-loading-overlay">
+  <div className="transaction-loading-card" role="status" aria-atomic="true">
+   <div className="transaction-truck-scene" data-phase={phase} aria-hidden="true">
+    <span className="transaction-road"/>
+    <span className="transaction-truck"><Truck size={48} strokeWidth={1.7}/></span>
+    <span className="transaction-arrival"><MapPin size={21}/></span>
+   </div>
+   <strong>{title}</strong>
+   <p>{description}</p>
+  </div>
+ </div>,document.body);
+}
+
 export function TransactionFeedback(){
- const [result,setResult]=useState<any>(null);const dialog=useRef<HTMLDialogElement>(null),lastHash=useRef('');
- useEffect(()=>{const confirmed=(event:Event)=>{const value=(event as CustomEvent).detail;if(!/^0x[0-9a-f]{64}$/i.test(value?.hash||'')||lastHash.current===value.hash)return;lastHash.current=value.hash;setResult(value);};window.addEventListener('sppg:confirmed',confirmed);return()=>window.removeEventListener('sppg:confirmed',confirmed);},[]);
- useEffect(()=>{if(result&&!dialog.current?.open)dialog.current?.showModal();},[result]);
- function close(){dialog.current?.close();setResult(null);}
- return <dialog ref={dialog} className="success-dialog" aria-labelledby="transaction-success-title" onCancel={event=>{event.preventDefault();close();}}><button type="button" className="copy dialog-close" aria-label="Tutup konfirmasi transaksi" onClick={close}><X size={20}/></button><span className="success-seal"><CheckCircle2 size={34}/></span><p className="eyebrow">KONFIRMASI BLOCKCHAIN</p><h2 id="transaction-success-title">Transaksi berhasil dikonfirmasi</h2><p>Perubahan sudah tercatat. Anda dapat melanjutkan ke tahap berikutnya.</p>{result&&<><div className="success-block">Blok pencatatan <strong>{result.blockNumber}</strong></div><details><summary>Lihat referensi transaksi</summary><code>{result.hash}</code></details></>}<div className="section-actions"><button type="button" className="secondary" onClick={()=>{close();location.hash='overview';}}>Ke ringkasan <ExternalLink size={15}/></button><button type="button" onClick={close} autoFocus>Selesai</button></div></dialog>;
+ const [result,setResult]=useState<Confirmation|null>(null);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const lastHash=useRef('');
+
+ useEffect(()=>{
+  function confirmed(event:Event){
+   const value=(event as CustomEvent<Confirmation>).detail;
+   if(!/^0x[0-9a-f]{64}$/i.test(value?.hash||'')||lastHash.current===value.hash)return;
+   lastHash.current=value.hash;
+   setResult(value);
+  }
+  window.addEventListener('sppg:confirmed',confirmed);
+  return()=>window.removeEventListener('sppg:confirmed',confirmed);
+ },[]);
+
+ useEffect(()=>{
+  if(result&&!dialog.current?.open)dialog.current?.showModal();
+ },[result]);
+
+ function close(){
+  dialog.current?.close();
+  setResult(null);
+ }
+
+ return <dialog ref={dialog} className="success-dialog transaction-success" aria-labelledby="transaction-success-title" onCancel={event=>{event.preventDefault();close();}}>
+  <div className="transaction-success-banner">
+   <button type="button" className="copy dialog-close" aria-label="Tutup konfirmasi transaksi" onClick={close}><X size={20}/></button>
+   <span className="success-seal" aria-hidden="true"><CheckCircle2 size={34}/></span>
+   <Sparkles className="transaction-success-sparkles" size={62} strokeWidth={1.25} aria-hidden="true"/>
+   <h2 id="transaction-success-title">Transaksi berhasil dikonfirmasi</h2>
+  </div>
+  <div className="transaction-success-body">
+   <p>Transaksi tercatat di blockchain.</p>
+   {result&&<>
+    {result.blockNumber!=null&&<div className="success-block"><span><Layers3 size={17} aria-hidden="true"/> Blok pencatatan</span><strong>{result.blockNumber}</strong></div>}
+    <details><summary>Lihat referensi transaksi</summary><code>{result.hash}</code></details>
+   </>}
+   <div className="section-actions">
+    <button type="button" className="secondary" onClick={()=>{close();location.hash='overview';}}>Ke ringkasan <ExternalLink size={15} aria-hidden="true"/></button>
+    <button type="button" onClick={close} autoFocus>Selesai</button>
+   </div>
+  </div>
+ </dialog>;
 }

@@ -25,19 +25,21 @@ export async function cancelPending(user:User){if(!lastPending?.intentId||lastPe
 export function announceConfirmed(tx:any){if(tx?.status==='confirmed'&&Number(tx.receipt?.status)===1&&/^0x[0-9a-f]{64}$/i.test(tx.hash))window.dispatchEvent(new CustomEvent('sppg:confirmed',{detail:{hash:tx.hash,blockNumber:tx.receipt.blockNumber,events:tx.events||[]}}));}
 export const pendingTransaction=(user:User)=>lastPending?.userId===user.id?{hash:lastPending.hash,intentId:lastPending.intentId}:null;
 export async function retryPending(user:User,progress:(s:string)=>void){
- if(!lastPending||lastPending.userId!==user.id)throw Error('Tidak ada transaksi milik sesi ini untuk diperiksa.');const pending=lastPending;let tx:any;
+ if(!lastPending||lastPending.userId!==user.id)throw Error('Tidak ada transaksi milik sesi ini untuk diperiksa.');const pending=lastPending;progress('Menunggu konfirmasi blockchain');let tx:any;
  if(pending.intentId){const intent=await api('/wallet/intents/'+pending.intentId);if(['cancelled','expired'].includes(intent.status)){remember(null);throw Error('Permintaan wallet dibatalkan atau kedaluwarsa sebelum ditandatangani.');}if(intent.status==='awaiting-wallet')throw Error('Backend belum menerima transaksi bertanda tangan. Periksa popup MetaMask; jangan menandatangani permintaan baru.');if(intent.hash){if(pending.hash&&pending.hash!==intent.hash)throw Error('Hash MetaMask berbeda dari signed transaction yang diterima backend.');pending.hash=intent.hash;remember(pending);}tx=intent.status==='unsubmitted'?await api('/wallet/intents/'+pending.intentId+'/reconcile',{}):await api('/transactions/'+pending.hash);}
  else{progress('Memeriksa signed transaction yang sama '+pending.hash);tx=await api('/transactions/submit',{rawTransaction:pending.raw},{headers:{'idempotency-key':pending.key!}});}
  for(let i=0;['pending','prepared'].includes(tx.status)&&i<120;i++){progress('Terkirim; menunggu konfirmasi '+tx.hash);await new Promise(r=>setTimeout(r,1000));tx=await api('/transactions/'+tx.hash);}
  if(['reverted','rejected'].includes(tx.status)){remember(null);throw Error('Transaksi ditolak blockchain.');}if(tx.status!=='confirmed')throw Error('Masih pending. Periksa hash '+(pending.hash||pending.intentId)+' tanpa membuat transaksi baru.');remember(null);announceConfirmed(tx);progress('Terkonfirmasi '+tx.hash);return tx;
 }
 export async function sendPrepared(user:User,prepared:any,progress:(s:string)=>void){
- if(lastPending)throw Error('Selesaikan pemeriksaan transaksi sebelumnya sebelum menandatangani nonce baru.');const s=await signer(user);progress('Menunggu tanda tangan wallet');
+ if(lastPending)throw Error('Selesaikan pemeriksaan transaksi sebelumnya sebelum menandatangani nonce baru.');const s=await signer(user);
  if(window.ethereum?.isMetaMask){const intent=await api('/wallet/intents',{transaction:prepared,key:crypto.randomUUID()});remember({userId:user.id,intentId:intent.id,hash:intent.hash||undefined});if(intent.hash)return retryPending(user,progress);if(intent.status!=='open'){remember(null);throw Error('Permintaan wallet ini sudah ditutup.');}let hash:string;
+  progress('Menunggu tanda tangan wallet');
   try{hash=await window.ethereum.request({method:'eth_sendTransaction',params:[{from:user.account,to:prepared.to,data:prepared.data,chainId:toQuantity(prepared.chainId),nonce:toQuantity(prepared.nonce),value:'0x0',gas:toQuantity(prepared.gasLimit),gasPrice:'0x0',type:'0x0'}]});}
   catch(error:any){if(error?.code===4001){await cancelPending(user).catch(()=>{});throw Error('Permintaan ditolak di MetaMask. Tidak ada tanda tangan baru yang dibuat aplikasi.');}throw Error('Hasil pengiriman MetaMask belum dapat dipastikan. Gunakan pemeriksaan transaksi sebelumnya; jangan mengirim ulang melalui wallet.');}
   if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error('MetaMask belum mengembalikan hash yang valid. Periksa permintaan sebelumnya.');remember({userId:user.id,intentId:intent.id,hash});return retryPending(user,progress);
  }
+ progress('Menunggu tanda tangan wallet');
  const raw=await s.signTransaction(prepared);remember({userId:user.id,raw,key:crypto.randomUUID(),hash:keccak256(raw)});return retryPending(user,progress);
 }
 export async function transact(user:User,name:string,method:string,args:unknown[],progress:(s:string)=>void){await checkConnectedWallet(user);progress('Memvalidasi izin dan simulasi kontrak');const p=await api('/transactions/prepare',{contract:name,method,args,sender:user.account});return sendPrepared(user,p,progress);}
