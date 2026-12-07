@@ -1,11 +1,26 @@
 import {ChevronDown,Copy,Pencil,Check} from 'lucide-react';
 import {useState} from 'react';
+import type {ReactNode} from 'react';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {api,explain} from './api';
 type Kind='procurement'|'distribution'|'school'|'sppg';
 const label:Record<Kind,string>={procurement:'pengadaan',distribution:'distribusi',school:'sekolah',sppg:'SPPG'};
 export function useResourceNames(enabled=true){return useQuery<{names:{kind:Kind;resource_id:string;name:string}[]}>({queryKey:['resource-names'],queryFn:()=>api('/ui/resource-names'),enabled,retry:false,staleTime:15000});}
 export function resourceName(rows:{kind:Kind;resource_id:string;name:string}[]|undefined,kind:Kind,id:string){return rows?.find(r=>r.kind===kind&&r.resource_id===id.toLowerCase())?.name;}
+export function EntityReference({id,children,onCopyError}:{id:string;children?:ReactNode;onCopyError:()=>void}){
+ const [copied,setCopied]=useState(false);
+ return <div className="entity-reference">
+  <code title={id}>{id.slice(0,10)}…{id.slice(-8)}</code>
+  <div className="resource-actions">
+   <button type="button" className="secondary" onClick={async()=>{
+    try{await navigator.clipboard.writeText(id);setCopied(true);}
+    catch{onCopyError();}
+   }}>{copied?<Check size={13}/>:<Copy size={13}/>} {copied?'Tersalin':'Salin ID'}</button>
+   {children}
+  </div>
+ </div>;
+}
+
 export function ResourceName({kind,id,canEdit,showReference=false}:{kind:Kind;id:string;canEdit:boolean;showReference?:boolean}){
  const query=useResourceNames();
  const client=useQueryClient();
@@ -41,7 +56,7 @@ export function ResourceName({kind,id,canEdit,showReference=false}:{kind:Kind;id
    <strong>{query.isPending?'Memuat nama…':query.isError?'Nama tidak dapat dimuat':name||'Nama '+label[kind]+' belum tersedia'}</strong>
    <button type="button" className="resource-toggle" aria-label={'Detail '+label[kind]+' '+(name||id)} aria-expanded={open} onClick={()=>setOpen(!open)}><ChevronDown size={15}/></button>
   </div>
-  {showReference&&<div className="entity-reference"><code title={id}>{id.slice(0,10)}…{id.slice(-8)}</code><div className="resource-actions">{copy}{rename}</div></div>}
+  {showReference&&<EntityReference key={id} id={id} onCopyError={()=>setError('ID belum dapat disalin.')}>{rename}</EntityReference>}
   {open&&<div className="resource-detail">
    <span className="resource-kicker">REFERENSI BLOCKCHAIN</span><code>{id}</code>
    {!showReference&&<div className="resource-actions">{copy}{rename}</div>}
