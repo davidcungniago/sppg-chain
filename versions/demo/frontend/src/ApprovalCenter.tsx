@@ -2,7 +2,7 @@ import {approvalThreshold,institutionNames} from './approval-policy';
 import {useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {id} from 'ethers';
-import {ShieldCheck,CheckCircle2,Clock3,Building2,MinusCircle,Landmark,School,Search,SlidersHorizontal} from 'lucide-react';
+import {ShieldCheck,CheckCircle2,Clock3,Building2,Copy,MinusCircle,Landmark,School,Search,SlidersHorizontal} from 'lucide-react';
 import './approval-center.css';
 import {api,ApprovalView,User,Workspace} from './api';
 import {signer,relay,transact} from './wallet';
@@ -13,6 +13,28 @@ const actions:Record<string,{title:string;description:string}>=Object.fromEntrie
  ['GOVERN','Perubahan hak dan tata kelola','Meninjau perubahan izin atau konfigurasi aplikasi.'],['CORRECTION','Perbaikan catatan distribusi','Meninjau pengajuan perbaikan tanpa menghapus riwayat sebelumnya.']
 ].map(([action,title,description])=>[id(action),{title,description}]));
 const institutionIcons = [Landmark,Building2,ShieldCheck,School];
+
+function ApprovalReference({requestId}:{requestId:string}){
+ const [copyStatus,setCopyStatus]=useState<'idle'|'copied'|'failed'>('idle');
+ async function copy(){
+  try{await navigator.clipboard.writeText(requestId);setCopyStatus('copied');}
+  catch{setCopyStatus('failed');}
+ }
+
+ return <div className="approval-reference">
+  <div className="approval-reference-label">
+   <span>ID persetujuan</span>
+   <code title={requestId}>{copyStatus==='failed'?requestId:<>{requestId.slice(0,10)}&hellip;{requestId.slice(-8)}</>}</code>
+  </div>
+  <button type="button" className="secondary approval-copy" data-copied={copyStatus==='copied'} onClick={()=>void copy()}>
+   {copyStatus==='copied'?<CheckCircle2 size={16} aria-hidden="true"/>:<Copy size={16} aria-hidden="true"/>}
+   {copyStatus==='copied'?'ID tersalin':'Salin ID persetujuan'}
+  </button>
+  <span role="status" className={copyStatus==='failed'?'approval-copy-help':'loading-sr-only'}>
+   {copyStatus==='copied'?'ID persetujuan tersalin.':copyStatus==='failed'?'Gagal menyalin otomatis. Pilih ID lengkap di atas dan salin secara manual.':''}
+  </span>
+ </div>;
+}
 
 function InstitutionProgress({request,activeBit}:{request:ApprovalView;activeBit:number}){
  const eligibleCount=institutionNames.filter((_,index)=>request.required&(1<<index)).length;
@@ -72,6 +94,7 @@ export function ApprovalCenter({user,w,act,busy,progress}:{user:User;w:Workspace
  {p&&!p.content&&<p className="legacy-note">Rincian deskriptif belum tersedia untuk proposal lama ini. Periksa isi teknis sebelum menandatangani.</p>}{contentPending&&<p className="error">Rincian proposal belum dapat diverifikasi. Persetujuan ditahan sampai datanya tersedia.</p>}
  <InstitutionProgress request={r} activeBit={bit}/>
  <div className="approval-deadline"><Clock3 size={14} aria-hidden="true"/> Berlaku sampai {new Date(r.expiry*1000).toLocaleString('id-ID')}</div>
+ <ApprovalReference requestId={r.id}/>
  <details className="technical-details"><summary>Lihat rincian lengkap dan referensi</summary>{p?.content?.verified&&<p className="content-verified">Nama, rincian, anggaran dan lingkup cocok dengan sidik jari proposal.</p>}<pre>{JSON.stringify({request:r,proposal:p||undefined},null,2)}</pre></details>
  {user.institution&&<div className="section-actions"><span className="approval-next">{(r.rejected??0)&bit?'Institusi Anda sudah menolak.':r.voted&bit?'Institusi Anda sudah menyetujui.':!(r.required&bit)?'Institusi Anda tidak diminta untuk pengajuan ini.':expired?'Masa berlaku pengajuan telah berakhir.':r.approved?'Jumlah persetujuan minimum sudah terpenuhi.':'Tinjau rincian sebelum membuka MetaMask.'}</span><button className="secondary" disabled={busy||r.state!==0||expired||!(r.required&bit)} onClick={()=>act(()=>transact(user,'ApprovalWorkflow','reject',[r.id,id('Ditolak setelah review institusi')],progress))}>Tolak</button><button disabled={busy||!canApprove} onClick={()=>act(async()=>{const t=await api('/signing/approval',{requestId:r.id}),s=await signer(user);progress('Menunggu tanda tangan wallet');const signature=await s.signTypedData(t.domain,t.types,t.value);return relay(user,'ApprovalWorkflow','approve',[r.id,t.value.institution,t.value.nonce,t.value.expiry,t.value.accountEpoch,signature],progress);})}>Setujui</button></div>}</article>;})}</div>}</section>;
 }
