@@ -1,191 +1,60 @@
-name: sppg-demo-app
-
-x-app: &app
-  build: .
-  image: sppg-chain-demo:local
-  restart: "no"
-
-x-besu: &besu
-  image: hyperledger/besu@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554
-  init: true
-  restart: "no"
-  mem_limit: 512m
-  memswap_limit: 512m
-  cpus: 0.75
-  pids_limit: 128
-  environment:
-    JAVA_OPTS: -Xms64m -Xmx256m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=64m -Xss512k -Dio.netty.allocator.numDirectArenas=1 -Dio.netty.allocator.numHeapArenas=1
-    MALLOC_ARENA_MAX: "2"
-  logging:
-    driver: json-file
-    options:
-      max-size: 5m
-      max-file: "2"
-  depends_on:
-    init:
-      condition: service_completed_successfully
-
+name: sppg-public-demo
+include:
+  - path: .runtime/demo/compose.json
 services:
-  init:
-    <<: *app
-    command: ["node", "scripts/docker-setup.cjs", "init"]
-    volumes:
-      - ./.runtime/demo:/app/.runtime/demo
-
-  postgres:
-    image: postgres@sha256:979c4379dd698aba0b890599a6104e082035f98ef31d9b9291ec22f2b13059ca
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    image: sppg-chain-demo-local
+    environment:
+      SPPG_QR_TTL_SECONDS: ${SPPG_QR_TTL_SECONDS:-86400}
+    init: true
     restart: "no"
     mem_limit: 256m
-    memswap_limit: 256m
-    cpus: 0.5
-    entrypoint: ["/bin/sh", "-ec", "set -a; . /runtime/secrets/pg.env; set +a; exec docker-entrypoint.sh postgres -c shared_buffers=32MB -c max_connections=15 -c work_mem=1MB -c maintenance_work_mem=16MB"]
-    ports:
-      - "127.0.0.1:26435:5432"
     volumes:
-      - ./.runtime/demo:/runtime:ro
-      - postgres:/var/lib/postgresql/data
-    networks: [rpc]
+      - ./.runtime/demo:/runtime
+    networks: [rpc, consensus]
     depends_on:
-      init:
-        condition: service_completed_successfully
+      postgres: {condition: service_healthy}
+      bgn: {condition: service_healthy}
+      pemda: {condition: service_healthy}
+      inspektorat: {condition: service_healthy}
+      kemendikdasmen: {condition: service_healthy}
+      gateway: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:3215:3215"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sppg_lab -d sppg_lab"]
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3215/health/ready',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  postgres:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 3s
       retries: 20
-
-  bgn:
-    <<: *besu
-    command: ["--genesis-file=/runtime/genesis.json", "--data-path=/var/lib/besu", "--node-private-key-file=/runtime/secrets/bgn.key", "--sync-mode=FULL", "--data-storage-format=FOREST", "--discovery-enabled=false", "--static-nodes-file=/runtime/bgn/static-nodes.json", "--permissions-nodes-config-file=/runtime/bgn/permissions_config.toml", "--permissions-accounts-config-file=/runtime/bgn/permissions_config.toml", "--permissions-nodes-config-file-enabled=true", "--permissions-accounts-config-file-enabled=true", "--rpc-http-enabled=true", "--rpc-http-host=0.0.0.0", "--rpc-http-port=8545", "--host-allowlist=localhost,127.0.0.1,bgn,pemda,inspektorat,kemendikdasmen", "--rpc-http-api=ETH,NET,WEB3,QBFT", "--rpc-http-authentication-enabled=true", "--rpc-http-authentication-jwt-public-key-file=/runtime/rpc-public.pem", "--rpc-ws-enabled=false", "--graphql-http-enabled=false", "--metrics-enabled=false", "--min-gas-price=0", "--p2p-host=172.31.87.11", "--nat-method=DOCKER"]
-    ports: ["127.0.0.1:21545:8545"]
-    volumes:
-      - ./.runtime/demo:/runtime:ro
-      - data-bgn:/var/lib/besu
-    networks:
-      consensus: {ipv4_address: 172.31.87.11}
-      rpc: {}
-
-  pemda:
-    <<: *besu
-    command: ["--genesis-file=/runtime/genesis.json", "--data-path=/var/lib/besu", "--node-private-key-file=/runtime/secrets/pemda.key", "--sync-mode=FULL", "--data-storage-format=FOREST", "--discovery-enabled=false", "--static-nodes-file=/runtime/pemda/static-nodes.json", "--permissions-nodes-config-file=/runtime/pemda/permissions_config.toml", "--permissions-accounts-config-file=/runtime/pemda/permissions_config.toml", "--permissions-nodes-config-file-enabled=true", "--permissions-accounts-config-file-enabled=true", "--rpc-http-enabled=true", "--rpc-http-host=0.0.0.0", "--rpc-http-port=8545", "--host-allowlist=localhost,127.0.0.1,bgn,pemda,inspektorat,kemendikdasmen", "--rpc-http-api=ETH,NET,WEB3,QBFT", "--rpc-http-authentication-enabled=true", "--rpc-http-authentication-jwt-public-key-file=/runtime/rpc-public.pem", "--rpc-ws-enabled=false", "--graphql-http-enabled=false", "--metrics-enabled=false", "--min-gas-price=0", "--p2p-host=172.31.87.12", "--nat-method=DOCKER"]
-    ports: ["127.0.0.1:21546:8545"]
-    volumes:
-      - ./.runtime/demo:/runtime:ro
-      - data-pemda:/var/lib/besu
-    networks:
-      consensus: {ipv4_address: 172.31.87.12}
-      rpc: {}
-
-  inspektorat:
-    <<: *besu
-    command: ["--genesis-file=/runtime/genesis.json", "--data-path=/var/lib/besu", "--node-private-key-file=/runtime/secrets/inspektorat.key", "--sync-mode=FULL", "--data-storage-format=FOREST", "--discovery-enabled=false", "--static-nodes-file=/runtime/inspektorat/static-nodes.json", "--permissions-nodes-config-file=/runtime/inspektorat/permissions_config.toml", "--permissions-accounts-config-file=/runtime/inspektorat/permissions_config.toml", "--permissions-nodes-config-file-enabled=true", "--permissions-accounts-config-file-enabled=true", "--rpc-http-enabled=true", "--rpc-http-host=0.0.0.0", "--rpc-http-port=8545", "--host-allowlist=localhost,127.0.0.1,bgn,pemda,inspektorat,kemendikdasmen", "--rpc-http-api=ETH,NET,WEB3,QBFT", "--rpc-http-authentication-enabled=true", "--rpc-http-authentication-jwt-public-key-file=/runtime/rpc-public.pem", "--rpc-ws-enabled=false", "--graphql-http-enabled=false", "--metrics-enabled=false", "--min-gas-price=0", "--p2p-host=172.31.87.13", "--nat-method=DOCKER"]
-    ports: ["127.0.0.1:21547:8545"]
-    volumes:
-      - ./.runtime/demo:/runtime:ro
-      - data-inspektorat:/var/lib/besu
-    networks:
-      consensus: {ipv4_address: 172.31.87.13}
-      rpc: {}
-
-  kemendikdasmen:
-    <<: *besu
-    command: ["--genesis-file=/runtime/genesis.json", "--data-path=/var/lib/besu", "--node-private-key-file=/runtime/secrets/kemendikdasmen.key", "--sync-mode=FULL", "--data-storage-format=FOREST", "--discovery-enabled=false", "--static-nodes-file=/runtime/kemendikdasmen/static-nodes.json", "--permissions-nodes-config-file=/runtime/kemendikdasmen/permissions_config.toml", "--permissions-accounts-config-file=/runtime/kemendikdasmen/permissions_config.toml", "--permissions-nodes-config-file-enabled=true", "--permissions-accounts-config-file-enabled=true", "--rpc-http-enabled=true", "--rpc-http-host=0.0.0.0", "--rpc-http-port=8545", "--host-allowlist=localhost,127.0.0.1,bgn,pemda,inspektorat,kemendikdasmen", "--rpc-http-api=ETH,NET,WEB3,QBFT", "--rpc-http-authentication-enabled=true", "--rpc-http-authentication-jwt-public-key-file=/runtime/rpc-public.pem", "--rpc-ws-enabled=false", "--graphql-http-enabled=false", "--metrics-enabled=false", "--min-gas-price=0", "--p2p-host=172.31.87.14", "--nat-method=DOCKER"]
-    ports: ["127.0.0.1:21548:8545"]
-    volumes:
-      - ./.runtime/demo:/runtime:ro
-      - data-kemendikdasmen:/var/lib/besu
-    networks:
-      consensus: {ipv4_address: 172.31.87.14}
-      rpc: {}
-
-  observer:
-    <<: *besu
-    command: ["--genesis-file=/runtime/genesis.json", "--data-path=/var/lib/besu", "--node-private-key-file=/runtime/secrets/observer.key", "--sync-mode=FULL", "--data-storage-format=FOREST", "--discovery-enabled=false", "--static-nodes-file=/runtime/observer/static-nodes.json", "--permissions-nodes-config-file=/runtime/observer/permissions_config.toml", "--permissions-accounts-config-file=/runtime/observer/permissions_config.toml", "--permissions-nodes-config-file-enabled=true", "--permissions-accounts-config-file-enabled=true", "--rpc-http-enabled=true", "--rpc-http-host=0.0.0.0", "--rpc-http-port=8545", "--host-allowlist=localhost,127.0.0.1", "--rpc-http-api=ETH,NET,WEB3", "--rpc-http-authentication-enabled=true", "--rpc-http-authentication-jwt-public-key-file=/runtime/rpc-public.pem", "--rpc-ws-enabled=false", "--graphql-http-enabled=false", "--metrics-enabled=false", "--min-gas-price=0", "--p2p-host=172.31.87.15", "--nat-method=DOCKER"]
-    volumes:
-      - ./.runtime/demo:/runtime:ro
-      - data-observer:/var/lib/besu
-    networks:
-      consensus: {ipv4_address: 172.31.87.15}
-
-  gateway:
-    <<: *app
-    command: ["node", "versions/demo/tools/observer-gateway.cjs"]
-    ports: ["127.0.0.1:21549:8546"]
-    networks: [consensus, rpc]
-    depends_on:
-      observer:
-        condition: service_started
-    healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8546',r=>process.exit(r.statusCode===405?0:1)).on('error',()=>process.exit(1))"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
-  prepare:
-    <<: *app
-    command: ["node", "scripts/docker-setup.cjs", "prepare"]
-    environment:
-      SPPG_DOCKER_APP: "1"
-    volumes:
-      - ./.runtime/demo:/app/.runtime/demo
-    networks: [rpc]
-    depends_on:
-      postgres:
-        condition: service_healthy
-      bgn:
-        condition: service_started
-      pemda:
-        condition: service_started
-      inspektorat:
-        condition: service_started
-      kemendikdasmen:
-        condition: service_started
-      gateway:
-        condition: service_healthy
-
-  backend:
-    <<: *app
-    command: ["node", "scripts/project.cjs", "backend:demo", "--lab-relay"]
-    environment:
-      SPPG_DOCKER_APP: "1"
-    ports: ["127.0.0.1:3215:3215"]
-    volumes:
-      - ./.runtime/demo:/app/.runtime/demo
-    networks: [rpc]
-    depends_on:
-      prepare:
-        condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3215/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 30s
-
+      start_period: 10s
   frontend:
-    <<: *app
-    command: ["node", "scripts/project.cjs", "frontend:demo"]
+    image: sppg-chain-demo-local
+    init: true
+    restart: unless-stopped
+    mem_limit: 192m
+    working_dir: /app/versions/demo/frontend
     environment:
-      SPPG_DOCKER_APP: "1"
-      SPPG_FRONTEND_PORT: "5283"
-    ports: ["127.0.0.1:5283:5283"]
+      SPPG_CONTAINER: "true"
+    command: ["node", "/app/scripts/serve-demo.cjs"]
     networks: [rpc]
+    ports:
+      - "127.0.0.1:5283:5283"
     depends_on:
       backend:
         condition: service_healthy
 
-networks:
-  consensus:
-    internal: true
-    ipam:
-      config:
-        - subnet: 172.31.87.0/24
-  rpc: {}
-
-volumes:
-  postgres: {}
-  data-bgn: {}
-  data-pemda: {}
-  data-inspektorat: {}
-  data-kemendikdasmen: {}
-  data-observer: {}
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5283/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3

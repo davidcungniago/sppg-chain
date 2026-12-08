@@ -2,6 +2,16 @@
 
 Dependency yang dirujuk lockfile tidak disertakan sebagai node_modules. Notice yang ditemukan disimpan di `third-party/licenses`. Lisensi proyek belum dipilih pemilik. Inventaris bukan pendapat hukum.
 
+## Atribusi aset ilustrasi dan logo
+
+`versions/demo/frontend/public/images/mbg-guide.png` adalah ilustrasi yang diberikan pemilik proyek untuk demonstrasi ini. Hak penggunaan dan persetujuan publikasi aset dari pemilik tetap perlu dikonfirmasi sebelum rilis publik.
+
+`mbg-guide-left.png` adalah pose kiri tambahan yang dibuat dengan built-in imagegen menggunakan ilustrasi tersebut sebagai referensi, untuk animasi masuk lalu berbalik ke depan. Prompt: pertahankan identitas, proporsi chibi, seragam krem, celana dan sepatu gelap serta nampan nasi, ayam, sayuran dan buah; seluruh badan menghadap kiri dalam pose berjalan; latar transparan; tanpa teks atau logo tambahan.
+
+Ilustrasi bersifat simulasi akademik dan tidak menyatakan dukungan resmi tokoh atau lembaga pemerintah. Tidak ada suara tiruan atau kutipan resmi. Animasi memakai CSS dan dapat dinonaktifkan melalui preferensi reduced motion pada perangkat.
+
+`sppg-chain-supplied.png` adalah logo yang diberikan pemilik, ditampilkan tanpa mengubah piksel gambar melalui viewport SVG untuk mengurangi margin transparan. Tulisan dan warna asli gambar dipertahankan. Hak penggunaan dan publikasi logo perlu dikonfirmasi oleh pemilik sebelum rilis publik.
+
 ## @ethersproject/logger@5.8.0
 
 Declared SPDX: MIT. REVIEWED_NOTICE_PRESERVED.
@@ -244,3 +254,7 @@ Preserve copyright and license with copies or substantial portions; inspect noti
 
 
 Besu dan Node-RED: Apache-2.0; PostgreSQL: PostgreSQL License. Image dirujuk melalui digest dan tidak dibundel. Votaris merupakan referensi teknis, bukan template domain yang disalin. Dependency development web3-utils berlisensi LGPL-3.0: review distribusi/bundling bila menyertakan kodenya; saat ini hanya manifest.
+
+## jsqr@1.4.0 (demonstration frontend addition)
+
+SPDX: Apache-2.0. Direct dependency only in the final demonstration frontend. Upstream: https://github.com/cozmo/jsQR, published gitHead 49a9633931fb8030ac2fc9cecc121d6e5a19f9a3. Package integrity is pinned in the frontend lockfile. Unmodified LICENSE is preserved at `third-party/licenses/jsqr_1.4.0/LICENSE` and accompanies the browser build at `/licenses/jsqr-LICENSE.txt`. The installed package contains no separate NOTICE file. Its generic license appendix is preserved as supplied; no copyright holder/date is invented. Retain applicable upstream notices when redistributing the package or browser bundle. This does not select a license for SPPG-Chain or alter the historical dependency baseline.

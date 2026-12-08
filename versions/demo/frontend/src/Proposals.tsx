@@ -1,41 +1,31 @@
+import {LoadingRoute} from './LoadingRoute';
+import {approvalThreshold,institutionNames} from './approval-policy';
+import React,{useRef} from 'react';
 import {useQuery} from '@tanstack/react-query';
-import {id} from 'ethers';
-import {api,ApprovalView,User,explain} from './api';
-import {identifier,request,transact} from './wallet';
-import {SectionIntro,StatePanel,StatusBadge} from './DashboardUI';
-
-type Proposal={id:string;budget:string;revision:string;expiry:number;status:number;requestId:string;payload:string};
-type ProposalResponse={proposals:Proposal[];nextRevision:string};
-const proposalAction=id('PROJECT_PROPOSAL').toLowerCase();
-const institutions=[['BGN',1],['Pemda',2],['Inspektorat',4]] as const;
-const same=(a:string,b:string)=>a.toLowerCase()===b.toLowerCase();
-
-function matchingRequest(proposal:Proposal,requests:ApprovalView[]){
- const matches=requests.filter(r=>same(r.action,proposalAction)&&same(r.subject,proposal.id)&&same(r.payload,proposal.payload));
- return matches.slice().reverse().find(r=>r.state===0&&r.expiry>Date.now()/1000)||matches.at(-1);
-}
-
-function approvalStatus(proposal:Proposal,approval:ApprovalView|undefined){
- if(proposal.status===2)return ['Disetujui dan dieksekusi','good'];
- if(proposal.status===3)return ['Dibatalkan','danger'];
- if(proposal.status!==1)return ['Status tidak dikenal','warning'];
- if(proposal.expiry<=Date.now()/1000)return ['Proposal kedaluwarsa','danger'];
- if(!approval)return ['Belum diajukan untuk persetujuan','warning'];
- if(approval.state===2)return ['Permintaan ditolak','danger'];
- if(approval.state===3||approval.expiry<=Date.now()/1000)return ['Permintaan kedaluwarsa','danger'];
- if(approval.state!==0)return ['Permintaan ditutup','warning'];
- return approval.approved?['Siap dieksekusi','good']:['Menunggu persetujuan institusi','warning'];
-}
-
-export function Proposals({user,requests,act,busy,progress}:{user:User;requests:ApprovalView[];act:(f:()=>Promise<unknown>)=>Promise<void>;busy:boolean;progress:(s:string)=>void}){
- const q=useQuery<ProposalResponse>({queryKey:['proposals',user.id],queryFn:()=>api('/proposals'),refetchInterval:10000});
- return <><section><SectionIntro eyebrow="VERSI DEMONSTRASI · BUKAN BASELINE EKSPERIMEN" title={user.role==='SPPG'?'Buat proposal proyek':'Tinjau proposal proyek'} description="Setiap proposal memerlukan persetujuan BGN, Pemda, dan Inspektorat. Persetujuan bisnis terpisah dari konsensus QBFT."/>
- {user.role==='SPPG'&&<form onSubmit={e=>{e.preventDefault();if(!q.data)return;const f=Object.fromEntries(new FormData(e.currentTarget));act(()=>transact(user,'ProjectProposal','createProposal',[identifier(String(f.id)),user.scope,identifier(String(f.digest)),user.scope,String(f.budget),q.data.nextRevision,Math.floor(Date.now()/1000)+86400],progress));}}><label>Identitas proposal<input required name="id" autoComplete="off"/></label><label>Digest payload sintetis<input required name="digest" autoComplete="off"/></label><label>Anggaran usulan (unit simulasi)<input required type="number" min="1" step="1" name="budget"/></label><button type="submit" disabled={busy||!q.data}>Buat proposal proyek</button></form>}</section>
- <section aria-labelledby="proposal-list-heading"><div className="section-heading"><h2 id="proposal-list-heading">Daftar dan status proposal</h2>{q.isFetching&&!q.isPending&&<small role="status">Memperbarui status…</small>}</div>
- {q.isPending?<StatePanel kind="loading" title="Memuat proposal dari blockchain…"/>:q.isError?<StatePanel kind="error" title="Proposal tidak tersedia">{explain(q.error)} <button type="button" className="secondary" onClick={()=>q.refetch()}>Coba lagi</button></StatePanel>:!q.data.proposals.length?<StatePanel title="Belum ada proposal pada lingkup ini">Proposal muncul setelah transaksi pembuatan dikonfirmasi.</StatePanel>:<div className="proposal-list">{q.data.proposals.map(p=>{
- const approval=matchingRequest(p,requests),[status,tone]=approvalStatus(p,approval),pending=p.status===1&&p.expiry>Date.now()/1000,active=approval?.state===0&&approval.expiry>Date.now()/1000,ready=active&&approval.approved;
- return <article className="proposal-card" key={p.id} aria-labelledby={'proposal-'+p.id}><div className="proposal-card-heading"><h3 id={'proposal-'+p.id} className="proposal-id" title={p.id}>{p.id.slice(0,10)}…{p.id.slice(-8)}</h3><StatusBadge tone={tone as 'good'|'warning'|'danger'}>{status}</StatusBadge></div><p>Anggaran: {p.budget} unit simulasi · Revisi {p.revision}</p>{pending&&approval&&<><p className="muted">Permintaan persetujuan: <span className="proposal-request-id" title={approval.id}>{approval.id.slice(0,10)}…{approval.id.slice(-8)}</span></p><ul className="proposal-votes" aria-label="Status persetujuan institusi">{institutions.filter(([,bit])=>approval.required&bit).map(([name,bit])=><li key={name}><StatusBadge tone={approval.voted&bit?'good':'warning'}>{name}: {approval.voted&bit?'Disetujui':'Menunggu'}</StatusBadge></li>)}</ul></>}
- {pending&&!approval&&<p className="muted">Ajukan permintaan untuk memulai persetujuan BGN, Pemda, dan Inspektorat.</p>}{pending&&approval&&!active&&<p className="muted">Permintaan ini tidak dapat digunakan. Ajukan permintaan baru jika proposal masih berlaku.</p>}
- {user.role==='SPPG'&&pending&&<div className="proposal-actions"><button type="button" disabled={busy||!!active} onClick={()=>act(()=>request(user,'ProjectProposal','PROJECT_PROPOSAL',p.id,p.payload,progress))}>Ajukan persetujuan institusional</button><button type="button" className="secondary" disabled={busy||!ready} onClick={()=>act(()=>transact(user,'ProjectProposal','executeProposal',[p.id,approval!.id],progress))}>Eksekusi proposal yang disetujui</button></div>}<details><summary>Payload dan referensi blockchain</summary><dl className="record-data"><div><dt>Proposal ID</dt><dd>{p.id}</dd></div><div><dt>Request ID</dt><dd>{approval?.id||'Belum ada'}</dd></div></dl><pre>{JSON.stringify(p,null,2)}</pre></details></article>;
- })}</div>}</section></>;
+import {CheckCircle2,FileText,ArrowRight} from 'lucide-react';
+import {keccak256,toUtf8Bytes,id} from 'ethers';
+import {api,User,Workspace} from './api';
+import {request,transact} from './wallet';
+export function Proposals({user,w,act,busy,progress}:{user:User;w:Workspace;act:(f:()=>Promise<unknown>)=>Promise<void>;busy:boolean;progress:(s:string)=>void}){
+ const draft=useRef<{key:string;form:string;value?:any}|null>(null);
+ const q=useQuery({queryKey:['proposals',user.id],queryFn:()=>api('/proposals'),refetchInterval:10000});
+ const defs=useQuery({queryKey:['proposal-contracts',user.id],queryFn:()=>api('/contracts')});
+ if(q.isPending)return <LoadingRoute label="Memuat proposal…"/>;
+ if(q.isError)return <div role="alert" className="error">Proposal belum dapat dimuat. Periksa koneksi lalu coba lagi.</div>;
+ const target=defs.data?.contracts.find((c:any)=>c.name==='ProjectProposal')?.address;
+ async function create(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget,f=new FormData(form),title=String(f.get('title')).trim().normalize('NFC'),description=String(f.get('description')).trim().normalize('NFC'),budget=String(f.get('budget')),binding=JSON.stringify([title,description,budget]);await act(async()=>{
+  if(!draft.current||draft.current.form!==binding)draft.current={key:crypto.randomUUID(),form:binding};
+  const cache=draft.current;if(!cache.value)cache.value=await api('/proposals/drafts',{clientKey:cache.key,title,description,budget});
+  const d=cache.value,canonical=JSON.stringify({schemaVersion:1,proposalId:d.proposalId,sppg:user.scope,title,description,budget});
+  if(d.title!==title||d.description!==description||d.budget!==budget||d.sppg!==user.scope||keccak256(toUtf8Bytes(canonical))!==d.digest)throw Error('Rincian proposal berubah. Jangan tandatangani; periksa kembali isian.');
+  const fresh=await q.refetch();if(fresh.isError||!fresh.data)throw Error('Data proposal belum tersedia. Periksa koneksi sebelum menandatangani.');if(fresh.data.proposals.some((p:any)=>p.id===d.proposalId))throw Error('Proposal ini sudah tercatat. Lihat daftar proposal; jangan kirim ulang.');
+  const result=await transact(user,'ProjectProposal','createProposal',[d.proposalId,user.scope,d.digest,user.scope,budget,fresh.data.nextRevision,Math.floor(Date.now()/1000)+86400],progress);
+  form.reset();draft.current=null;return result;
+ });}
+ return <><section className="proposal-create"><div className="section-heading"><div><p className="eyebrow">RENCANA KEGIATAN</p><h2>Proposal proyek</h2></div><span className="proposal-emblem" aria-hidden="true"><FileText size={26}/></span></div><p>Jelaskan rencana kegiatan. Lihat institusi yang dapat meninjau proposal dan jumlah persetujuan minimum pada pengajuan.</p>
+ {user.role==='SPPG'&&<form onSubmit={create}><label>Nama proposal<input required name="title" minLength={3} maxLength={120} placeholder="Contoh: Distribusi makan siang minggu pertama" disabled={busy}/></label><label>Tujuan dan rincian kegiatan<textarea required name="description" minLength={10} maxLength={4000} placeholder="Tuliskan kegiatan, kebutuhan, dan tujuan pengajuannya." disabled={busy}/></label><label>Anggaran yang diajukan<div className="amount-field"><input required name="budget" inputMode="numeric" pattern="[1-9][0-9]*" placeholder="Contoh: 100" disabled={busy}/><span>unit simulasi</span></div></label><p className="form-help">Nomor proposal dan sidik jari digital dibuat otomatis. Anda cukup mengisi rincian di atas.</p><button disabled={busy}>Buat proposal proyek <ArrowRight size={16}/></button></form>}</section>
+ <section><div className="section-heading"><h2>Daftar dan status proposal</h2><span className="status">{q.data.proposals.length} proposal</span></div>{!q.data.proposals.length?<div className="empty"><FileText size={28}/><p>Belum ada proposal.</p><small>Proposal yang dibuat akan muncul di sini beserta perkembangan persetujuannya.</small></div>:q.data.proposals.map((p:any)=>{const content=p.content,linked=w.requests.filter(r=>r.subject===p.id&&r.payload===p.payload&&r.action===id('PROJECT_PROPOSAL')&&r.target.toLowerCase()===target?.toLowerCase()),open=linked.filter(r=>r.state===0&&r.expiry>Date.now()/1000),ready=open.filter(r=>r.approved),current=linked.find(r=>r.state===1)??ready[0]??open[0];return <article className="proposal-record" key={p.id}><div className="section-heading"><h3>{content?.verified?content.title:'Proposal anggaran '+BigInt(p.budget).toLocaleString('id-ID')+' unit'}</h3><span className={'status '+(p.status===2?'good':p.status===3?'danger':'warning')}>{['Tidak ada','Menunggu persetujuan','Disetujui','Dibatalkan'][p.status]}</span></div>{content?.verified?<><p className="proposal-description">{content.description}</p><small className="content-verified"><CheckCircle2 size={13}/>Rincian cocok dengan catatan blockchain</small></>:<p className="muted">Catatan lama belum memiliki rincian deskriptif. Identitas aslinya tetap tersedia di detail teknis.</p>}<div className="proposal-facts"><span>Anggaran<strong>{BigInt(p.budget).toLocaleString('id-ID')} unit simulasi</strong></span><span>Versi<strong>{p.revision}</strong></span></div>
+ <div className="proposal-approvers">{current&&institutionNames.map((name,i)=>((current.required&(1<<i))!==0)&&<span key={name} className={(current.voted&(1<<i))?'is-approved':''}><CheckCircle2 size={14}/>{name}</span>)}</div>
+ <details className="technical-details"><summary>Detail teknis dan referensi</summary><pre>{JSON.stringify(p,null,2)}</pre></details>
+ {user.role==='SPPG'&&p.status===1&&<div className="section-actions">{!open.length?<button disabled={busy||!target} onClick={()=>act(()=>request(user,'ProjectProposal','PROJECT_PROPOSAL',p.id,p.payload,progress))}>Ajukan persetujuan institusi</button>:ready.length===1?<button disabled={busy} onClick={()=>act(()=>transact(user,'ProjectProposal','executeProposal',[p.id,ready[0].id],progress))}>Aktifkan proposal yang disetujui</button>:<span className="status warning">{ready.length>1?'Ada beberapa persetujuan siap; periksa referensi sebelum eksekusi.':'Menunggu persetujuan institusi ('+institutionNames.filter((_,i)=>(current?.voted||0)&(1<<i)).length+' tercatat, minimum '+(current?approvalThreshold(current):3)+')'}</span>}</div>}</article>;})}</section></>;
 }

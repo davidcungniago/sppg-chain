@@ -6,19 +6,66 @@ function isolated(build){let e,snapshot;before(async()=>{e=await build();});befo
 describe('AF3 institutional authorization',function(){
  const env=isolated(()=>h.fixture());
  for(const count of [0,1,2])it('rejects registration with '+count+' approvals atomically',async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await h.approve(e,r,[1,2,3].slice(0,count));await expect(e.registry.activateEntity(S,1,r.id)).revertedWith('approvals incomplete');expect((await e.registry.entities(S)).active).false;expect((await e.workflow.requests(r.id)).state).eq(0);});
- it('requires precisely BGN Pemda Inspektorat; Kemendikdasmen cannot substitute',async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await h.approve(e,r,[1,2]);await expect((await h.vote(e,r,4)).send()).revertedWith('institution not required');await expect(e.registry.activateEntity(S,1,r.id)).revertedWith('approvals incomplete');await(await(await h.vote(e,r,3)).send()).wait();await expect(e.registry.activateEntity(S,1,r.id)).emit(e.registry,'EntityChanged');await expect(e.registry.activateEntity(S,1,r.id)).revertedWith('invalid entity');});
+ for(const institutions of [[1,2,3],[1,2,4],[1,3,4],[2,3,4]]) it('accepts registration with institutions '+institutions.join(','),async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await h.approve(e,r,institutions);await expect(e.registry.activateEntity(S,1,r.id)).emit(e.registry,'EntityChanged');await expect(e.registry.activateEntity(S,1,r.id)).revertedWith('invalid entity');});
  it('does not count a second account of the same institution',async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await(await(await h.vote(e,r,1)).send()).wait();await expect((await h.vote(e,r,1,{signer:e.a[11]})).send()).revertedWith('duplicate institution');expect((await e.workflow.requests(r.id)).voted).eq(1);});
  it('rejects an institution impostor and unregistered signer',async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await expect((await h.vote(e,r,2,{signer:e.a[1]})).send()).revertedWith('invalid approver');await expect((await h.vote(e,r,1,{signer:e.a[9]})).send()).revertedWith('invalid approver');});
  it('rejects payload substitution and wrong target execution',async()=>{const e=env(),r=await h.approvedRequest(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await expect(e.registry.activateEntity(S,2,r.id)).revertedWith('payload mismatch');await expect(e.workflow.consume(r.id,H('REGISTER'),S,r.payload)).revertedWith('wrong target');expect((await e.workflow.requests(r.id)).state).eq(0);});
  for(const mode of ['payload','chain','contract','expired','nonce','epoch'])it('rejects invalid approval '+mode,async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));const o=mode==='payload'?{overrides:{payload:H('altered')}}:mode==='chain'?{domainOverride:{chainId:999}}:mode==='contract'?{domainOverride:{verifyingContract:await e.registry.getAddress()}}:mode==='expired'?{overrides:{expiry:1}}:mode==='nonce'?{nonce:42}:{overrides:{accountEpoch:99}};const v=await h.vote(e,r,1,o);await expect(v.send()).reverted;expect((await e.workflow.requests(r.id)).voted).eq(0);expect(await e.workflow.approvalNonces(e.a[1].address)).eq(0);});
  it('prevents replay across requests and duplicate request nonces',async()=>{const e=env(),payload=hash(['bytes32','uint8'],[S,1]),r=await h.request(e,e.registry,'REGISTER',S,payload),v=await h.vote(e,r,1);await(await v.send()).wait();const r2=await h.request(e,e.registry,'REGISTER',S,payload);await expect(e.workflow.approve(r2.id,1,0,r.expiry,1,v.signature)).reverted;await expect(h.request(e,e.registry,'REGISTER',S,payload,{nonce:0})).rejected;});
  it('rejects self approval by requester institution',async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]),{proposer:e.a[12]});await expect((await h.vote(e,r,1)).send()).revertedWith('self approval');});
- it('supports rejection and expiry without partial activation',async()=>{const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await e.workflow.connect(e.a[1]).reject(r.id,H('reason'));await expect((await h.vote(e,r,2)).send()).revertedWith('request not pending');const x=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await network.provider.send('evm_increaseTime',[3601]);await network.provider.send('evm_mine');await e.workflow.expire(x.id);expect((await e.workflow.requests(x.id)).state).eq(3);});
+ it('keeps a request open after one rejection and closes at two distinct rejections',async()=>{
+  const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));
+  await expect(e.workflow.connect(e.a[4]).reject(r.id,H('reason'))).emit(e.workflow,'RejectionRecorded');
+  expect((await e.workflow.requests(r.id)).state).eq(0);
+  expect(await e.workflow.rejectedVotes(r.id)).eq(8);
+  await expect(e.workflow.connect(e.a[4]).reject(r.id,H('duplicate'))).revertedWith('duplicate institution');
+  await expect((await h.vote(e,r,4)).send()).revertedWith('duplicate institution');
+  await expect(e.workflow.connect(e.a[1]).reject(r.id,H('second reason'))).emit(e.workflow,'RequestClosed');
+  expect((await e.workflow.requests(r.id)).state).eq(2);
+  await expect((await h.vote(e,r,2)).send()).revertedWith('request not pending');
+  await expect(e.registry.activateEntity(S,1,r.id)).revertedWith('approvals incomplete');
+  expect((await e.registry.entities(S)).active).false;
+ });
+ it('expires an unanswered request without activating the entity',async()=>{
+  const e=env(),r=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));
+  await network.provider.send('evm_increaseTime',[3601]);
+  await network.provider.send('evm_mine');
+  await e.workflow.expire(r.id);
+  expect((await e.workflow.requests(r.id)).state).eq(3);
+  expect((await e.registry.entities(S)).active).false;
+ });
  it('blocks unauthorized direct role assignment and sealed bootstrap',async()=>{const e=env();await expect(e.registry.connect(e.a[9]).configureAccount(e.a[9],1,Z,127,true,Z)).revertedWith('role inactive');await expect(e.registry.configureAccount(e.a[9],1,Z,1,true,Z)).reverted;await expect(e.registry.bindWorkflow(e.workflow)).revertedWith('bootstrap sealed');await expect(e.workflow.connect(e.a[9]).createRequest(e.registry,H('REGISTER'),S,H('x'),0,await h.expiry())).revertedWith('role inactive');});
  it('invalidates pending approval when its institutional signer is revoked',async()=>{const e=env(),r=await h.approvedRequest(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));expect(await e.workflow.isApproved(r.id)).true;await h.reconfigure(e,e.a[1].address,1,Z,1,false);expect(await e.workflow.isApproved(r.id)).false;await expect(e.registry.activateEntity(S,1,r.id)).revertedWith('approvals incomplete');});
  it('invalidates pending request when its proposer is revoked',async()=>{const e=env(),r=await h.approvedRequest(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await h.reconfigure(e,e.a[0].address,0,S,70,false);expect(await e.workflow.isApproved(r.id)).false;});
- it('governs provisional payment mask changes without changing mandatory SPPG approvers',async()=>{const e=env(),old=await h.approvedRequest(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));await expect(e.workflow.configurePaymentPolicy(3,Z)).revertedWith('unsafe mask');const r=await h.approvedRequest(e,e.workflow,'GOVERN',H('PAYMENT_POLICY'),hash(['uint8','uint64'],[14,2]));await expect(e.workflow.configurePaymentPolicy(14,r.id)).emit(e.workflow,'PolicyChanged');expect(await e.workflow.paymentMask()).eq(14);expect(await e.workflow.policyVersion()).eq(2);expect(await e.workflow.isApproved(old.id)).false;const fresh=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));expect((await e.workflow.requests(fresh.id)).required).eq(7);});
- it('configures governance with at least three institutions while registration remains fixed',async()=>{const e=env();await expect(e.workflow.configureGovernancePolicy(3,Z)).revertedWith('unsafe mask');const r=await h.approvedRequest(e,e.workflow,'GOVERN',H('GOVERNANCE_POLICY'),hash(['uint8','uint64'],[14,2]));await expect(e.workflow.configureGovernancePolicy(14,r.id)).emit(e.workflow,'GovernancePolicyChanged');expect(await e.workflow.governanceMask()).eq(14);const registration=await h.request(e,e.registry,'REGISTER',S,hash(['bytes32','uint8'],[S,1]));expect((await e.workflow.requests(registration.id)).required).eq(7);await expect((await h.vote(e,registration,4)).send()).revertedWith('institution not required');const back=await h.request(e,e.workflow,'GOVERN',H('GOVERNANCE_POLICY'),hash(['uint8','uint64'],[7,3]));await h.approve(e,back,[2,3,4]);await e.workflow.configureGovernancePolicy(7,back.id);expect(await e.workflow.governanceMask()).eq(7);});
+ it('prevents payment mask changes that would exclude any institution',async()=>{
+  const e=env();
+  expect(await e.workflow.paymentMask()).eq(15);
+  await expect(e.workflow.configurePaymentPolicy(7,Z)).revertedWith('equal institutions required');
+  const r=await h.approvedRequest(e,e.workflow,'GOVERN',H('PAYMENT_POLICY'),hash(['uint8','uint64'],[15,2]));
+  await expect(e.workflow.configurePaymentPolicy(15,r.id)).emit(e.workflow,'PolicyChanged');
+  expect(await e.workflow.policyVersion()).eq(2);
+ });
+ it('preserves equal governance eligibility and accepts an access change after one dissent',async()=>{
+  const e=env(),account=e.a[9].address;
+  expect(await e.workflow.governanceMask()).eq(15);
+  await expect(e.workflow.configureGovernancePolicy(14,Z)).revertedWith('equal institutions required');
+  const subject=ethers.zeroPadValue(account,32),payload=hash(['address','uint8','bytes32','uint256','bool'],[account,0,D,16,true]);
+  const r=await h.request(e,e.registry,'GOVERN',subject,payload);
+  expect((await e.workflow.requests(r.id)).required).eq(15);
+  await (await e.workflow.connect(e.a[3]).reject(r.id,H('dissent'))).wait();
+  await h.approve(e,r,[1,4]);
+  await expect(e.registry.configureAccount(account,0,D,16,true,r.id)).revertedWith('approvals incomplete');
+  await expect(e.workflow.connect(e.a[4]).reject(r.id,H('change vote'))).revertedWith('duplicate institution');
+  await h.approve(e,r,[2]);
+  await expect(e.registry.configureAccount(account,0,D,16,true,r.id)).emit(e.registry,'AccountChanged');
+  expect((await e.registry.account(account))[1]).eq(D);
+ });
+ for(const action of ['PROCUREMENT','BUDGET','CORRECTION','PAYMENT'])it('allows Kemendikdasmen in the three approvals for '+action,async()=>{
+  const e=env(),r=await h.request(e,e.registry,action,S,H('payload-'+action));
+  expect((await e.workflow.requests(r.id)).required).eq(15);
+  await h.approve(e,r,[4,2,3]);
+  expect(await e.workflow.isApproved(r.id)).true;
+ });
 });
 
 describe('Procurement distribution receipt and evidence invariants',function(){
