@@ -1,7 +1,8 @@
 import {DeliveryMotion,LoadingRoute} from './LoadingRoute';
 import {useNavigationMotion} from './navigation-motion';
-import {ResourceName,useResourceNames,resourceName} from './ResourceNames';
-import {VendorNames,VendorSelect} from './VendorNames';
+import {ResourceName,useResourceNames,resourceName,type ResourceLabel} from './ResourceNames';
+import {VendorNames} from './VendorNames';
+import {ProcurementForm} from './ProcurementForm';
 import {ApprovalCenter} from './ApprovalCenter';
 import {announceTransactionFailure,TransactionFeedback,TransactionLoading,transactionPhase} from './TransactionFeedback';
 import {PageOrnament} from './ThemeElements';
@@ -76,7 +77,7 @@ function Pages({page,user,w,act:run,busy,progress}:{page:string;user:User;w:Work
  if(page==='overview')return <RoleOverview user={user} w={w}/>;
  if(page==='registration')return <><Governance user={user} busy={busy} act={act} progress={progress}/><section><h2>Registrasi institusional</h2><p>Ajukan registrasi, periksa institusi yang dapat menyetujui di Pusat Persetujuan, lalu jalankan aktivasi setelah jumlah minimum terpenuhi.</p>{mutable&&<form onSubmit={e=>{const f=fields(e);act(()=>request(user,'InstitutionRegistry','REGISTER',identifier(f.entity),hash(['bytes32','uint8'],[identifier(f.entity),Number(f.kind)]),progress));}}><div className="form-grid"><Field name="entity" label="Identitas lembaga"/><label>Jenis registrasi<select name="kind"><option value="1">SPPG</option><option value="2">Vendor</option><option value="3">Sekolah</option></select></label></div><button disabled={busy}>Ajukan persetujuan registrasi</button></form>}</section><RegisteredEntities entities={w.entities}/>{mutable&&<section><h2>Eksekusi setelah disetujui</h2><form onSubmit={e=>{const f=fields(e);act(async()=>{const entityId=identifier(f.entity);await execute('InstitutionRegistry','activateEntity',[entityId,Number(f.kind),f.request]);const name=f.entity.trim();if(['1','2','3'].includes(f.kind)&&name&&!/^0x[0-9a-fA-F]{64}$/.test(name)){try{const endpoint=f.kind==='2'?'/ui/vendor-names/'+entityId:'/ui/resource-names/'+(f.kind==='1'?'sppg':'school')+'/'+entityId;await api(endpoint,{name:f.kind==='1'?f.entity:name},{method:'PUT'});}catch(error){if(!(error instanceof ApiError&&['VENDOR_NAME_CONFLICT','RESOURCE_NAME_CONFLICT'].includes(error.code)))progress('Registrasi berhasil, tetapi nama tampilan belum tersimpan. Periksa daftar entitas sebelum mencoba lagi.');}}});}}><div className="form-grid"><Field name="entity" label="Identitas entitas"/><label>Jenis<select name="kind"><option value="1">SPPG</option><option value="2">Vendor</option><option value="3">Sekolah</option></select></label><Field name="request" label="ID request yang disetujui"/></div><ApprovalPicker w={w} user={user} busy={busy} contract="InstitutionRegistry" action="REGISTER" resolve={f=>({subject:identifier(f.entity),payload:hash(['bytes32','uint8'],[identifier(f.entity),Number(f.kind)])})}/><button disabled={busy}>Eksekusi registrasi</button></form></section>}</>;
  if(page==='proposals')return <Proposals user={user} w={w} act={act} busy={busy} progress={progress}/>;
- if(page==='procurement')return <><section><div className="section-heading"><h2>Daftar pengadaan</h2>{w.budget&&<span className="status">Anggaran / reservasi / terpakai: {w.budget.join(' / ')} unit simulasi</span>}</div><Table headers={['Pengadaan','Vendor','Jumlah','Harga simulasi','Dialokasikan']} rows={w.procurements.map(p=>[<ResourceName kind="procurement" id={p.id} canEdit={mutable}/>,<VendorNames id={p.vendor} canEdit={mutable}/>,p.quantity,p.unitPrice,p.allocated])}/></section>{mutable&&<section><h2>Pengadaan baru</h2><p>Saat eksekusi, isi identitas, vendor, jumlah, harga, dan referensi dokumen sama persis seperti saat diajukan. Perbedaan huruf besar, spasi, atau baris baru pada teks membuat persetujuan tidak cocok.</p><form onSubmit={e=>{const f=fields(e),p=identifier(f.procurement),digest=identifier(f.digest),payload=hash(['bytes32','bytes32','bytes32','uint256','uint256','bytes32','uint64'],[p,user.scope,f.vendor,f.quantity,f.price,digest,1]);act(async()=>{if(!f.request)return request(user,'EvidenceAnchoring','PROCUREMENT',p,payload,progress);await execute('EvidenceAnchoring','createProcurement',[p,user.scope,f.vendor,f.quantity,f.price,digest,f.request]);const name=f.procurement.trim();if(name&&!/^0x[0-9a-fA-F]{64}$/.test(name)){try{await api('/ui/resource-names/procurement/'+p,{name},{method:'PUT'});}catch(error){if(!(error instanceof ApiError&&error.code==='RESOURCE_NAME_CONFLICT'))progress('Pengadaan tercatat, tetapi nama tampilan belum tersimpan. Beri nama melalui daftar pengadaan.');}}});}}><div className="form-grid"><Field name="procurement" label="Identitas pengadaan"/><VendorSelect vendors={w.entities.filter(e=>e.kind===2)}/><Field name="quantity" label="Jumlah" type="number"/><Field name="price" label="Harga / unit simulasi" type="number"/><label>Referensi dokumen pengadaan<input name="digest" required placeholder="Contoh: surat-pengadaan-001"/><small>Masukkan nomor atau keterangan dokumen. Aplikasi membuat sidik jari digital dari teks ini; gunakan nilai yang sama saat eksekusi.</small></label><Field name="request" label="ID persetujuan (kosong untuk mengajukan)" required={false}/></div><ApprovalPicker w={w} user={user} busy={busy} contract="EvidenceAnchoring" action="PROCUREMENT" resolve={f=>({subject:identifier(f.procurement),payload:hash(['bytes32','bytes32','bytes32','uint256','uint256','bytes32','uint64'],[identifier(f.procurement),user.scope,f.vendor,f.quantity,f.price,identifier(f.digest),1])})}/>{formAlert}<button disabled={busy}>Ajukan / eksekusi pengadaan</button></form></section>}</>;
+ if(page==='procurement')return <><section><div className="section-heading"><h2>Daftar pengadaan</h2>{w.budget&&<span className="status">Anggaran / reservasi / terpakai: {w.budget.map(amount=>'Rp '+BigInt(amount).toLocaleString('id-ID')).join(' / ')}</span>}</div><Table headers={['Pengadaan','Vendor','Jumlah','Harga per porsi','Dialokasikan']} rows={w.procurements.map(p=>[<ResourceName kind="procurement" id={p.id} canEdit={mutable}/>,<VendorNames id={p.vendor} canEdit={mutable}/>,p.quantity,'Rp '+BigInt(p.unitPrice).toLocaleString('id-ID'),p.allocated])}/></section>{mutable&&<ProcurementForm user={user} workspace={w} busy={busy} error={formAlert} act={act} progress={progress}/>}</>;
  if(page==='distribution')return <><Disputes user={user} w={w} act={act} busy={busy} progress={progress} error={formAlert}/><section><h2>Jejak distribusi</h2><Table headers={['Distribusi','Pengadaan','Sekolah','Jumlah','Status']} rows={w.distributions.map(d=>[<ResourceName kind="distribution" id={d.id} canEdit={mutable}/>,<ResourceName kind="procurement" id={d.procurementId} canEdit={mutable}/>,<ResourceName kind="school" id={d.schoolId} canEdit={mutable}/>,d.quantity,<span className={'status '+(d.state===4?'danger':'')}>{states[d.state]}</span>])}/></section>{mutable&&<section><h2>Catat pengiriman</h2><form onSubmit={e=>{const f=fields(e);act(async()=>{
  const name=f.distribution.trim(),id=identifier(f.distribution),procurement=w.procurements.find(p=>p.id===f.procurement);
  if(!name||name.length>80)throw Error('Isi identitas distribusi dengan 1 sampai 80 karakter.');
@@ -165,7 +166,7 @@ function accountScopeBinding(fields:Record<string,string>){
 
 function budgetAllocationBinding(fields:Record<string,string>){
  if(!fields.sppg.trim())throw Error('Isi identitas SPPG untuk anggaran.');
- if(!/^\d+$/.test(fields.amount)||BigInt(fields.amount)<=0n)throw Error('Isi jumlah anggaran dengan bilangan bulat lebih dari nol.');
+ if(!/^\d+$/.test(fields.amount)||BigInt(fields.amount)<=0n)throw Error('Isi nominal Rupiah dengan bilangan bulat lebih dari nol.');
  const subject=identifier(fields.sppg);
  return {subject,payload:hash(['bytes32','uint256'],[subject,fields.amount])};
 }
@@ -182,6 +183,7 @@ function Governance({user,busy,act,progress}:{
  progress:(s:string)=>void;
 }){
  const names=useResourceNames(user.role==='SPPG');
+ const pendingBudgetName=useRef<{requestId:string;payload:string}|null>(null);
  if(user.role!=='SPPG')return null;
  const activeScope=user.scope||'';
  const activeName=resourceName(names.data?.names,'sppg',activeScope);
@@ -200,12 +202,39 @@ function Governance({user,busy,act,progress}:{
  function allocateBudget(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();
   const form=Object.fromEntries(new FormData(event.currentTarget)) as Record<string,string>;
-  act(()=>{
+  act(async()=>{
    const {subject,payload}=budgetAllocationBinding(form);
-   return form.request
-    ? transact(user,'EvidenceAnchoring','allocateBudget',[subject,form.amount,form.request],progress)
-    : request(user,'EvidenceAnchoring','BUDGET',subject,payload,progress);
+   if(form.request)return transact(user,'EvidenceAnchoring','allocateBudget',[subject,form.amount,form.request],progress);
+   const name=form.budgetName.trim().normalize('NFC');
+   if(!name||name.length>80)throw Error('Isi nama anggaran, maksimal 80 karakter.');
+   const pending=pendingBudgetName.current;
+   let requestId=pending?.payload===payload?pending.requestId:undefined;
+   if(!requestId){
+    const transaction=await request(user,'EvidenceAnchoring','BUDGET',subject,payload,progress);
+    requestId=transaction.events?.find((event:{name:string;args:string[]})=>event.name==='Requested')?.args[0];
+    if(!requestId){progress('Pengajuan tercatat. Temukan ID-nya di Pusat Persetujuan.');return;}
+    pendingBudgetName.current={requestId,payload};
+   }
+   try{
+    await api('/ui/resource-names/budget-request/'+requestId,{name},{method:'PUT'});
+    pendingBudgetName.current=null;
+   }catch(error){
+    if(error instanceof ApiError&&error.code==='RESOURCE_NAME_CONFLICT'){
+     const {names:labels}=await api<{names:ResourceLabel[]}>('/ui/resource-names');
+     if(resourceName(labels,'budget-request',requestId)===name){pendingBudgetName.current=null;return;}
+    }
+    progress('Pengajuan tercatat. Klik Ajukan / alokasikan anggaran lagi dengan isian yang sama untuk mencoba menyimpan namanya.');
+   }
   });
+ }
+
+ async function findBudgetApproval(fields:Record<string,string>){
+  const binding=budgetAllocationBinding(fields);
+  const name=fields.budgetName.trim().normalize('NFC').toLocaleLowerCase('id-ID');
+  if(!name)return binding;
+  const {names:labels}=await api<{names:ResourceLabel[]}>('/ui/resource-names');
+  const requestIds=labels.filter(label=>label.kind==='budget-request'&&label.name.toLocaleLowerCase('id-ID')===name).map(label=>label.resource_id);
+  return {...binding,requestIds};
  }
 
  return <details className="dispute-panel governance-panel">
@@ -237,11 +266,12 @@ function Governance({user,busy,act,progress}:{
      <label>SPPG aktif untuk anggaran
       {activeName&&<strong>{activeName}</strong>}
       <input name="sppg" value={activeScope} readOnly aria-describedby="budget-scope-help"/>
-      <small id="budget-scope-help">ID SPPG diambil dari lingkup akun operator. Isi jumlah anggaran dalam unit simulasi.</small>
+      <small id="budget-scope-help">ID SPPG diambil dari lingkup akun operator.</small>
      </label>
-     <Field name="amount" label="Jumlah unit simulasi" type="number"/>
-     <label>ID persetujuan anggaran<input name="request"/><small>Kosongkan saat mengajukan. Setelah disetujui, cari persetujuan dengan SPPG dan jumlah yang sama.</small></label>
-     <ApprovalPicker user={user} busy={busy} contract="EvidenceAnchoring" action="BUDGET" resolve={budgetAllocationBinding}/>
+     <label>Nama anggaran<input name="budgetName" maxLength={80} placeholder="Contoh: Tambahan anggaran Pengadaan-01"/><small>Isi saat mengajukan. Untuk persetujuan lama tanpa nama, biarkan kosong saat mencari.</small></label>
+     <Field name="amount" label="Nominal anggaran (Rp simulasi)" type="number"/>
+     <label>ID persetujuan anggaran<input name="request"/><small>Kosongkan saat mengajukan. Setelah disetujui, cari berdasarkan nama dan nominal anggaran.</small></label>
+     <ApprovalPicker user={user} busy={busy} contract="EvidenceAnchoring" action="BUDGET" resolve={findBudgetApproval}/>
      <button disabled={busy||!activeScope}>Ajukan / alokasikan anggaran</button>
     </form>
    </section>

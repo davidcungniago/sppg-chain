@@ -75,7 +75,7 @@ function Budget({data}:{data:Summary}){
  return <section className="public-panel" data-panel="budget" aria-labelledby="public-budget-title" id="public-budget" tabIndex={-1}>
   <div className="public-panel-heading">
    <span className="public-panel-icon"><Landmark size={22} aria-hidden="true"/></span>
-   <div><h2 id="public-budget-title">Komposisi anggaran</h2><p className="public-unit">{format(total)} unit simulasi dialokasikan</p></div>
+   <div><h2 id="public-budget-title">Komposisi anggaran</h2><p className="public-unit">{format(total)} Rupiah simulasi dialokasikan</p></div>
    <BudgetArtwork kind="composition"/>
   </div>
   <div className="public-budget-breakdown">
@@ -215,12 +215,12 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
      const amount=format(value);
      return <div className="public-metric" data-tone={tone} data-long={amount.length>12} key={label}>
       <dt><span className="public-metric-icon"><Icon size={21} aria-hidden="true"/></span>{label}</dt>
-      <dd><strong>{amount}</strong><small>unit simulasi</small></dd>
+      <dd><strong>{amount}</strong><small>Rupiah simulasi</small></dd>
       <BudgetArtwork kind={art}/>
      </div>;
     })}</dl>
     <div className="public-panels"><Distribution data={data} selected={selectedStatus} onSelect={setSelectedStatus}/><Budget data={data}/></div>
-    <details className="public-about"><summary>Tentang data publik <ChevronDown size={17}/></summary><p>Anggaran ditampilkan dalam unit simulasi. Angka porsi dan pengiriman berasal dari catatan distribusi, sedangkan status penerimaan berasal dari konfirmasi sekolah.</p></details>
+    <details className="public-about"><summary>Tentang data publik <ChevronDown size={17}/></summary><p>Anggaran ditampilkan dalam Rupiah simulasi. Angka porsi dan pengiriman berasal dari catatan distribusi, sedangkan status penerimaan berasal dari konfirmasi sekolah.</p></details>
    </>}
   </main>
   <footer className="public-frame public-footer"><span>SPPG-Chain</span><button type="button" onClick={()=>window.scrollTo({top:0})}>Kembali ke atas <ArrowUpRight size={15}/></button></footer>
