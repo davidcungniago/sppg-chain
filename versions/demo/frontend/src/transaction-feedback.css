@@ -40,6 +40,23 @@
 }
 .transaction-success .success-block span { display: inline-flex; align-items: center; gap: 7px; }
 .transaction-success .section-actions button:last-child { background: #305648; border-color: #305648; color: #fff4dd; }
+.transaction-success[data-outcome="failed"] .transaction-success-banner {
+  background: radial-gradient(ellipse at 85% 80%,#a15d3f,transparent 74%), #592c2d;
+  border-bottom-color: #c68754;
+}
+.transaction-success[data-outcome="failed"] .success-seal { color: #74383a; box-shadow: inset 0 1px #fff2cb, 0 3px 0 #4b2927; }
+.transaction-success[data-outcome="failed"] .section-actions button:last-child { background: #773e35; border-color: #773e35; }
+.transaction-failure-guide {
+  margin: 14px 0;
+  padding: 11px 13px;
+  border: 1px solid #ddb390;
+  border-inline-start: 3px solid #a35b46;
+  border-radius: 10px;
+  background: #f3e0c8;
+  color: #683a30;
+  font-size: 13px;
+}
+.transaction-failure-guide p { margin-top: 4px; }
 
 .transaction-loading-overlay {
   position: fixed; inset: 0; z-index: 160;
@@ -171,6 +188,9 @@
 .transaction-wheel.front { right: 9%; }
 .transaction-truck-scene[data-arrived="true"] .transaction-truck { left: max(10px,calc(90% - 54px - var(--truck-width) - 8px)); }
 .transaction-truck-scene[data-arrived="true"] .transaction-stop svg { background: #456d4e; color: #f5e6a2; }
+.transaction-truck-scene[data-blocked="true"] { --scene-sky: linear-gradient(#f3c194,#ffe0a9 74%); }
+.transaction-truck-scene[data-blocked="true"] .transaction-truck { left: max(10px,calc(83% - 54px - var(--truck-width))); }
+.transaction-truck-scene[data-blocked="true"] .transaction-stop svg { background: #8a4037; color: #fff0bd; }
 
 @media (prefers-reduced-motion: no-preference) {
   .transaction-truck-scene[data-arrived="false"] .transaction-road::after { animation: transaction-road-roll .58s linear infinite; }

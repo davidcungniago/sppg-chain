@@ -1,0 +1,53 @@
+[data-panel="distribution"] .public-panel-heading { min-height: 110px; }
+[data-panel="distribution"] .public-panel-heading > div { max-width: 66%; }
+.public-distribution-scene {
+  --scene-far: #a2babc;
+  --scene-near: #6c967d;
+  --scene-ground: #a6ad79;
+  --truck-width: 80px;
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 64%;
+  overflow: hidden;
+  background: linear-gradient(140deg,#d9e8e8,#fff0cb);
+  mask-image: linear-gradient(90deg,transparent,#000 55%);
+  pointer-events: none;
+}
+.public-distribution-scene > span { position: absolute; }
+.public-scene-sun {
+  top: 14%; right: 12%; width: 27px; aspect-ratio: 1;
+  border-radius: 50%; background: #ffdf8f; box-shadow: 0 0 0 7px #ffe6a756,0 0 0 13px #ffe6a735;
+}
+.public-scene-horizon {
+  inset: 35% -12% 12% 0;
+  background:
+    radial-gradient(ellipse at 70% 98%,var(--scene-near) 0 55%,transparent 57%) 0 100%/112px 65% repeat-x,
+    radial-gradient(ellipse at 30% 98%,var(--scene-far) 0 60%,transparent 62%) 0 100%/164px 100% repeat-x;
+}
+.public-scene-ground {
+  inset: auto 0 0; height: 28%;
+  background: linear-gradient(var(--scene-ground),color-mix(in srgb,var(--scene-ground),#63543c 22%));
+  border-top: 2px solid #ffefc072;
+}
+.public-scene-school {
+  right: 10%; bottom: 25%; display: grid; place-items: center;
+  width: 50px; height: 39px; border-radius: 4px; background: #ead5a8;
+  color: #426454; border: 1px solid #7c6149; box-shadow: 3px 3px #5769536e;
+}
+.public-scene-school::before { content:""; position:absolute; inset:-13px -4px auto; height:14px; clip-path:polygon(0 100%,50% 0,100% 100%); background:#a3543d; }
+.public-distribution-scene .transaction-road { height: 24%; }
+.public-distribution-scene .transaction-truck { left: auto; right: 29%; bottom: 10%; }
+
+@media(max-width:530px) {
+  [data-panel="distribution"] .public-panel-heading { min-height:94px; }
+  .public-distribution-scene { width:62%; --truck-width:62px; }
+  .public-scene-school { width:39px; height:31px; }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .public-distribution-scene[data-visible="true"] .transaction-truck { animation:public-truck-drive 3.8s cubic-bezier(.22,.47,.67,1) both; }
+  .public-distribution-scene[data-visible="true"] .transaction-wheel { animation:transaction-wheel-turn .48s linear 8; }
+  .public-distribution-scene[data-visible="true"] .transaction-road::after { animation:transaction-road-roll .6s linear 6; }
+}
+@keyframes public-truck-drive { from { translate:-80% 0; } to { translate:0 0; } }

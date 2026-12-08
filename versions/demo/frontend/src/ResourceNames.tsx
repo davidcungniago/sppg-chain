@@ -4,9 +4,11 @@ import type {ReactNode} from 'react';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {api,explain} from './api';
 type Kind='procurement'|'distribution'|'school'|'sppg';
+type NameKind=Kind|'budget-request';
 const label:Record<Kind,string>={procurement:'pengadaan',distribution:'distribusi',school:'sekolah',sppg:'SPPG'};
-export function useResourceNames(enabled=true){return useQuery<{names:{kind:Kind;resource_id:string;name:string}[]}>({queryKey:['resource-names'],queryFn:()=>api('/ui/resource-names'),enabled,retry:false,staleTime:15000});}
-export function resourceName(rows:{kind:Kind;resource_id:string;name:string}[]|undefined,kind:Kind,id:string){return rows?.find(r=>r.kind===kind&&r.resource_id===id.toLowerCase())?.name;}
+export interface ResourceLabel {kind:NameKind;resource_id:string;name:string;}
+export function useResourceNames(enabled=true){return useQuery<{names:ResourceLabel[]}>({queryKey:['resource-names'],queryFn:()=>api('/ui/resource-names'),enabled,retry:false,staleTime:15000});}
+export function resourceName(rows:ResourceLabel[]|undefined,kind:NameKind,id:string){return rows?.find(r=>r.kind===kind&&r.resource_id===id.toLowerCase())?.name;}
 export function EntityReference({id,children,onCopyError}:{id:string;children?:ReactNode;onCopyError:()=>void}){
  const [copied,setCopied]=useState(false);
  return <div className="entity-reference">
