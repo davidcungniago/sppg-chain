@@ -31,7 +31,7 @@ import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {LayoutDashboard,Building2,Package,Truck,ScanLine,ShieldCheck,FileCheck,SearchCheck,Wallet,ScrollText,Network,FlaskConical,Globe,LogOut,Menu,ArrowUpRight,RefreshCw,Copy,ChevronRight,ChevronDown,AlertCircle} from 'lucide-react';
 import {api,ApiError,setSession,User,Workspace,explain,download,exportCsv} from './api';
 import {identifier,fileDigest,announceConfirmed,hash,request,transact,signer,relay,sendPrepared} from './wallet';
-import {id,TypedDataEncoder} from 'ethers';
+import {getAddress,id,isAddress,TypedDataEncoder,zeroPadValue} from 'ethers';
 const roleLabel:Record<string,string>={SPPG:'Operator SPPG',BGN:'BGN',PEMDA:'Pemda',INSPEKTORAT:'Inspektorat',KEMENDIKDASMEN:'Kemendikdasmen',SCHOOL:'Petugas sekolah',VENDOR:'Vendor',INVESTIGATOR:'Penyidik berwenang',AUDITOR:'Auditor baca-saja',RESEARCH:'Operator riset',PUBLIC:'Publik'};
 const nav=[['overview','Ringkasan',LayoutDashboard],['registration','Registrasi',Building2],['proposals','Proposal proyek',FileCheck],['procurement','Pengadaan',Package],['distribution','Distribusi',Truck],['receipt','Penerimaan & QR',ScanLine],['approvals','Pusat persetujuan',ShieldCheck],['evidence','Pengelolaan bukti',FileCheck],['verification','Verifikasi independen',SearchCheck],['payment','Pembayaran simulasi',Wallet],['audit','Jejak audit',ScrollText],['network','Monitor jaringan',Network],['research','Laboratorium riset',FlaskConical],['public','Public Dashboard',Globe]] as const;
 const permissions:Record<string,string[]>={overview:['*'],proposals:['SPPG','BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN','AUDITOR','INVESTIGATOR'],registration:['SPPG','BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN','AUDITOR'],procurement:['SPPG','VENDOR','AUDITOR'],distribution:['SPPG','SCHOOL','VENDOR','AUDITOR','INVESTIGATOR'],receipt:['SPPG','SCHOOL'],approvals:['SPPG','BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'],evidence:['SPPG'],verification:['SPPG','AUDITOR','RESEARCH'],payment:['SPPG','AUDITOR'],audit:['AUDITOR','RESEARCH'],network:['AUDITOR','RESEARCH'],research:['RESEARCH'],public:['*']};
@@ -153,6 +153,26 @@ function RegisteredEntities({entities}:{entities:Workspace['entities']}){
  </section>;
 }
 
+function accountScopeBinding(fields:Record<string,string>){
+ const wallet=fields.account.trim(),entity=fields.scope.trim();
+ if(!isAddress(wallet))throw Error('Isi alamat wallet akun yang valid.');
+ if(!entity)throw Error('Isi ID SPPG atau sekolah tujuan.');
+ const account=getAddress(wallet),scope=identifier(entity),roles=fields.role==='school'?16:70;
+ return {account,scope,roles,subject:zeroPadValue(account,32).toLowerCase(),payload:hash(['address','uint8','bytes32','uint256','bool'],[account,0,scope,roles,true])};
+}
+
+function budgetAllocationBinding(fields:Record<string,string>){
+ if(!fields.sppg.trim())throw Error('Isi identitas SPPG untuk anggaran.');
+ if(!/^\d+$/.test(fields.amount)||BigInt(fields.amount)<=0n)throw Error('Isi jumlah anggaran dengan bilangan bulat lebih dari nol.');
+ const subject=identifier(fields.sppg);
+ return {subject,payload:hash(['bytes32','uint256'],[subject,fields.amount])};
+}
+
+function clearSelectedApproval(event:React.FormEvent<HTMLFormElement>){
+ const requestField=event.currentTarget.elements.namedItem('request') as HTMLInputElement;
+ if(event.nativeEvent.target!==requestField)requestField.value='';
+}
+
 function Governance({user,busy,act,progress}:{
  user:User;
  busy:boolean;
@@ -164,13 +184,10 @@ function Governance({user,busy,act,progress}:{
  function configureScope(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();
   const form=Object.fromEntries(new FormData(event.currentTarget)) as Record<string,string>;
-  const scope=identifier(form.scope);
-  const roles=form.role==='school'?16:70;
-  const subject='0x'+form.account.slice(2).padStart(64,'0');
-  const payload=hash(['address','uint8','bytes32','uint256','bool'],[form.account,0,scope,roles,true]);
   act(async()=>{
+   const {account,scope,roles,subject,payload}=accountScopeBinding(form);
    if(!form.request)return request(user,'InstitutionRegistry','GOVERN',subject,payload,progress);
-   await transact(user,'InstitutionRegistry','configureAccount',[form.account,0,scope,roles,true,form.request],progress);
+   await transact(user,'InstitutionRegistry','configureAccount',[account,0,scope,roles,true,form.request],progress);
    await api('/wallet/refresh',{});
   });
  }
@@ -178,10 +195,12 @@ function Governance({user,busy,act,progress}:{
  function allocateBudget(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();
   const form=Object.fromEntries(new FormData(event.currentTarget)) as Record<string,string>;
-  const sppg=identifier(form.sppg);
-  act(()=>form.request
-   ? transact(user,'EvidenceAnchoring','allocateBudget',[sppg,form.amount,form.request],progress)
-   : request(user,'EvidenceAnchoring','BUDGET',sppg,hash(['bytes32','uint256'],[sppg,form.amount]),progress));
+  act(()=>{
+   const {subject,payload}=budgetAllocationBinding(form);
+   return form.request
+    ? transact(user,'EvidenceAnchoring','allocateBudget',[subject,form.amount,form.request],progress)
+    : request(user,'EvidenceAnchoring','BUDGET',subject,payload,progress);
+  });
  }
 
  return <details className="dispute-panel governance-panel">
@@ -194,24 +213,26 @@ function Governance({user,busy,act,progress}:{
    <section aria-labelledby="account-scope-title">
     <h2 id="account-scope-title">Scope akun aplikasi</h2>
     <p>Tentukan SPPG atau sekolah yang boleh dilayani oleh wallet akun ini.</p>
-    <form onSubmit={configureScope}>
+    <form onSubmit={configureScope} onChange={clearSelectedApproval}>
      <label>Alamat wallet akun<input name="account" required placeholder="0x?"/></label>
      <label>Peran akun<select name="role"><option value="operator">Operator SPPG</option><option value="school">Petugas sekolah</option></select></label>
      <label>SPPG atau sekolah tujuan
       <input name="scope" required aria-describedby="account-scope-help"/>
       <small id="account-scope-help">Salin ID dari detail entitas terdaftar. Pilih SPPG untuk operator atau sekolah untuk petugas sekolah.</small>
      </label>
-     <label>ID persetujuan konfigurasi<input list="approved-workflow-requests" name="request"/><small>Kosongkan untuk mengajukan. Isi setelah permintaan disetujui.</small></label>
+     <label>ID persetujuan konfigurasi<input name="request"/><small>Kosongkan saat mengajukan. Setelah disetujui, cari persetujuan berdasarkan isian di atas.</small></label>
+     <ApprovalPicker user={user} busy={busy} contract="InstitutionRegistry" action="GOVERN" resolve={accountScopeBinding}/>
      <button disabled={busy}>Ajukan / terapkan lingkup akses</button>
     </form>
    </section>
    <section aria-labelledby="budget-allocation-title">
     <h2 id="budget-allocation-title">Alokasi anggaran simulasi</h2>
     <p>Tetapkan anggaran simulasi untuk SPPG yang dipilih.</p>
-    <form onSubmit={allocateBudget}>
+    <form onSubmit={allocateBudget} onChange={clearSelectedApproval}>
      <Field name="sppg" label="Identitas SPPG untuk anggaran"/>
      <Field name="amount" label="Jumlah unit simulasi" type="number"/>
-     <label>ID persetujuan anggaran<input list="approved-workflow-requests" name="request"/><small>Kosongkan untuk mengajukan. Isi setelah permintaan disetujui.</small></label>
+     <label>ID persetujuan anggaran<input name="request"/><small>Kosongkan saat mengajukan. Setelah disetujui, cari persetujuan dengan SPPG dan jumlah yang sama.</small></label>
+     <ApprovalPicker user={user} busy={busy} contract="EvidenceAnchoring" action="BUDGET" resolve={budgetAllocationBinding}/>
      <button disabled={busy}>Ajukan / alokasikan anggaran</button>
     </form>
    </section>
