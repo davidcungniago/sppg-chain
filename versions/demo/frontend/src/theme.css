@@ -63,11 +63,11 @@ main#content .home-worklist{background-color:var(--surface)!important;border-col
 .journey-strip{border-color:#c9ad81}.illustration-note,.access-footer,.connection{color:#6c5139}
 .lab-tag{background:#f2e4cb;border-radius:7px;border-color:#caa977;color:#805125}
 .mini-guide{display:flex;flex-direction:column;align-items:flex-end;right:22px;bottom:20px;z-index:35;max-width:calc(100vw - 32px)}
-.guide-launch{border-radius:21px;background:#eedec1;border:1px solid #cba46c;box-shadow:0 4px 14px #6c472312;color:#754028;padding:8px 13px;min-width:88px}
-.guide-launch:hover{background:#e9d4af}.guide-launch>span:last-child{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:#754028}
+.guide-launch{border-radius:21px;background:transparent;border:0;box-shadow:none;color:#754028;padding:0;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.guide-launch:hover{background:transparent}.guide-launch:hover>span:last-child{background:#e9d4af}.guide-launch>span:last-child{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:#754028;background:#eedec1;border:1px solid #cba46c;box-shadow:0 4px 14px #6c472312;border-radius:999px;padding:5px 11px;white-space:nowrap}
 .guide-character-wrap{display:block;padding:0!important;transform-origin:50% 95%;animation:guide-arrive 1.2s ease-out both}
-.guide-launch>span:last-child{padding:3px 0 0}
-.guide-character-wrap img{display:block;width:62px;height:78px;object-fit:contain}
+
+.guide-character-wrap img{display:block;width:62px;height:78px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(108,71,35,0.18))}
 .guide-popover{position:relative;width:min(310px,calc(100vw - 40px));bottom:auto;right:0;padding:23px 22px 17px;border:1px solid #cbaa79;border-radius:20px 20px 5px 20px;background:#f5e6cb;box-shadow:0 8px 28px #6c472318;animation:guide-tip-in .2s ease-out}
 .guide-popover strong{display:block;font-size:15px;color:#674028;padding-right:16px;line-height:1.5}.guide-popover p{color:#654b36;font-size:12px;line-height:1.75;margin:11px 0 16px}
 .guide-kicker{display:block;font-size:9px;letter-spacing:1.4px;font-weight:700;color:#88602f;margin-bottom:8px}
@@ -76,7 +76,7 @@ main#content .home-worklist{background-color:var(--surface)!important;border-col
 .guide-motion-paused .guide-character-wrap,.guide-motion-paused .guide-popover{animation:none}
 @keyframes guide-arrive{0%{transform:translateY(9px) rotate(-7deg)}30%{transform:translateY(-5px) rotate(5deg)}60%{transform:translateY(2px) rotate(-3deg)}100%{transform:translateY(0) rotate(0)}}
 @keyframes guide-tip-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:800px){.page-title-line{gap:12px}.page-ornament{width:66px;height:35px}.mini-guide{right:13px;bottom:13px}.guide-launch{min-width:0;padding:5px 9px;flex-direction:row;gap:5px;border-radius:15px}.guide-character-wrap img{width:30px;height:40px}.guide-launch>span:last-child{padding:0;font-size:10px}.guide-popover{bottom:auto}main#content{padding-bottom:100px}}
+@media(max-width:800px){.page-title-line{gap:12px}.page-ornament{width:66px;height:35px}.mini-guide{right:13px;bottom:13px}.guide-launch{min-width:0;padding:0;flex-direction:row;gap:5px;border-radius:15px}.guide-character-wrap img{width:34px;height:44px}.guide-launch>span:last-child{padding:5px 10px;font-size:10px}.guide-popover{bottom:auto}main#content{padding-bottom:100px}}
 @media(max-width:500px){.page-title-line{gap:7px}.page-ornament{width:44px;height:30px}.page-title-line h1{font-size:22px}main#content section{border-radius:14px}.page-heading{gap:8px}main#content .section-heading{padding-right:22px}}
 @media(prefers-reduced-motion:reduce){.guide-character-wrap,.guide-popover{animation:none!important}}
 
@@ -93,7 +93,7 @@ main#content .row-actions>button{max-width:100%;white-space:normal}
 
 /* Contextual help stays in document flow; opening it never resizes the launcher. */
 .mini-guide{width:88px;max-width:88px;display:block}
-.guide-launch{width:88px;min-width:88px;height:114px;padding:8px 10px;justify-content:center}
+.guide-launch{width:88px;min-width:88px;height:auto;padding:0;justify-content:center}
 .guide-launch>span:last-child{white-space:nowrap}
 .guide-popover.in-flow-guide{position:relative;inset:auto;width:100%;max-width:none;margin:0 0 22px;display:grid;grid-template-columns:minmax(0,1fr) 134px;align-items:center;gap:26px;padding:24px 26px;border-radius:20px;background:#f1e1c2;box-shadow:none;isolation:isolate;animation:guide-tip-in .25s ease-out}
 .in-flow-guide:after{content:'';position:absolute;right:145px;top:45%;width:15px;height:15px;background:#f1e1c2;border-right:1px solid #cbaa79;border-top:1px solid #cbaa79;transform:rotate(45deg)}
@@ -122,9 +122,9 @@ html{scrollbar-gutter:stable}
  .shell>.main{height:100svh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:78px}
  .shell>.main>header,.shell>.main>.simulation{flex-shrink:0}
  .shell main#content{width:100%;flex:1;min-height:0;overflow-y:auto;margin:0 auto;padding-bottom:32px;scroll-padding-block:18px}
- .mini-guide{width:104px;max-width:104px;right:13px;bottom:13px}
- .guide-launch{width:104px;min-width:104px;height:52px;flex-direction:row;gap:5px;padding:5px 9px;border-radius:15px}
- .guide-character-wrap img{width:30px;height:40px}.guide-launch>span:last-child{padding:0;font-size:10px}
+ .mini-guide{width:auto;max-width:none;right:13px;bottom:13px}
+ .guide-launch{width:auto;min-width:0;height:auto;flex-direction:row;gap:5px;padding:0;border-radius:15px}
+ .guide-character-wrap img{width:34px;height:44px}.guide-launch>span:last-child{padding:5px 10px;font-size:10px}
  .mini-guide:before{content:'';position:fixed;left:0;right:0;bottom:0;height:77px;background:#eadabe;border-top:1px solid #d3bb95;z-index:-1;pointer-events:none}
 }
 

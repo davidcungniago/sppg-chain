@@ -1,7 +1,7 @@
 import {DeliveryMotion,LoadingRoute} from './LoadingRoute';
 import {useEffect,useRef,useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
-import {ArrowDown, ArrowLeft, ArrowUpRight, Check, CheckCircle2, ChevronDown, Download, Landmark, Layers3, RefreshCw, RotateCcw, Sparkles, School, CookingPot, ClipboardCheck, Truck, WalletCards} from 'lucide-react';
+import {ArrowDown, ArrowLeft, ArrowUpRight, Check, CheckCircle2, ChevronDown, Download, Landmark, Layers3, RefreshCw, RotateCcw, Sparkles, School, CookingPot, ClipboardCheck, Truck, UserRound, WalletCards} from 'lucide-react';
 import {api,download,explain} from './api';
 import {Logo} from './Logo';
 import {PublicCity} from './PublicCity';
@@ -190,7 +190,7 @@ export function PublicSummary({onExit,exitLabel='Masuk'}:{onExit:()=>void;exitLa
   {label:'Anggaran tersedia',value:data.remaining,tone:'green',art:'available' as const,icon:Layers3},
  ]:[];
  return <div className="public-portal">
-  <header className="public-masthead"><div className="public-frame public-topline"><Logo compact/><button type="button" className="public-exit" onClick={onExit}><ArrowLeft size={16}/>{exitLabel}</button></div></header>
+  <header className="public-masthead"><div className="public-frame public-topline"><Logo compact/><button type="button" className="public-exit" onClick={onExit}>{exitLabel==='Masuk'?<UserRound size={16}/>:<ArrowLeft size={16}/>}{exitLabel}</button></div></header>
   <main className="public-frame public-main">
 
    <div className="public-hero"><PublicCity replay={replay}/>
