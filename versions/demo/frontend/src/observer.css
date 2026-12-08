@@ -1,0 +1,101 @@
+.workspace-page .observer-panel {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #c9c3a8;
+  background: #faf0de;
+}
+
+.observer-panel .observer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: clamp(16px, 3vw, 26px);
+  border-bottom: 3px solid #b79866;
+  color: #fff2d8;
+  background:
+    repeating-radial-gradient(ellipse at 95% 150%, transparent 0 16px, #f3dcb533 17px 18px, transparent 19px 27px),
+    linear-gradient(120deg, #2e4650, #486756 76%, #687951);
+}
+
+.observer-header h2 { margin: 0; color: inherit; font-size: clamp(20px, 3vw, 28px); }
+.observer-header p { margin: 6px 0 0; color: #f1e4c8; }
+.observer-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #d9bf8c; border-radius: 20px; background: #2e4850; color: #fff1cf; font-size: 11px; }
+.observer-body { container: observer / inline-size; padding: clamp(12px, 2.8vw, 23px); }
+
+.observer-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, .7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #cdc4a8;
+  border-radius: 14px;
+  background: radial-gradient(circle, #a0977755 1px, transparent 1.5px) 0 0 / 14px 14px, #efe7d3;
+}
+
+.observer-diagram-node {
+  display: grid;
+  align-self: stretch;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 10px 6px 12px;
+  text-align: center;
+  border-radius: 11px;
+  border: 1px solid #afbc99;
+  color: #365443;
+  background: linear-gradient(145deg, #f1efda, #d6e2c9);
+  box-shadow: 0 3px #47573720;
+}
+
+.observer-diagram-reader { border-color: #a9bdc0; color: #385768; background: linear-gradient(145deg, #eef0e4, #d5e5e7); }
+
+.observer-diagram-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 48px;
+  border-radius: 11px;
+  color: #fff2d7;
+  background: #486651;
+  box-shadow: 0 3px #324e4157;
+}
+
+.observer-diagram-reader .observer-diagram-icon { background: #426473; box-shadow: 0 3px #314c5c55; }
+.observer-link { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.observer-link > span { display: block; width: 100%; height: 3px; border-radius: 5px; background: repeating-linear-gradient(90deg,#9f9070 0 6px,transparent 6px 12px); }
+.observer-diagram[data-sync="true"] .observer-link > span { background: repeating-linear-gradient(90deg,#557866 0 6px,transparent 6px 12px); }
+
+.observer-metrics { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; margin: 14px 0 0; }
+.observer-metric {
+  --metric-ink: #365747; --metric-wash: #e5edda; --metric-line: #b7c6a4;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--metric-line);
+  border-radius: 10px;
+  background: var(--metric-wash);
+  color: var(--metric-ink);
+}
+.observer-metric[data-tone="gold"] { --metric-ink:#704e29; --metric-wash:#f7e8c7; --metric-line:#dac08e; }
+.observer-metric[data-tone="blue"] { --metric-ink:#395869; --metric-wash:#e3edec; --metric-line:#b6c9cc; }
+.observer-metric[data-tone="coral"] { --metric-ink:#87473a; --metric-wash:#f5e2d7; --metric-line:#d9b5a3; }
+.observer-metric dt { display:flex; align-items:center; gap:6px; color:inherit; font-size:11px; }
+.observer-metric-icon { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:7px; color:#fff2d7; background:var(--metric-ink); }
+.observer-metric dd { margin: 7px 0 0; font-size: 13px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .observer-diagram[data-sync="true"] .observer-link > span { animation: observer-link-flow 1.3s linear infinite; }
+}
+@keyframes observer-link-flow { to { background-position:12px 0; } }
+
+@container observer (max-width: 720px) {
+  .observer-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@container observer (max-width: 470px) {
+  .observer-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .observer-metric:last-child { grid-column:1 / -1; }
+  .observer-diagram { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .observer-link > span { width:42px; }
+}
