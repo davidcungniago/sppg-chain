@@ -36,7 +36,11 @@ export function frontendRead(app:FastifyInstance,db:Pool,chain:ChainService,auth
   for(const id of [...new Set(events.filter(e=>e.event_name==='Requested').map(e=>e.payload[0]))] as string[]){const r=await chain.workflow.requests(id);if(privileged||approver||r.proposer.toLowerCase()===u.account?.toLowerCase())requests.push({id,target:r.target,proposer:r.proposer,action:r.action,subject:r.subject,payload:r.payload,version:String(r.version),expiry:Number(r.expiry),required:Number(r.required),voted:Number(r.voted),state:Number(r.state),approved:await chain.workflow.isApproved(id),...(minimumApprovals===undefined?{}:{minimumApprovals,rejected:Number(await chain.workflow.rejectedVotes(id))})});}
   const evidence=(await db.query("SELECT e.id,e.distribution_id,e.record,e.status,q.status AS queue_status FROM evidence e JOIN documents d ON d.id=e.document_id LEFT JOIN batch_queue q ON q.evidence_id=e.id WHERE $1::boolean OR e.owner_id=$2 ORDER BY e.id LIMIT 500",[privileged,u.id])).rows;
   const budget=u.role==='SPPG'?JSON.parse(json(await chain.core.budgets(u.scope))):null;
-  return{entities,procurements,distributions,requests,evidence,budget,scope:u.scope,asOf:new Date().toISOString(),truncated:events.length===3000,authority:'live contract state with indexed ID discovery',institutions:(await db.query('SELECT id,name FROM institutions ORDER BY id')).rows};
+  const paymentBinding=u.role==='SPPG'?{
+   current:String(await chain.core.payment()),
+   target:await chain.contracts.PaymentAuthorization.getAddress(),
+  }:undefined;
+  return{entities,procurements,distributions,requests,evidence,budget,paymentBinding,scope:u.scope,asOf:new Date().toISOString(),truncated:events.length===3000,authority:'live contract state with indexed ID discovery',institutions:(await db.query('SELECT id,name FROM institutions ORDER BY id')).rows};
  });
  app.get('/ui/evidence-draft/:id',{preHandler:auth},async(req:any)=>{
   const u=req.user;if(u.role!=='SPPG')fail('ROLE_FORBIDDEN',403);const d=await chain.core.distributions(req.params.id),q=await chain.core.procurements(d.procurementId);if(q.sppg!==u.scope||d.state!==2n)fail('EVIDENCE_NOT_ELIGIBLE',409);const account=await chain.registry.account(u.account),at=await chain.core.receiptConfirmedAt(req.params.id),block=await chain.provider.getBlock('latest');if(!block)fail('RPC_UNAVAILABLE',503);

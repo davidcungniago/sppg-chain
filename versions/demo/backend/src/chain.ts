@@ -7,7 +7,7 @@ import path from 'node:path';
 export const json=(v:unknown)=>JSON.stringify(v,(_,x)=>typeof x==='bigint'?String(x):x);
 export function fail(code:string,status=409):never{throw Object.assign(Error(code),{statusCode:status,code});}
 export interface Actor{id:string;role:string;scope:string;institution:number;account:string;qrTokenId?:string;}
-const access:Record<string,string[]>={createProposal:['SPPG'],executeProposal:['SPPG'],cancelProposal:['SPPG'],configurePaymentPolicy:['SPPG'],configureGovernancePolicy:['SPPG'],expire:['SPPG'],createRequest:['SPPG'],approve:['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'],reject:['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'],activateEntity:['SPPG'],configureAccount:['SPPG'],setEntityActive:['SPPG'],allocateBudget:['SPPG'],createProcurement:['SPPG'],correctProcurement:['SPPG'],createDistribution:['SPPG'],submitReceipt:['SCHOOL'],anchorIndividual:['SPPG'],anchorBatch:['SPPG'],authorize:['SPPG'],settle:['SPPG'],voidAuthorization:['SPPG'],dispute:['SPPG','SCHOOL','INVESTIGATOR'],reopenDistribution:['SPPG']};
+const access:Record<string,string[]>={createProposal:['SPPG'],executeProposal:['SPPG'],cancelProposal:['SPPG'],configurePaymentPolicy:['SPPG'],configureGovernancePolicy:['SPPG'],expire:['SPPG'],createRequest:['SPPG'],approve:['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'],reject:['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'],activateEntity:['SPPG'],configureAccount:['SPPG'],setEntityActive:['SPPG'],allocateBudget:['SPPG'],createProcurement:['SPPG'],correctProcurement:['SPPG'],createDistribution:['SPPG'],submitReceipt:['SCHOOL'],anchorIndividual:['SPPG'],anchorBatch:['SPPG'],bindPayment:['SPPG'],authorize:['SPPG'],settle:['SPPG'],voidAuthorization:['SPPG'],dispute:['SPPG','SCHOOL','INVESTIGATOR'],reopenDistribution:['SPPG']};
 export class ChainService {
  private transactions:TransactionRepository;
  relayerWallet?:Wallet;
@@ -44,6 +44,10 @@ export class ChainService {
   }else if(method==='submitReceipt'){
    const r=args[0],d=await this.core.distributions(r.distributionId);if(!actor.qrTokenId||name!=='EvidenceAnchoring')fail('QR_GRANT_REQUIRED',403);if(r.signer.toLowerCase()!==actor.account.toLowerCase()||d.schoolId!==actor.scope||sender.toLowerCase()!==this.relayer.toLowerCase())fail('SCHOOL_SCOPE',403);
   }else if(['anchorIndividual','anchorBatch'].includes(method)){const records=method==='anchorIndividual'?[args[0]]:args[1];if(![actor.account.toLowerCase(),this.relayer.toLowerCase()].includes(sender.toLowerCase())||records.some((r:any)=>r.signer.toLowerCase()!==actor.account.toLowerCase()))fail('EVIDENCE_SIGNER',403);}else if(sender.toLowerCase()!==actor.account.toLowerCase())fail('WALLET_MISMATCH',403);
+  if(method==='bindPayment'){
+   const payment=await this.contracts.PaymentAuthorization.getAddress();
+   if(name!=='EvidenceAnchoring'||String(args[0]).toLowerCase()!==payment.toLowerCase())fail('PAYMENT_BINDING_TARGET',403);
+  }
   if(['createProposal','executeProposal','cancelProposal'].includes(method)){if(name!=='ProjectProposal')fail('WRONG_PROPOSAL_CONTRACT',403);const scope=method==='createProposal'?args[1]:(await this.contracts.ProjectProposal.proposals(args[0])).scope;if(scope!==actor.scope)fail('PROPOSAL_SCOPE',403);}
   if(actor.role==='INVESTIGATOR'){const a=await this.registry.account(actor.account);if(!a[3]||(a[2]&128n)===0n)fail('INVESTIGATOR_REVOKED',403);}
   if(method==='createDistribution'&&String(args[4]).toLowerCase()==='0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')fail('DOCUMENT_REQUIRED',400);
