@@ -8,7 +8,7 @@
 .public-frame { width:min(1140px,calc(100% - 64px)); margin-inline:auto; }
 .public-masthead { border-bottom:1px solid var(--public-line); background:#faf5e9; }
 .public-topline { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-.public-topline .sppg-logo { width:176px; max-width:60%; display:block; }
+.public-topline .sppg-logo { width:132px; max-width:50%; display:block; }
 .public-topline .sppg-logo svg { display:block; width:100%; height:auto; }
 .public-portal .public-exit,
 .public-snapshot button,
@@ -84,7 +84,7 @@
 @media (max-width:760px) {
  .public-frame { width:calc(100% - 32px); }
  .public-topline { min-height:67px; }
- .public-topline .sppg-logo { width:137px; }
+ .public-topline .sppg-logo { width:112px; }
  .public-main { padding-top:16px; }
  .public-hero { grid-template-columns:1fr; gap:20px; }
  .public-hero-stat { grid-template-columns:auto 1fr; padding:13px; align-items:center; column-gap:13px; }
