@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {CheckCircle2,CookingPot,ExternalLink,Layers3,MapPin,X} from 'lucide-react';
+import {CheckCircle2,ExternalLink,Layers3,MapPin,X} from 'lucide-react';
+import {TruckIllustration} from './TruckIllustration';
 import './transaction-feedback.css';
 
 type TransactionPhase = 'wallet'|'chain'|'evidence';
@@ -27,14 +28,7 @@ function DeliveryScene({arrived=false}:{arrived?:boolean}){
   <span className="transaction-roadside"/>
   <span className="transaction-stop"><i/>{arrived?<CheckCircle2 size={21}/>:<MapPin size={19}/>}</span>
   <span className="transaction-road"/>
-  <span className="transaction-truck">
-   <span className="transaction-truck-body">
-    <span className="transaction-truck-cargo"><CookingPot strokeWidth={1.55}/><b>MBG</b></span>
-    <span className="transaction-truck-cab"><i/></span>
-   </span>
-   <span className="transaction-wheel rear"/>
-   <span className="transaction-wheel front"/>
-  </span>
+  <TruckIllustration/>
  </div>;
 }
 
