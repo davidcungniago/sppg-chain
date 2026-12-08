@@ -29,7 +29,7 @@
   border-bottom: 1px solid var(--login-line);
   background: transparent;
 }
-.login-masthead .supplied-logo { width: clamp(145px, 16vw, 218px); }
+.login-masthead .supplied-logo { width: clamp(115px, 12vw, 155px); }
 .login-service {
   display: inline-flex;
   align-items: center;

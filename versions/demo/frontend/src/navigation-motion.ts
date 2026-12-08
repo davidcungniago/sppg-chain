@@ -28,6 +28,8 @@ export function useNavigationMotion(page:string,userId:string|undefined) {
   },[page,userId]);
 
   useLayoutEffect(()=>{
+    window.scrollTo({top:0,left:0});
+    document.getElementById('content')?.scrollTo({top:0,left:0});
     const content=contentRef.current;
     if (!content) return;
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
