@@ -96,7 +96,7 @@ export function Login({login,busy,error,online,rejectedLogins}:{
           </button>
         </form>
         <div className="login-public-link public-entry">
-          <a href="#public"><span className="login-public-icon"><Globe size={20} aria-hidden="true"/></span><span><strong>Transparansi publik</strong><small>Lihat ringkasan tanpa akun</small></span><ArrowUpRight size={17} aria-hidden="true"/></a>
+          <a href="#public"><span className="login-public-icon"><Globe size={20} aria-hidden="true"/></span><span><strong>Public Dashboard</strong><small>Lihat ringkasan tanpa akun</small></span><ArrowUpRight size={17} aria-hidden="true"/></a>
         </div>
       </section>
 

@@ -1,25 +1,33 @@
 ﻿import {FastifyInstance} from 'fastify';
 import {Pool} from 'pg';
+import {id as actionId} from 'ethers';
 import {ChainService,fail} from './chain';
 export function resourceNames(app:FastifyInstance,db:Pool,chain:ChainService,auth:any){
  app.get('/ui/resource-names',{preHandler:auth},async(req:any)=>{
   const approver=['BGN','PEMDA','INSPEKTORAT','KEMENDIKDASMEN'].includes(req.user.role);
   if(!approver&&!['SPPG','SCHOOL','VENDOR','AUDITOR','INVESTIGATOR','RESEARCH'].includes(req.user.role))fail('ROLE_FORBIDDEN',403);
-  const rows=(await db.query("SELECT kind,resource_id,name FROM resource_names WHERE NOT $1::boolean OR kind IN ('sppg','school') ORDER BY kind,resource_id",[approver])).rows;
+  const rows=(await db.query("SELECT kind,resource_id,name,updated_by FROM resource_names WHERE NOT $1::boolean OR kind IN ('sppg','school','budget-request') ORDER BY kind,resource_id",[approver])).rows;
   const names=[];for(const r of rows){if(['AUDITOR','INVESTIGATOR','RESEARCH'].includes(req.user.role)){names.push(r);continue;}
+   if(r.kind==='budget-request'){if(approver||r.updated_by===req.user.id)names.push(r);continue;}
    if(r.kind==='sppg'){names.push(r);continue;}
    if(r.kind==='school'){if(approver||req.user.role==='SPPG'||req.user.role==='SCHOOL'&&req.user.scope?.toLowerCase()===r.resource_id)names.push(r);continue;}
    const d=r.kind==='distribution'?await chain.core.distributions(r.resource_id):null;
    const p=await chain.core.procurements(d?d.procurementId:r.resource_id);
    if(req.user.role==='SPPG'&&p.sppg===req.user.scope||req.user.role==='VENDOR'&&p.vendor===req.user.scope||req.user.role==='SCHOOL'&&d?.schoolId===req.user.scope)names.push(r);
-  }return {names,authority:'off-chain display labels'};
+  }return {names:names.map(({kind,resource_id,name})=>({kind,resource_id,name})),authority:'off-chain display labels'};
  });
- app.put('/ui/resource-names/:kind/:id',{preHandler:auth,schema:{params:{type:'object',required:['kind','id'],properties:{kind:{type:'string',enum:['procurement','distribution','school','sppg']},id:{type:'string',pattern:'^0x[0-9a-fA-F]{64}$'}}},body:{type:'object',additionalProperties:false,required:['name'],properties:{name:{type:'string',minLength:1,maxLength:80},expectedName:{type:'string',minLength:1,maxLength:80}}}}},async(req:any)=>{
+ app.put('/ui/resource-names/:kind/:id',{preHandler:auth,schema:{params:{type:'object',required:['kind','id'],properties:{kind:{type:'string',enum:['procurement','distribution','school','sppg','budget-request']},id:{type:'string',pattern:'^0x[0-9a-fA-F]{64}$'}}},body:{type:'object',additionalProperties:false,required:['name'],properties:{name:{type:'string',minLength:1,maxLength:80},expectedName:{type:'string',minLength:1,maxLength:80}}}}},async(req:any)=>{
   if(req.user.role!=='SPPG'||!req.user.account)fail('ROLE_FORBIDDEN',403);
   await chain.registry.requireRole(req.user.account,4n,req.user.scope);
   const kind=req.params.kind,id=req.params.id.toLowerCase();
   const outsideSppgScope=kind==='sppg'&&id!==req.user.scope?.toLowerCase();
-  if(kind==='school'||kind==='sppg'){
+  if(kind==='budget-request'){
+   const approval=await chain.workflow.requests(id);
+   if(approval.action!==actionId('BUDGET')||approval.subject!==req.user.scope
+      ||approval.target.toLowerCase()!==(await chain.core.getAddress()).toLowerCase()
+      ||approval.proposer.toLowerCase()!==req.user.account.toLowerCase())fail('RESOURCE_SCOPE',403);
+  }
+  else if(kind==='school'||kind==='sppg'){
    const entity=await chain.registry.entities(id);
    if(Number(entity.kind)!==(kind==='sppg'?1:3)||!entity.active)fail('RESOURCE_NOT_FOUND',404);
    if(outsideSppgScope){
