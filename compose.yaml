@@ -1,35 +1,60 @@
-name: sppg-demo-app
-
+name: sppg-public-demo
+include:
+  - path: .runtime/demo/compose.json
 services:
   backend:
-    build: .
-    image: sppg-chain-demo:local
-    command: ["node", "scripts/project.cjs", "backend:demo", "--lab-relay"]
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    image: sppg-chain-demo-local
     environment:
-      SPPG_DOCKER_APP: "1"
+      SPPG_QR_TTL_SECONDS: ${SPPG_QR_TTL_SECONDS:-86400}
+    init: true
+    restart: "no"
+    mem_limit: 256m
+    volumes:
+      - ./.runtime/demo:/runtime
+    networks: [rpc, consensus]
+    depends_on:
+      postgres: {condition: service_healthy}
+      bgn: {condition: service_healthy}
+      pemda: {condition: service_healthy}
+      inspektorat: {condition: service_healthy}
+      kemendikdasmen: {condition: service_healthy}
+      gateway: {condition: service_healthy}
     ports:
       - "127.0.0.1:3215:3215"
-    volumes:
-      - ./.runtime/demo:/app/.runtime/demo
-    networks:
-      - demo_rpc
-    restart: "no"
-
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3215/health/ready',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  postgres:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
   frontend:
-    image: sppg-chain-demo:local
-    command: ["node", "scripts/project.cjs", "frontend:demo"]
+    image: sppg-chain-demo-local
+    init: true
+    restart: unless-stopped
+    mem_limit: 192m
+    working_dir: /app/versions/demo/frontend
     environment:
-      SPPG_DOCKER_APP: "1"
-      SPPG_FRONTEND_PORT: "5283"
+      SPPG_CONTAINER: "true"
+    command: ["node", "/app/scripts/serve-demo.cjs"]
+    networks: [rpc]
     ports:
       - "127.0.0.1:5283:5283"
     depends_on:
-      - backend
-    networks:
-      - demo_rpc
-    restart: "no"
+      backend:
+        condition: service_healthy
 
-networks:
-  demo_rpc:
-    external: true
-    name: sppg-public-demo_rpc
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5283/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3

@@ -20,6 +20,7 @@
     "db:init": "node scripts/project.cjs db:init",
     "deploy": "node scripts/project.cjs deploy",
     "seed": "node scripts/project.cjs seed",
+    "demo:passwords": "node scripts/demo-passwords.cjs --local-demo",
     "data:verify": "node scripts/project.cjs data:verify",
     "analysis": "node scripts/project.cjs analysis",
     "security:scan": "node scripts/project.cjs security:scan",

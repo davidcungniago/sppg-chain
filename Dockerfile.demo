@@ -1,0 +1,13 @@
+﻿FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY versions/demo/frontend/package.json versions/demo/frontend/package-lock.json ./versions/demo/frontend/
+RUN npm ci --prefix versions/demo/frontend --ignore-scripts
+COPY versions/demo/contracts ./versions/demo/contracts
+COPY versions/demo/hardhat.config.cjs ./versions/demo/
+RUN cd versions/demo && node ../../node_modules/hardhat/internal/cli/cli.js compile
+COPY versions/demo ./versions/demo
+RUN node node_modules/typescript/bin/tsc -p versions/demo/tsconfig.json && node node_modules/typescript/bin/tsc -p versions/demo/backend/tsconfig.json && node versions/demo/frontend/node_modules/vite/bin/vite.js build versions/demo/frontend
+COPY scripts ./scripts
+CMD ["node", "scripts/docker-demo.cjs"]
