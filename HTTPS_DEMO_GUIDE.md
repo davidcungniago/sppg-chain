@@ -1,36 +1,35 @@
 # Panduan akses HTTPS SPPG-Chain
 
-## Akses semua akun demo AWS
+## Login demo AWS
 
-Buka [SPPG-Chain di AWS](https://sppg-chain.duckdns.org). Pilih **Public Dashboard** untuk melihat ringkasan anggaran dan distribusi tanpa login. Gunakan akun dari tabel berikut untuk mencoba ruang kerja sesuai peran.
+1. Buka [SPPG-Chain di AWS](https://sppg-chain.duckdns.org).
+2. Pilih username dari tabel di bawah dan gunakan password demo yang sudah diberikan pengelola.
+3. Klik **Masuk** untuk membuka ruang kerja. Akunnya sudah aktif. Pengunjung bisa login langsung dari browser tanpa membuat akun, mengatur password, atau menjalankan perintah.
 
-| Username | Nilai `--role` | Kegunaan | Wallet untuk transaksi |
+| Peran | Username | Kegunaan | Wallet untuk transaksi |
 | --- | --- | --- | --- |
-| `lab.sppg` | `sppg` | Registrasi, proposal, pengadaan, distribusi, bukti, dan pembayaran simulasi | Ya |
-| `lab.bgn` | `bgn` | Meninjau dan memberikan suara atas pengajuan sebagai BGN | Ya |
-| `lab.pemda` | `pemda` | Meninjau dan memberikan suara atas pengajuan sebagai Pemda | Ya |
-| `lab.inspektorat` | `inspektorat` | Meninjau dan memberikan suara atas pengajuan sebagai Inspektorat | Ya |
-| `lab.kemendikdasmen` | `kemendikdasmen` | Meninjau dan memberikan suara atas pengajuan sebagai Kemendikdasmen | Ya |
-| `lab.school` | `school` | Meninjau pengiriman dan menandatangani konfirmasi penerimaan | Ya |
-| `lab.investigator` | `investigator` | Pemeriksaan dan pengajuan sengketa sesuai izin | Ya |
-| `lab.vendor` | `vendor` | Membaca pengadaan dan distribusi dalam lingkup vendor | Tidak |
-| `lab.auditor` | `auditor` | Audit, verifikasi bukti, dan monitor jaringan | Tidak |
-| `lab.research` | `research` | Laboratorium riset dan peninjauan arsip eksperimen | Tidak |
-| `lab.public` | `public` | Melihat agregat publik | Tidak |
+| SPPG | `lab.sppg` | Registrasi, proposal, pengadaan, distribusi, bukti, dan pembayaran simulasi | Ya |
+| Vendor | `lab.vendor` | Membaca pengadaan dan distribusi dalam lingkup vendor | Tidak |
+| School | `lab.school` | Meninjau pengiriman dan menandatangani konfirmasi penerimaan | Ya |
+| Inspektorat | `lab.inspektorat` | Meninjau dan memberikan suara atas pengajuan sebagai Inspektorat | Ya |
+| BGN | `lab.bgn` | Meninjau dan memberikan suara atas pengajuan sebagai BGN | Ya |
+| Kemendikdasmen | `lab.kemendikdasmen` | Meninjau dan memberikan suara atas pengajuan sebagai Kemendikdasmen | Ya |
+| Pemda | `lab.pemda` | Meninjau dan memberikan suara atas pengajuan sebagai Pemda | Ya |
+| Auditor | `lab.auditor` | Audit, verifikasi bukti, dan monitor jaringan | Tidak |
 
-### 1. Login sesuai peran
+**Public Dashboard** juga tersedia tanpa login. MetaMask diperlukan saat menandatangani transaksi pada peran yang mendukungnya.
 
-Di laptop Windows pemilik, buka PowerShell dari folder repo `sppg-chain-demo-equal-vote`. Siapkan Node.js dan dependensi repo (`npm ci` jika belum terpasang). Script membaca berkas akses privat `.runtime/aws/cloud-demo-access.json` yang dibuat saat deployment.
+### Untuk pengelola — Bagikan kredensial yang sudah ada
+
+Di laptop Windows pemilik, buka PowerShell dari folder repo `sppg-chain-demo-equal-vote`. Perintah ini menyalin password yang sudah ada dari berkas akses privat `.runtime/aws/cloud-demo-access.json` ke clipboard.
 
 ```powershell
 node hosting/cloud-account.cjs --role=sppg --copy-password
 ```
 
-Masukkan username `lab.sppg` di website AWS, lalu tempel password dari clipboard. Untuk akun lain, ganti `sppg` dengan nilai `--role` dari tabel. Misalnya, jalankan `node hosting/cloud-account.cjs --role=pemda --copy-password` untuk login sebagai `lab.pemda`.
+Untuk akun lain, ganti `sppg` dengan bagian sesudah `lab.` pada username, misalnya `--role=pemda` untuk `lab.pemda`. Bagikan link website, username, dan password akun yang diperlukan kepada penerima melalui saluran pribadi. Simpan berkas akses lengkap di laptop pemilik.
 
-Password AWS dibuat acak. Akun dengan username yang sama pada demo laptop memakai kredensial sesuai deployment masing-masing. Untuk dosen, pemilik dapat memberikan link dan kredensial akun demo yang diperlukan melalui saluran pribadi. Simpan berkas akses lengkap di laptop pemilik.
-
-### 2. Impor wallet jika akan menandatangani transaksi
+### Impor wallet jika akan menandatangani transaksi
 
 Pasang MetaMask dari sumber resmi. Di PowerShell, salin private key wallet demo cloud sesuai peran setelah selesai menempel password.
 
@@ -44,17 +43,17 @@ node hosting/cloud-account.cjs --role=sppg --copy-key
 
 Jalankan opsi salin password dan key secara terpisah karena keduanya memakai clipboard yang sama. Simpan password, private key, dan URL RPC yang disalin dari aplikasi di luar Git, chat publik, dan tangkapan layar.
 
-### 3. Siapkan jaringan dan ganti peran
+### Siapkan jaringan dan ganti peran
 
 1. Login di [alamat HTTPS AWS](https://sppg-chain.duckdns.org), buka **Wallet transaksi**, lalu pilih **Siapkan jaringan MetaMask**. Jaringan demo memakai chain ID **20261201**.
 2. Pilih akun **SPPG Cloud** yang sesuai di MetaMask, izinkan koneksi ke situs, lalu klik **Hubungkan dan periksa wallet**. Pastikan alamatnya cocok dengan akun aplikasi.
 3. Jika MetaMask sudah menyimpan chain ID yang sama untuk demo laptop, buka **Wallet transaksi → Pengaturan lanjutan → Salin RPC untuk MetaMask**. Tambahkan atau ubah RPC di pengaturan jaringan MetaMask, lalu pilih RPC HTTPS cloud sebagai RPC aktif. Ambil URL langsung dari website AWS.
 4. Untuk berganti peran, logout lalu login dengan akun berikutnya. Jika akan menandatangani, pilih akun wallet cloud yang cocok dan hubungkan kembali. Pada alur persetujuan, kumpulkan tiga suara setuju dari empat institusi yang berhak menggunakan akun masing-masing.
 
-### 4. Jika akses bermasalah
+### Jika akses bermasalah
 
-- **Berkas akses privat tidak ditemukan** — Gunakan laptop pemilik yang menerima berkas tersebut. Untuk clone lain, minta kredensial akun tertentu kepada pemilik melalui saluran pribadi.
-- **Login gagal** — Pastikan URL AWS terbuka, username sesuai peran, dan jalankan ulang perintah `--copy-password`. Jika akun dirotasi atau server dideploy ulang, minta berkas akses baru dari pengelola.
+- **Belum mendapat password atau login gagal** — Pastikan URL AWS dan username sudah sesuai. Minta password demo terbaru kepada pengelola.
+- **Berkas akses privat tidak ditemukan saat pengelola menyalin password** — Gunakan laptop pemilik yang menerima berkas saat deployment.
 - **Wallet berbeda** — Pilih akun **SPPG Cloud** dengan alamat yang sama seperti di kartu **Wallet transaksi**. Periksa akun yang diizinkan terhubung ke situs melalui MetaMask.
 - **MetaMask gagal terhubung** — Periksa [kesehatan layanan AWS](https://sppg-chain.duckdns.org/api/health/ready). Jika layanan sehat, pilih RPC HTTPS cloud yang terbaru dan periksa kembali jaringan serta akun yang diizinkan.
 
