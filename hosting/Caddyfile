@@ -1,0 +1,15 @@
+{
+	admin off
+}
+
+{$SPPG_PUBLIC_HOST} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+	# Retain the public Host header for the frontend's explicit host allowlist.
+	# No access log: wallet RPC paths contain transport capabilities.
+	reverse_proxy frontend:5283
+}

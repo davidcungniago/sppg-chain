@@ -24,7 +24,9 @@
     "data:verify": "node scripts/project.cjs data:verify",
     "analysis": "node scripts/project.cjs analysis",
     "security:scan": "node scripts/project.cjs security:scan",
-    "check:scripts": "node scripts/project.cjs check:scripts"
+    "check:scripts": "node scripts/project.cjs check:scripts",
+    "demo:https": "node scripts/demo-https.cjs",
+    "demo:https:stop": "node scripts/demo-https.cjs stop"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2",

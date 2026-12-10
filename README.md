@@ -13,6 +13,10 @@ SPPG-Chain adalah prototipe akademik untuk menelusuri dan mengaudit distribusi M
 
 ## Menjalankan demo lokal
 
+Untuk akses dosen melalui HTTPS dari laptop, ikuti [Panduan HTTPS sementara](HTTPS_DEMO_GUIDE.md). Setelah demo lokal sehat, jalankan `npm run demo:https -- --build`. Laptop dan Docker harus tetap menyala selama link digunakan.
+
+Untuk deployment demo terpisah di AWS dengan DuckDNS dan HTTPS, ikuti [Panduan hosting server](hosting/README.md). Data, akun, dan key cloud terpisah dari runtime lokal.
+
 ### Instalasi baru
 
 Siapkan Node.js 22, npm 11, dan Docker Desktop dengan Linux containers serta Docker Compose. Pada Windows, lingkungan uji menggunakan WSL2 dengan alokasi 3 GB dan pagefile aktif. Pastikan port 5283, 3215, 26435, dan 21545–21549 tersedia. Hentikan demo lama dari foldernya dengan `docker compose stop` sebelum menjalankan demo lain yang memakai port yang sama.

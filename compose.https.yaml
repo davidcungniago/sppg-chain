@@ -1,0 +1,22 @@
+# Optional laptop HTTPS access. Use npm run demo:https to discover the public origin.
+services:
+  backend:
+    environment:
+      SPPG_PUBLIC_ORIGIN: ${SPPG_PUBLIC_ORIGIN:-}
+  frontend:
+    environment:
+      SPPG_PUBLIC_ORIGIN: ${SPPG_PUBLIC_ORIGIN:-}
+  tunnel:
+    image: cloudflare/cloudflared:latest@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "--url", "http://frontend:5283"]
+    networks: [rpc]
+    mem_limit: 128m
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "2"

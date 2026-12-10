@@ -19,7 +19,7 @@ export function createApp(db:Pool,documentRoot:string,chain?:ChainService,option
  const sessionTtl=options.sessionTtlSeconds??1800,absoluteTtl=options.absoluteSessionTtlSeconds??28800;
  if(!Number.isInteger(sessionTtl)||sessionTtl<2||sessionTtl>1800||!Number.isInteger(absoluteTtl)||absoluteTtl<sessionTtl||absoluteTtl>28800)throw Error("Session lifetime may only shorten laboratory defaults");
  const sessionValue=(req:any)=>req.headers.authorization?.startsWith("Bearer ")?req.headers.authorization.slice(7):(req.headers.cookie||"").split(";").map((v:string)=>v.trim()).find((v:string)=>v.startsWith("sppg_session="))?.slice(13);
- function sessionCookie(reply:any,value:string,seconds:number){reply.header("Set-Cookie","sppg_session="+value+"; HttpOnly; SameSite=Strict; Path=/api; Max-Age="+seconds);}
+ function sessionCookie(reply:any,value:string,seconds:number){reply.header("Set-Cookie","sppg_session="+value+"; HttpOnly; SameSite=Strict; Path=/api; Max-Age="+seconds+(process.env.SPPG_PUBLIC_ORIGIN?"; Secure":""));}
  const app=Fastify({ajv:{customOptions:{removeAdditional:false}},logger:{serializers:{req:(r:any)=>({method:r.method,url:r.url?.replace(/(\/wallet-rpc\/)[^/?]+/g,'$1[REDACTED]')})},redact:['req.headers.authorization','req.headers.cookie','res.headers.set-cookie','req.body.password']},bodyLimit:1500000,requestTimeout:15000});
  app.addHook('onSend',async(req,reply,payload)=>{reply.header('X-Content-Type-Options','nosniff');reply.header('Cache-Control','no-store');return payload;});
  enableOpenApi(app);
